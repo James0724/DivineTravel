@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
 
     const {
       title, excerpt, content: bodyContent, body: bodyField,
-      coverImage, authorId, category, tags, faqs,
+      coverImage, coverImageAlt, authorId, category, tags, faqs, relatedSafaris,
       featured, published, readingTime, seo,
     } = body
 
@@ -74,10 +74,12 @@ export async function POST(req: NextRequest) {
       excerpt: excerpt.trim(),
       body: (bodyContent || bodyField).trim(),
       coverImage,
+      coverImageAlt: coverImageAlt || undefined,
       author: authorId || session.user.id,
       category,
       tags: tags ?? [],
       faqs: faqs ?? [],
+      relatedSafaris: relatedSafaris ?? [],
       featured: featured ?? false,
       published: published ?? false,
       publishedAt,

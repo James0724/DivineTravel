@@ -101,6 +101,74 @@ Default admin credentials:
 - Email: `admin@divinetravelnest.com`
 - Password: `Admin@2025!`
 
+## Local Development Environment (recommended)
+
+Work and test locally against a copy of the live site's content, then move to
+production. Nothing here writes to production.
+
+```bash
+npm install
+cp .env.example .env.local     # local MongoDB URI is already filled in
+
+# Terminal 1 — local MongoDB on 127.0.0.1:27017 (data kept in .local/mongo-data)
+npm run local:db
+
+# Terminal 2 — copy the live site's PUBLIC content, load it, add the new posts
+npm run local:setup
+npm run dev
+```
+
+| Command | What it does |
+|---|---|
+| `npm run local:db` | Starts a local `mongod` (downloaded on first run; no install or Docker needed) |
+| `npm run local:snapshot` | Read-only download of published posts, safaris, destinations, accommodations, testimonials and settings from the live public API into `.local/snapshot/` |
+| `npm run local:seed` | Wipes the **local** DB and loads the snapshot. Refuses to run if `MONGODB_URI` is not local |
+| `npm run blog:build` | Builds `content/blog/new-posts.json` from `content/blog/drafts/*.md` + `content/blog/new-posts.config.ts`, validating every link, tour and image |
+| `npm run blog:publish` | Inserts those posts into the database (flags: `--update`, `--draft`, `--dry-run`, `--allow-remote`) |
+| `npm test` | Unit tests (Vitest) |
+
+Local admin login (created by `local:seed`): `admin@divine.local` / `LocalAdmin@2026`.
+Uploading new images needs Cloudinary keys in `.env.local`; picking images already
+on the site does not.
+
+## Blog Images & Related Tours
+
+- **Editor:** the admin post editor has an *Insert image* button. Choose from
+  **Site images** (every photo already used on safari, destination,
+  accommodation and blog pages), the **Media library**, or a URL. Alt text is
+  required; caption is optional. Pick a **layout**: *Right* or *Left* (4:3, or
+  4:5 with *Tall*; the text wraps beside the photo), *Wide* (16:9, breaks out of
+  the column on desktop) or *Original shape*. Images are saved as `<figure>`
+  elements. The editor also supports tables, note boxes and an HTML source view.
+- **Galleries:** `<div class="gallery">` with three `<figure>`s shows three equal
+  4:5 photos with captions over them (a swipeable strip on phones).
+- **Rendering:** Cloudinary images in the article body get a resized `srcset`
+  and lazy loading (`lib/blog/enhanceBody.ts`); layout figures and galleries are
+  cropped by Cloudinary to their fixed shape around the subject (`g_auto`), so
+  photos of different sizes line up. All layout styles (`figure.left/right/wide`,
+  `.gallery`, `.note`, `.table-wrap`, `.tour-callout`, `ol.steps`) are opt-in by
+  class, so posts written earlier look the same as before.
+- **Side figures need text:** `npm run blog:build` refuses a left/right figure
+  in a section without enough text to wrap it (`MIN_WRAP_TEXT` in
+  `lib/blog/buildPost.ts`), so sections don't end in a gap.
+- **Post fields:** `coverImageAlt` (cover alt text) and `relatedSafaris` (safari
+  slugs shown as "Tours for this article" cards under the post; tours with no
+  price set are skipped). Both are optional.
+
+### Publishing the SEO-plan posts to production
+
+1. Review them locally at `/en/african-travel-blog/<slug>`.
+2. The posts are bylined to **Content Manager**. If no user has that name,
+   `blog:publish` creates it from `AUTHOR_PROFILES` in
+   `content/blog/new-posts.config.ts` as an inactive user that cannot log in.
+   After any config change, rebuild with `npm run blog:build`.
+3. Deploy this code first (the new fields and editor must be live).
+4. Publish with the production URI, as drafts to review in the admin first:
+   ```bash
+   ENV_FILE=.env.production.local npm run blog:publish -- --allow-remote --draft --dry-run
+   ENV_FILE=.env.production.local npm run blog:publish -- --allow-remote --draft
+   ```
+
 ## Cloudinary Folder Structure
 
 Images are stored in well-organised Cloudinary folders:

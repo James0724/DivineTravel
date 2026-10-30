@@ -42,6 +42,10 @@ export default function JournalForm({ post }: JournalFormProps) {
   const [body, setBody] = useState(post?.body ?? '')
   const [coverImage, setCoverImage] = useState(post?.coverImage ?? '')
   const [coverImagePublicId, setCoverImagePublicId] = useState('')
+  const [coverImageAlt, setCoverImageAlt] = useState(post?.coverImageAlt ?? '')
+  const [relatedSafaris, setRelatedSafaris] = useState<string[]>(post?.relatedSafaris ?? [])
+  const [safariOptions, setSafariOptions] = useState<{ slug: string; name: string }[]>([])
+  const [safariSearch, setSafariSearch] = useState('')
   const [authorId, setAuthorId] = useState(
     typeof post?.author === 'object' ? (post.author?._id ?? '') : ''
   )
@@ -77,6 +81,20 @@ export default function JournalForm({ post }: JournalFormProps) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Safari list for the "Tours for this article" picker
+  useEffect(() => {
+    fetch('/api/safaris?active=all&limit=1000')
+      .then((r) => r.json())
+      .then(({ success, data }: { success: boolean; data: { slug: string; name: string }[] }) => {
+        if (success && data) setSafariOptions(data.map(({ slug, name }) => ({ slug, name })))
+      })
+      .catch(() => {})
+  }, [])
+
+  function toggleSafari(slug: string) {
+    setRelatedSafaris((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]))
+  }
+
   const selectedUser = users.find((u) => u._id === authorId)
 
   function addFaq() {
@@ -109,6 +127,8 @@ export default function JournalForm({ post }: JournalFormProps) {
         excerpt: excerpt.trim(),
         body: body.trim(),
         coverImage: coverImage.trim(),
+        coverImageAlt: coverImageAlt.trim(),
+        relatedSafaris,
         authorId,
         category,
         tags: tagsInput.split(',').map((t) => t.trim()).filter(Boolean),
@@ -193,7 +213,7 @@ export default function JournalForm({ post }: JournalFormProps) {
           </label>
           <JournalEditor value={body} onChange={setBody} />
           <p className="text-xs text-bone-ink/50 font-sans">
-            Use H2 for main sections, H3 for sub-sections. Links open in new tab. Output is saved as HTML.
+            Use H2 for main sections, H3 for sub-sections. Use the image button to add photos already on the site (always write alt text). Links open in new tab. Output is saved as HTML.
           </p>
         </div>
       </div>
@@ -218,6 +238,15 @@ export default function JournalForm({ post }: JournalFormProps) {
                 setCoverImagePublicId('')
               }}
               aspectRatio="16/9"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <Input
+              label="Cover image alt text"
+              value={coverImageAlt}
+              onChange={(e) => setCoverImageAlt(e.target.value)}
+              placeholder="Describe the photo, e.g. Hot air balloon over the Masai Mara at sunrise"
+              hint="Read by screen readers and search engines. Falls back to the title when empty."
             />
           </div>
           <Select
@@ -322,6 +351,46 @@ export default function JournalForm({ post }: JournalFormProps) {
             {selectedUser.title && ` — ${selectedUser.title}`}
           </p>
         )}
+      </div>
+
+      {/* Related tours */}
+      <div className="bg-bone-paper border border-[rgba(23,22,18,0.12)] rounded-md p-6 space-y-4">
+        <h2 className="font-serif text-base font-semibold text-bone-ink">
+          Tours for this article
+          <span className="text-xs font-sans font-normal text-bone-ink/50 ml-2">up to 3 shown as cards under the post, in this order</span>
+        </h2>
+        {relatedSafaris.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {relatedSafaris.map((slug, i) => (
+              <button
+                key={slug}
+                type="button"
+                onClick={() => toggleSafari(slug)}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bone-forest text-bone-paper text-xs font-sans"
+                title="Remove"
+              >
+                {i + 1}. {safariOptions.find((o) => o.slug === slug)?.name ?? slug}
+                <Trash2 size={12} />
+              </button>
+            ))}
+          </div>
+        )}
+        <Input
+          label="Find a safari"
+          value={safariSearch}
+          onChange={(e) => setSafariSearch(e.target.value)}
+          placeholder="Masai Mara, Tsavo, gorilla…"
+        />
+        <div className="max-h-56 overflow-y-auto border border-[rgba(23,22,18,0.1)] rounded-sm divide-y divide-[rgba(23,22,18,0.06)]">
+          {safariOptions
+            .filter((o) => o.name.toLowerCase().includes(safariSearch.toLowerCase()))
+            .map((o) => (
+              <label key={o.slug} className="flex items-center gap-2 px-3 py-2 text-sm font-sans cursor-pointer hover:bg-bone-bg">
+                <input type="checkbox" checked={relatedSafaris.includes(o.slug)} onChange={() => toggleSafari(o.slug)} />
+                {o.name}
+              </label>
+            ))}
+        </div>
       </div>
 
       {/* FAQs */}

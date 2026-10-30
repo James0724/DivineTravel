@@ -18,10 +18,14 @@ export interface IPost extends Document {
   excerpt: string;
   body: string;
   coverImage: string;
+  /** Alt text for the cover image; falls back to the title when empty */
+  coverImageAlt?: string;
   author: Types.ObjectId;
   category: PostCategory;
   tags: string[];
   faqs: { question: string; answer: string }[];
+  /** Slugs of safaris shown as "Tours for this article" under the post */
+  relatedSafaris: string[];
   featured: boolean;
   published: boolean;
   publishedAt?: Date;
@@ -48,6 +52,7 @@ const PostSchema = new Schema<IPost>(
     excerpt: { type: String, required: true, maxlength: 300 },
     body: { type: String, required: true },
     coverImage: { type: String, required: true },
+    coverImageAlt: { type: String, trim: true },
     author: {
       type: Schema.Types.ObjectId,
       ref: "User",
@@ -69,6 +74,7 @@ const PostSchema = new Schema<IPost>(
     },
     tags: [{ type: String, trim: true, lowercase: true }],
     faqs: [{ question: { type: String, required: true }, answer: { type: String, required: true } }],
+    relatedSafaris: [{ type: String, trim: true, lowercase: true }],
     featured: { type: Boolean, default: false },
     published: { type: Boolean, default: false },
     publishedAt: { type: Date },

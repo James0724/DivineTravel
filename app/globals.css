@@ -386,6 +386,285 @@
     color: var(--muted);
     margin-top: 12px;
   }
+  /*
+   * Rich-article blocks below are opt-in by class (figure.wide, ol.steps,
+   * .table-wrap, .note, .tour-callout) so posts written before image support
+   * render exactly as they did.
+   */
+  /*
+   * Figure layouts. Every layout shows its photo at one fixed shape (the
+   * server crops around the subject, object-fit covers the rest), so photos
+   * of different original sizes line up:
+   *   figure.left / figure.right  4:3 (4:5 with .tall), text wraps beside it
+   *   figure.wide                 16:9, breaks out of the column on desktop
+   *   .gallery                    three 4:5 photos in a row; swipeable on phones
+   */
+  .prose-blog figure.left,
+  .prose-blog figure.right,
+  .prose-blog figure.wide,
+  .prose-blog .gallery figure {
+    --fig-radius: 6px;
+  }
+  .prose-blog figure.left img,
+  .prose-blog figure.right img,
+  .prose-blog figure.wide img,
+  .prose-blog .gallery img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--fig-radius);
+    background: var(--paper);
+    box-shadow: 0 22px 44px -28px rgba(23, 22, 18, 0.55);
+  }
+  .prose-blog figure.left img,
+  .prose-blog figure.right img {
+    aspect-ratio: 4 / 3;
+  }
+  .prose-blog figure.tall img {
+    aspect-ratio: 4 / 5;
+  }
+  .prose-blog figure.wide img {
+    aspect-ratio: 16 / 9;
+  }
+  .prose-blog figure.left figcaption,
+  .prose-blog figure.right figcaption,
+  .prose-blog figure.wide figcaption {
+    position: relative;
+    padding-left: 18px;
+    font-family: "Geist", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .prose-blog figure.left figcaption::before,
+  .prose-blog figure.right figcaption::before,
+  .prose-blog figure.wide figcaption::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 10px;
+    height: 1px;
+    background: var(--clay);
+  }
+
+  /* Side figures: the section's paragraphs flow around them */
+  .prose-blog figure.left {
+    float: left;
+    width: 46%;
+    margin: 8px 30px 22px 0;
+  }
+  .prose-blog figure.right {
+    float: right;
+    width: 46%;
+    margin: 8px 0 22px 30px;
+  }
+  /* Each section starts below the previous section's side figure */
+  .prose-blog:has(figure.left, figure.right) > h2 {
+    clear: both;
+  }
+  /* Lists, quotes and notes beside a side figure narrow instead of running under it */
+  .prose-blog:has(figure.left, figure.right) > :is(ul, ol, blockquote, .note) {
+    display: flow-root;
+  }
+  .prose-blog:has(figure.left, figure.right)::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+  .prose-blog figure.wide,
+  .prose-blog .gallery,
+  .prose-blog .table-wrap,
+  .prose-blog .tour-callout {
+    clear: both;
+  }
+
+  /* Gallery: a row of three equal photos with captions laid over them */
+  .prose-blog .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 48px 0;
+  }
+  .prose-blog .gallery figure {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--fig-radius);
+  }
+  .prose-blog .gallery img {
+    aspect-ratio: 4 / 5;
+    box-shadow: none;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .prose-blog .gallery figure:hover img {
+    transform: scale(1.045);
+  }
+  .prose-blog .gallery figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 44px 14px 12px;
+    background: linear-gradient(to top, rgba(23, 22, 18, 0.82), rgba(23, 22, 18, 0));
+    font-family: "Geist", sans-serif;
+    font-size: 12.5px;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #f4efe2;
+  }
+
+  /* Desktop: wide figures and galleries break out of the 720px column; side figures hang into the margin */
+  @media (min-width: 1100px) {
+    .prose-blog figure.wide,
+    .prose-blog .gallery {
+      margin-left: -120px;
+      margin-right: -120px;
+    }
+    .prose-blog figure.left {
+      width: 320px;
+      margin-left: -96px;
+    }
+    .prose-blog figure.right {
+      width: 320px;
+      margin-right: -96px;
+    }
+  }
+  /* Phones: side figures go full width; galleries become a swipeable strip */
+  @media (max-width: 640px) {
+    .prose-blog figure.left,
+    .prose-blog figure.right {
+      float: none;
+      width: 100%;
+      margin: 8px 0 30px;
+    }
+    .prose-blog figure.tall img {
+      aspect-ratio: 4 / 3;
+    }
+    .prose-blog .gallery {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .prose-blog .gallery::-webkit-scrollbar {
+      display: none;
+    }
+    .prose-blog .gallery figure {
+      flex: 0 0 74%;
+      scroll-snap-align: start;
+    }
+  }
+  .prose-blog ol.steps {
+    list-style: decimal;
+    padding-left: 24px;
+    margin: 0 0 30px;
+  }
+  .prose-blog ol.steps li {
+    padding: 0 0 10px 4px;
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: #36322b;
+  }
+  /* Tables scroll sideways inside their wrapper instead of widening the page */
+  .prose-blog .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 32px;
+    border: 1px solid var(--line);
+  }
+  .prose-blog .table-wrap table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #36322b;
+  }
+  .prose-blog .table-wrap th,
+  .prose-blog .table-wrap td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .prose-blog .table-wrap th {
+    font-family: "Geist Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forest);
+    background: var(--paper);
+  }
+  .prose-blog .table-wrap tr:last-child td {
+    border-bottom: 0;
+  }
+  .prose-blog .table-wrap p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  /* Editor's note / "check before you travel" box */
+  .prose-blog .note {
+    margin: 0 0 30px;
+    padding: 18px 22px;
+    background: var(--paper);
+    border-left: 3px solid var(--clay);
+    font-size: 15.5px;
+  }
+  .prose-blog .note p:last-child {
+    margin-bottom: 0;
+  }
+  /* Inline "related tour" call-out */
+  .prose-blog .tour-callout {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 18px;
+    align-items: center;
+    margin: 40px 0;
+    padding: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .prose-blog .tour-callout figure {
+    margin: 0;
+  }
+  .prose-blog .tour-callout img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+  }
+  .prose-blog .tour-callout p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .prose-blog .tour-callout p > strong:first-child {
+    display: block;
+    font-weight: 400;
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 4px;
+  }
+  @media (max-width: 480px) {
+    .prose-blog .tour-callout {
+      grid-template-columns: 96px 1fr;
+    }
+    .prose-blog .tour-callout img {
+      width: 96px;
+      height: 80px;
+    }
+  }
   .prose-blog a {
     color: var(--clay);
     text-decoration: underline;

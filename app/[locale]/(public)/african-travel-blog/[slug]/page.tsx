@@ -5,14 +5,17 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import { Link } from "@/i18n/navigation";
 import connectDB from "@/lib/db/mongoose";
 import PostModel from "@/lib/db/models/Post";
+import SafariModel from "@/lib/db/models/Safari";
+import SafariCard from "@/components/safaris/SafariCard";
+import { enhanceBlogBody } from "@/lib/blog/enhanceBody";
 import {
   BreadcrumbSchema,
   ArticleSchema,
 } from "@/components/seo/StructuredData";
 import CommentSection from "@/components/journal/CommentSection";
 import Reveal, { Stagger, RevealItem } from "@/components/ui/Reveal";
-import { buildAbsoluteUrl } from "@/lib/utils";
-import type { JournalPost, PostCategory } from "@/types";
+import { buildAbsoluteUrl, getLowestPrice } from "@/lib/utils";
+import type { JournalPost, PostCategory, Safari } from "@/types";
 import CtaBand from "@/components/ui/CtaBand";
 import { buildAlternates } from "@/lib/seo/hreflang";
 
@@ -68,6 +71,30 @@ async function getRelatedPosts(
   }
 }
 
+/**
+ * Active safaris named in the post's relatedSafaris, in the order the editor
+ * listed them. Tours without a usable price are skipped so a card never
+ * advertises "From $0"; they reappear once their pricing is filled in.
+ */
+async function getRelatedSafaris(slugs?: string[]): Promise<Safari[]> {
+  if (!slugs?.length) return [];
+  try {
+    await connectDB();
+    const safaris = await SafariModel.find({ slug: { $in: slugs }, active: true })
+      .select("-itinerary -itineraryStops -faqs")
+      .lean();
+    const bySlug = new Map(
+      (JSON.parse(JSON.stringify(safaris)) as Safari[]).map((s) => [s.slug, s]),
+    );
+    return slugs.flatMap((slug) => {
+      const safari = bySlug.get(slug);
+      return safari && getLowestPrice(safari.pricing, safari.tripLength) > 0 ? [safari] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = await getPost(slug);
@@ -92,7 +119,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [metaAuthor.name],
       tags: post.tags,
       images: [
-        { url: post.coverImage, width: 1200, height: 630, alt: post.title },
+        {
+          url: post.coverImage,
+          width: 1200,
+          height: 630,
+          alt: post.coverImageAlt || post.title,
+        },
       ],
     },
     twitter: {
@@ -141,7 +173,10 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
   if (!post) notFound();
 
   const author = resolveAuthor(post.author);
-  const related = await getRelatedPosts(post.category, post.slug);
+  const [related, relatedSafaris] = await Promise.all([
+    getRelatedPosts(post.category, post.slug),
+    getRelatedSafaris(post.relatedSafaris),
+  ]);
   const categoryLabel =
     CATEGORY_LABELS[post.category as PostCategory] ?? post.category;
 
@@ -190,7 +225,7 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
       <section className="article-hero">
         <OptimizedImage
           src={post.coverImage}
-          alt={post.title}
+          alt={post.coverImageAlt || post.title}
           fill
           priority
           sizes="100vw"
@@ -252,7 +287,7 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
         <div className="article-col">
           <div
             className="prose-blog"
-            dangerouslySetInnerHTML={{ __html: post.body }}
+            dangerouslySetInnerHTML={{ __html: enhanceBlogBody(post.body) }}
           />
 
           {post.tags.length > 0 && (
@@ -338,6 +373,44 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* ── Tours for this article ──────────────────────────────────────────── */}
+      {relatedSafaris.length > 0 && (
+        <section
+          className="bg-bone-bg"
+          style={{ borderTop: "1px solid rgba(31,29,24,0.14)", padding: "80px 0" }}
+          aria-labelledby="article-tours-heading"
+        >
+          <div className="container-site">
+            <div className="section-hd" style={{ marginBottom: "40px" }}>
+              <div>
+                <div className="eyebrow mb-4">
+                  <span className="dot" />
+                  Tours for this article
+                </div>
+                <h2
+                  id="article-tours-heading"
+                  className="font-serif font-normal leading-none tracking-[-0.02em] text-bone-ink mt-3"
+                  style={{ fontSize: "clamp(32px, 3.5vw, 48px)" }}
+                >
+                  Go and <em className="italic text-bone-clay">see it</em>.
+                </h2>
+              </div>
+              <Link
+                href="/safaris"
+                className="text-[13px] text-bone-clay hover:underline font-sans self-end"
+              >
+                All safaris →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {relatedSafaris.slice(0, 3).map((safari, i) => (
+                <SafariCard key={safari._id} safari={safari} index={i} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── Comments ─────────────────────────────────────────────────────────── */}
       <CommentSection postSlug={post.slug} />

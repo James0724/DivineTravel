@@ -533,11 +533,15 @@ export interface JournalPost {
   excerpt: string;
   body: string;
   coverImage: string;
+  /** Alt text for the cover image; falls back to the title when empty */
+  coverImageAlt?: string;
   /** Populated PostAuthor after migration; raw string name on legacy documents */
   author: PostAuthor | string;
   category: PostCategory;
   tags: string[];
   faqs?: { question: string; answer: string }[];
+  /** Slugs of safaris shown as "Tours for this article" under the post */
+  relatedSafaris?: string[];
   featured: boolean;
   published: boolean;
   publishedAt?: string;

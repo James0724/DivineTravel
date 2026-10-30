@@ -8,4 +8,11 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
-scripts
+# Local one-off seed/patch scripts stay untracked; the dev-environment and
+# blog tooling below are shared and versioned
+scripts/*
+!scripts/local/
+!scripts/content/
+
+# Local dev environment (database files, production snapshot)
+.local/
