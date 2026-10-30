@@ -125,6 +125,7 @@ npm run dev
 | `npm run local:seed` | Wipes the **local** DB and loads the snapshot. Refuses to run if `MONGODB_URI` is not local |
 | `npm run blog:build` | Builds `content/blog/new-posts.json` from `content/blog/drafts/*.md` + `content/blog/new-posts.config.ts`, validating every link, tour and image |
 | `npm run blog:publish` | Inserts those posts into the database (flags: `--update`, `--draft`, `--dry-run`, `--allow-remote`) |
+| `npm run local:preview` | Production-mode build served at http://localhost:3100 against the same local DB — pages load in ~0.1 s instead of the dev server's 2–15 s. Builds into `.next-preview`, so it runs beside `npm run dev`; re-run after code changes |
 | `npm test` | Unit tests (Vitest) |
 
 Local admin login (created by `local:seed`): `admin@divine.local` / `LocalAdmin@2026`.
@@ -140,6 +141,12 @@ on the site does not.
   4:5 with *Tall*; the text wraps beside the photo), *Wide* (16:9, breaks out of
   the column on desktop) or *Original shape*. Images are saved as `<figure>`
   elements. The editor also supports tables, note boxes and an HTML source view.
+- **Magazine layout:** a post that uses any photo layout is shown wide
+  (`lib/blog/richLayout.ts`): each section becomes a numbered card, a section's
+  side photo gets its own large sticky column, the text is larger and darker for
+  easy reading, and photos drift gently with the scroll
+  (`components/journal/RichArticleEffects.tsx`, off for reduced-motion users).
+  Posts without photo layouts keep the original narrow design.
 - **Galleries:** `<div class="gallery">` with three `<figure>`s shows three equal
   4:5 photos with captions over them (a swipeable strip on phones).
 - **Rendering:** Cloudinary images in the article body get a resized `srcset`

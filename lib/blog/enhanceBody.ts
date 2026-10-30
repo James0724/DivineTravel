@@ -9,15 +9,16 @@ import { cloudinaryUrl } from '@/lib/utils'
 const DELIVERY = {
   // The article column is ~720px, so 1440 covers 2x displays; 1080 is the common phone-retina size
   inline: { crop: 'c_limit', widths: [640, 1080, 1440], src: 1080, sizes: '(max-width: 760px) 100vw, 720px' },
-  side: { crop: 'c_fill,g_auto,ar_4:3', widths: [480, 640, 960], src: 640, sizes: '(max-width: 760px) 100vw, 320px' },
-  tall: { crop: 'c_fill,g_auto,ar_4:5', widths: [480, 640, 960], src: 640, sizes: '(max-width: 760px) 100vw, 320px' },
+  // Side photos sit in their own ~520px column beside the text card (lib/blog/richLayout.ts)
+  side: { crop: 'c_fill,g_auto,ar_4:3', widths: [480, 640, 960, 1200], src: 960, sizes: '(max-width: 900px) 100vw, 520px' },
+  tall: { crop: 'c_fill,g_auto,ar_4:5', widths: [480, 640, 960, 1200], src: 960, sizes: '(max-width: 900px) 100vw, 520px' },
   wide: {
     crop: 'c_fill,g_auto,ar_16:9',
     widths: [640, 1080, 1440, 1920],
     src: 1080,
-    sizes: '(max-width: 760px) 100vw, (max-width: 1100px) 720px, 960px',
+    sizes: '(max-width: 900px) 100vw, 1200px',
   },
-  gallery: { crop: 'c_fill,g_auto,ar_4:5', widths: [320, 480, 640], src: 480, sizes: '(max-width: 640px) 75vw, 320px' },
+  gallery: { crop: 'c_fill,g_auto,ar_4:5', widths: [320, 480, 640, 800], src: 640, sizes: '(max-width: 640px) 80vw, 400px' },
 } as const
 
 type Delivery = keyof typeof DELIVERY

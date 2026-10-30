@@ -31,6 +31,7 @@
     "local:db": "tsx scripts/local/mongo.ts",
     "local:snapshot": "tsx scripts/local/pull-snapshot.ts",
     "local:seed": "tsx scripts/local/seed-local.ts",
+    "local:preview": "tsx scripts/local/preview.ts",
     "local:setup": "npm run local:snapshot && npm run local:seed && npm run blog:build && npm run blog:publish",
     "blog:build": "tsx scripts/content/build-new-posts.ts",
     "blog:publish": "tsx scripts/content/publish-new-posts.ts",

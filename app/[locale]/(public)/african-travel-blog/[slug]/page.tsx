@@ -8,6 +8,8 @@ import PostModel from "@/lib/db/models/Post";
 import SafariModel from "@/lib/db/models/Safari";
 import SafariCard from "@/components/safaris/SafariCard";
 import { enhanceBlogBody } from "@/lib/blog/enhanceBody";
+import { isRichBody, layoutRichBody } from "@/lib/blog/richLayout";
+import RichArticleEffects from "@/components/journal/RichArticleEffects";
 import {
   BreadcrumbSchema,
   ArticleSchema,
@@ -179,6 +181,9 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
   ]);
   const categoryLabel =
     CATEGORY_LABELS[post.category as PostCategory] ?? post.category;
+  // Posts using photo layouts get the wide magazine layout; older posts render as stored
+  const rich = isRichBody(post.body);
+  const bodyHtml = rich ? layoutRichBody(enhanceBlogBody(post.body)) : enhanceBlogBody(post.body);
 
   return (
     <>
@@ -283,12 +288,14 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
       />
 
       {/* ── Body ─────────────────────────────────────────────────────────────── */}
-      <section className="article-body">
+      <section className={rich ? "article-body article-rich" : "article-body"}>
         <div className="article-col">
           <div
+            id="article-content"
             className="prose-blog"
-            dangerouslySetInnerHTML={{ __html: enhanceBlogBody(post.body) }}
+            dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
+          {rich && <RichArticleEffects rootId="article-content" />}
 
           {post.tags.length > 0 && (
             <div className="article-tags">

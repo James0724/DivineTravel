@@ -26,8 +26,8 @@ describe('enhanceBlogBody', () => {
 
   it('crops side figures to 4:3 (4:5 when tall) around the subject', () => {
     const side = enhanceBlogBody(`<figure class="right"><img src="${CLD}" alt="Mara"></figure>`)
-    expect(side).toContain('/upload/f_auto,q_auto,w_640,c_fill,g_auto,ar_4:3/v123/')
-    expect(side).toContain('sizes="(max-width: 760px) 100vw, 320px"')
+    expect(side).toContain('/upload/f_auto,q_auto,w_960,c_fill,g_auto,ar_4:3/v123/')
+    expect(side).toContain('sizes="(max-width: 900px) 100vw, 520px"')
     const tall = enhanceBlogBody(`<figure class="left tall"><img src="${CLD}" alt="Mara"></figure>`)
     expect(tall).toContain('c_fill,g_auto,ar_4:5/v123/')
   })

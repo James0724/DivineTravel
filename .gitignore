@@ -16,3 +16,4 @@ scripts/*
 
 # Local dev environment (database files, production snapshot)
 .local/
+.next-preview/
