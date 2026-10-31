@@ -20,6 +20,15 @@ last_verified: 2026-10-24
 
 This guide explains the two main routes, what happens at the border, what documents you need, and how to decide between them.
 
+## Key takeaways
+
+- **Two main road borders:** Namanga (Amboseli to Arusha) and Isebania/Sirari (Masai Mara towards the Serengeti).
+- **Expect a vehicle and guide change** at the border in many cases, plus an immigration stop on each side.
+- **Two sets of entry rules:** Kenya's eTA and travel health insurance, and Tanzania's own visa.
+- **Our two cross-border itineraries** are 7 and 8 days, from about US$1,050 and US$1,200 per person (budget, six travellers).
+- **Flying between the countries** saves a long road day, at a higher price.
+- **Allow 7–10 days** to enjoy both countries without rushing.
+
 ## Why combine Kenya and Tanzania?
 
 The Masai Mara and Serengeti are one ecosystem split by a border, so the Great Wildebeest Migration moves between both. Combining them lets you see more of it and compare two countries' landscapes. If you're still deciding between countries, read [Kenya vs Tanzania safari](/en/african-travel-blog/kenya-vs-tanzania-safari) and [Masai Mara vs Serengeti](/en/african-travel-blog/masai-mara-vs-serengeti).
@@ -86,6 +95,47 @@ Light-aircraft services link the Mara and Serengeti airstrips, which can turn a 
 - **December–March:** herds are in the southern Serengeti and Ndutu area, with calving typically in February. See [calving season in Ndutu](/en/african-travel-blog/calving-season-ndutu-serengeti).
 - Plan the order of your countries accordingly. For the migration itself, see [what is the Great Migration](/en/african-travel-blog/what-is-the-great-migration).
 
+## The highlights on each side
+
+**In Kenya:**
+
+- **Masai Mara:** big cats all year and the river crossings in the migration months. See our [Masai Mara park fees guide](/en/african-travel-blog/masai-mara-park-fees-2026-2027) and the [best luxury Mara lodges](/en/african-travel-blog/best-luxury-safari-lodges-masai-mara).
+- **Amboseli:** elephant families with Kilimanjaro behind them on clear mornings. See [Amboseli National Park](/en/destinations/kenya/amboseli-national-park).
+
+**In Tanzania:**
+
+- **Serengeti National Park:** vast plains and the migration's southern range. See [Serengeti National Park](/en/destinations/tanzania/serengeti-national-park).
+- **Ngorongoro Crater:** a huge volcanic caldera with dense wildlife on its floor. See [Ngorongoro Crater](/en/destinations/tanzania/ngorongoro-crater).
+- **Tarangire and Lake Manyara:** elephants, baobabs and tree-lined lakeshores. See [Tarangire](/en/destinations/tanzania/tarangire-national-park) and [Lake Manyara](/en/destinations/tanzania/lake-manyara-national-park).
+- **Arusha:** the gateway town for Tanzania's northern circuit, near Mount Meru and Arusha National Park.
+
+## What a combined safari costs
+
+| Itinerary | Budget | Mid-range | Luxury |
+|---|---|---|---|
+| [7 Day Kenya & Tanzania Safari](/en/safaris/7-day-kenya-and-tanzania-safari) (via Namanga) | ~US$1,050 | ~US$1,610 | ~US$2,800+ |
+| [8 Day Kenya & Tanzania Safari](/en/safaris/8-day-kenya-and-tanzania-safari) (Mara and Serengeti) | ~US$1,200 | ~US$1,840 | ~US$3,200+ |
+
+Prices are per person for the whole trip, based on six travellers, as listed on our tour pages (checked 30 October 2026). They change with group size and season. On top, budget for:
+
+- **Visas:** Kenya's eTA and health insurance (see our [Kenya eTA guide](/en/african-travel-blog/kenya-eta-for-safari-travellers)) and Tanzania's visa.
+- **Flights** if you fly instead of drive.
+- **Tips** for guides and drivers in both countries.
+- **Extras** such as a [Masai Mara balloon flight](/en/african-travel-blog/masai-mara-hot-air-balloon-safari).
+
+## Practical tips for crossing the border
+
+- **Keep passports and printed visas** in your hand luggage, ready for both immigration posts.
+- **Carry some US dollars** in clean, recent notes for incidental costs; cards aren't accepted everywhere on the road.
+- **Bring a pen** for any arrival forms.
+- **Expect a wait.** Border formalities can take an hour or more at busy times; your guide handles the paperwork with you.
+- **Mind your bags** at the vehicle change; your operators coordinate the hand-over.
+- **Yellow fever:** if your route includes a country with yellow fever risk, carry your certificate.
+
+## Adding a beach: Zanzibar or Diani
+
+Many travellers end a two-country safari on the coast. If you finish in Tanzania, **Zanzibar** is a short flight from Arusha; if you finish in Kenya, **Diani** is easy from Nairobi or the Mara. See our guide to the [best beach resorts in Diani](/en/african-travel-blog/best-beach-resorts-diani-beach-and-bush) and our [Zanzibar page](/en/destinations/tanzania/zanzibar).
+
 ## How many days do you need?
 
 - **7 days:** the Namanga route, with 2 nights in the Serengeti.
@@ -104,6 +154,12 @@ Often not. Ask your operator in writing.
 
 **Is it cheaper to combine than to do one country?**
 Not necessarily; Tanzanian park fees are generally higher and logistics add cost. Request side-by-side quotes.
+
+**How much does a Kenya and Tanzania safari cost?**
+Our 7- and 8-day cross-border itineraries start from about US$1,050 and US$1,200 per person at budget level (six travellers), with mid-range and luxury options above that. Visas, tips and flights are extra.
+
+**Do I need a new Kenya eTA if I return to Kenya from Tanzania?**
+The eTA is single-entry, so you'll usually need a new one, although guidance suggests an exception for short trips to other East African Community countries. Check your route with us.
 
 **Which border is better?**
 Namanga is the established route to Arusha and the northern circuit; Isebania/Sirari is the route if you want the Mara and Serengeti in one trip.

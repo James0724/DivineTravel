@@ -18,6 +18,15 @@ last_verified: 2026-10-24
 
 **Choose Lake Nakuru National Park if you want a proper game-drive safari with rhinos and birdlife, and Lake Naivasha if you prefer a gentler day with a boat ride, walking among giraffes and zebra on Crescent Island, and an earlier return to Nairobi.** Both are in the Rift Valley, both are doable in a day, and both are sometimes combined, though the combined version makes for a very long day.
 
+## Key takeaways
+
+- **Lake Nakuru** is a proper game-drive park: black and white rhinos, Rothschild's giraffe, buffalo, lions and huge numbers of birds.
+- **Lake Naivasha** is a gentler lake day: a boat safari for hippos and fish eagles, plus a walking safari on Crescent Island.
+- **Both are doable as day trips from Nairobi**, but doing both in one day means 12–14 hours away.
+- **Two days** lets you enjoy both properly, or combine a lake with the Masai Mara.
+- **Nakuru's park fee** is US$90 per non-resident adult (KWS, October 2025); Naivasha charges per activity instead.
+- **Don't count on flamingos at Nakuru**; numbers rise and fall with the water level.
+
 ## Quick comparison
 
 | | Lake Nakuru National Park | Lake Naivasha |
@@ -70,6 +79,31 @@ Naivasha is a freshwater lake with hotels, flower farms and wildlife around its 
 
 **Not ideal for:** anyone expecting big-game viewing like the Mara.
 
+## About Lake Nakuru National Park
+
+Lake Nakuru National Park covers about **188 km²** around a shallow soda lake in the Rift Valley ([Wikipedia](https://en.wikipedia.org/wiki/Lake_Nakuru)). It's one of Kenya's most important **rhino sanctuaries**, and one of the few parks where you can see both black and white rhinos on a single game drive. Endangered **Rothschild's giraffes** were brought in from western Kenya in the late 1970s and now thrive here ([Africa Geographic](https://travel.africageographic.com/destinations/kenya/lake-nakuru-and-lake-naivasha)). The park is fenced, compact and easy to cover in a day, with viewpoints such as **Baboon Cliff** over the lake and the **Makalia Falls** in the south.
+
+## Where to stay overnight
+
+If you turn a day trip into an overnight, both lakes have plenty of choice:
+
+- **Around Lake Naivasha:** lakeside lodges and hotels with gardens running down to the water, where hippos sometimes graze at night.
+- **In or near Lake Nakuru National Park:** lodges and tented camps that put you on the game-drive tracks early.
+
+An overnight lets you take a sunset boat ride at Naivasha and an early morning drive at Nakuru, the best light for both. Our guide to [tented camps, lodges and hotels](/en/african-travel-blog/tented-camp-vs-lodge-vs-hotel-safari-accommodation) explains the different styles, and our [2 Days Lake Nakuru & Naivasha Safari](/en/safaris/2-days-lake-nakuru-and-naivasha-safari) includes a night between the two.
+
+## Combining the lakes with the Masai Mara
+
+Lake Naivasha is a natural stop on the way from Nairobi to the Masai Mara, which breaks up the long drive. A popular plan is a **night at Naivasha, then two or three nights in the Mara**, as on our [4 Days Lake Naivasha & Masai Mara Safari](/en/safaris/4-days-lake-naivasha-and-masai-mara-safari). For more time and more parks, add Amboseli on a five-day loop. Read our guides to [Masai Mara park fees](/en/african-travel-blog/masai-mara-park-fees-2026-2027) and the [best luxury Masai Mara lodges](/en/african-travel-blog/best-luxury-safari-lodges-masai-mara).
+
+## Best time to visit the lakes
+
+Both lakes can be visited all year:
+
+- **Dry seasons** (roughly January–February and June–October) make game drives easier and roads less muddy.
+- **Rainy seasons** turn the Rift Valley green and are excellent for birds, especially when migratory species arrive from around November.
+- **Flamingos** at Nakuru depend on water levels and food, not the calendar; ask us about current numbers before you go.
+
 ## Can you do both in a day?
 
 Operators offer combined Nakuru and Naivasha trips that run about **12–14 hours**, with a morning game drive at Nakuru and an afternoon boat ride at Naivasha. ([Expedia listing](https://www.expedia.com/things-to-do/from-nairobi-lakes-nakuru-naivasha-national-park-day-tour.a4578115.activity-details)) It's long and means lots of driving. If you can, choose one lake and do it well, or turn it into an overnight: see our [2 Days Lake Nakuru & Naivasha Safari](/en/safaris/2-days-lake-nakuru-and-naivasha-safari).
@@ -100,6 +134,12 @@ Hippos can be dangerous, so boats keep a safe distance. Follow the boatman's ins
 
 **Which is better for kids?**
 Naivasha's gentle activities generally suit younger children. Nakuru's long game drive suits older kids who enjoy animals.
+
+**Can I see rhinos at Lake Nakuru?**
+Yes. Lake Nakuru is one of Kenya's main rhino sanctuaries, and both black and white rhinos are regularly seen.
+
+**Can I combine Lake Naivasha with the Masai Mara?**
+Yes. Naivasha sits on the way from Nairobi to the Mara, so a night there breaks up the drive. See our 4-day Naivasha and Mara safari.
 
 **Do the prices include park fees?**
 On our pages, park fees and conservancy charges are listed as included. Confirm on your quote.

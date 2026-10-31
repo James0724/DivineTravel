@@ -18,7 +18,16 @@ last_verified: 2026-10-24
 
 **If you are staying on Kenya's south coast, you can reach Tsavo East National Park on a long single-day trip or a two-day overnight safari, and the overnight option is the better choice if you can spare the time.** The day trip is possible but involves roughly 11–14 hours away, much of it on the road. Two days give you sunrise and sunset game drives with far less rushing.
 
-This guide compares both, with real itineraries, costs and what to expect.
+This guide compares both, with real itineraries, costs and what to expect, plus the park's landmarks, where to stay overnight and how to combine Tsavo with the rest of a beach holiday.
+
+## Key takeaways
+
+- **Two days beats one:** the day trip means 11–14 hours away from your hotel; the overnight adds sunset and sunrise drives.
+- **Tsavo East is huge**, about 13,747 km², famous for red-dusted elephants and wide open plains.
+- **Landmarks** include the Galana River, Lugard Falls, Mudanda Rock and the Yatta Plateau, often described as the world's longest lava flow.
+- **Park fee:** KWS lists non-resident adults at US$80 per day (October 2025 schedule).
+- **Best time:** the dry seasons, roughly June–October and January–February, when animals gather at water.
+- **Our tours** include pick-up from your Diani hotel and park fees; check the page you're booking.
 
 ## How far is Tsavo East from Diani?
 
@@ -66,6 +75,20 @@ Sunrise and late afternoon are when predators are active and the light is best. 
 
 Tsavo East is vast, flat and open. It is quieter than the Mara, but animals can be spread out, so sightings vary. Be honest with yourself: it is a good safari, not a guaranteed Big Five show.
 
+## Tsavo East's landmarks
+
+Tsavo East covers about **13,747 km²**, and together with neighbouring Tsavo West forms one of the largest protected areas in Africa ([Wikipedia](https://en.wikipedia.org/wiki/Tsavo_East_National_Park)). On a game drive you're likely to pass some of these:
+
+- **The Galana River:** a green ribbon through the dry plains, where elephants, buffalo and hippos gather and crocodiles bask on the banks.
+- **Lugard Falls:** a series of rapids and rock channels on the Galana, named after the colonial administrator Frederick Lugard. It's not a true waterfall, but the water-carved rock is striking.
+- **Mudanda Rock:** a long rock outcrop, about 1.6 km, that collects rainwater in a natural dam below. In the dry season, elephants come to drink there, and you can watch from the rock.
+- **The Yatta Plateau:** a long, flat-topped ridge along the park's western side, widely described as the world's longest lava flow at around 290–300 km.
+- **Aruba Dam:** a reservoir in the south of the park that draws wildlife in the dry months; it's on most 2-day itineraries.
+
+## Where to stay overnight in Tsavo East
+
+On a 2-day safari, you'll spend the night in a lodge or tented camp inside the park or just outside a gate. Options range from simple tented camps to comfortable lodges with pools and waterholes in view. Staying inside or close to the park means you're on the tracks at first light without a long drive. If you'd like to understand the difference between tented camps and lodges, see our guide to [tented camp vs lodge vs hotel](/en/african-travel-blog/tented-camp-vs-lodge-vs-hotel-safari-accommodation). Our [2 Days Tsavo East Safari from Diani Beach](/en/safaris/2-days-tsavo-east-safari-from-diani-beach) includes the overnight.
+
 ## Park fee
 
 KWS lists non-resident adult entry to Tsavo East at **US$80 per day** under its October 2025 schedule, per press reports of the official document. ([Hapakenya](https://hapakenya.com/2025/09/30/kws-announces-new-park-fees-effective-october-1-2025)) ⚠ Confirm on the KWS site. Our tour pages state that Tsavo East entry fees are included in the price, so check what you see on the page you are booking.
@@ -84,6 +107,22 @@ KWS lists non-resident adult entry to Tsavo East at **US$80 per day** under its 
 - **Entry rules:** foreign visitors need a Kenya eTA and the new mandatory health insurance: see our [Kenya eTA guide](/en/african-travel-blog/kenya-eta-for-safari-travellers).
 - **Advisories:** the FCDO advises against travel in coastal areas near the Tana and Galana rivers (north-east of the Tsavo area). Tsavo East itself is a standard safari destination, but confirm your route with your operator and read [Is Kenya safe for a safari?](/en/african-travel-blog/is-kenya-safe-for-safari).
 
+## Tsavo East with children
+
+A Tsavo trip is a highlight of many family beach holidays, but plan the pace:
+
+- **Younger children** usually manage the 2-day safari better than the long day trip.
+- **Pack snacks, water, a hat and something to do** for the drive.
+- **Choose a lodge with a pool** for the hot afternoon break.
+- **Malaria prevention** applies in Tsavo as on the coast; ask your doctor before you travel.
+
+## Combining Tsavo East with the rest of your trip
+
+- **With Tsavo West:** the neighbouring park adds volcanic landscapes and different scenery; a 3-day trip can cover both.
+- **With Amboseli:** add elephants under Kilimanjaro on a longer road safari between the coast and Nairobi.
+- **With the Masai Mara:** fly from the coast to the Mara for a classic big-cat safari; see our [best luxury Masai Mara lodges](/en/african-travel-blog/best-luxury-safari-lodges-masai-mara) and [Masai Mara park fees](/en/african-travel-blog/masai-mara-park-fees-2026-2027).
+- **Where to stay on the coast:** our guide to the [best Diani beach resorts](/en/african-travel-blog/best-beach-resorts-diani-beach-and-bush) covers boutique and family resorts that pair well with a Tsavo trip.
+
 ## Should you do a safari from the coast at all?
 
 Yes if you want a taste of wildlife and your schedule is limited. If wildlife is the main reason for your trip, consider flying to the Mara or Amboseli instead. See our guide to [safari vs beach holiday in East Africa](/en/african-travel-blog/safari-vs-beach-holiday-east-africa) and our [beach resort accommodations](/en/accommodations/beach-resorts).
@@ -98,6 +137,12 @@ Yes. Our vehicles are pop-up roof 4x4s, the standard for Tsavo.
 
 **Can I combine it with the Mara?**
 Yes, via Nairobi and a longer itinerary. See [Kenya safari packages](/en/safaris/kenya).
+
+**Why are Tsavo's elephants red?**
+They dust-bathe in the park's iron-rich red soil, which coats their skin and helps protect it from sun and insects.
+
+**What is the Yatta Plateau?**
+A long, flat-topped ridge along Tsavo East's western side, widely described as the world's longest lava flow, at around 290–300 km.
 
 **Is the park fee included?**
 On our tour pages, Tsavo East park entry is listed as included. Always confirm in your quote.

@@ -20,6 +20,15 @@ last_verified: 2026-10-24
 
 Below: what you pay for, how a flight unfolds, when to go, how to book, and who should skip it.
 
+## Key takeaways
+
+- **Price:** roughly **US$420–650 per person** in 2026 listings, usually including a bush breakfast and transfers from nearby camps.
+- **Duration:** about an hour in the air, at sunrise, with a pre-dawn pick-up.
+- **Who can fly:** rules vary by operator; one major operator requires children to be at least 8 years old and 1.2 m tall.
+- **Best time:** July to October for the migration herds below you, but flights run all year.
+- **Book early** in peak season; flights can be cancelled for wind or low cloud, so check the refund policy.
+- **Plan at least two nights** in the Mara so the flight doesn't cost you a game drive.
+
 ## How much does a Mara balloon safari cost?
 
 Published 2026–2027 prices vary by operator and season:
@@ -77,6 +86,41 @@ A balloon flight shows landscapes, not close-ups. You may see herds, rivers and 
 - You are travelling with young children. Many operators set minimum ages. ⚠ Confirm age and weight rules with the operator.
 - Your main goal is photography; our [safari photography guide](/en/african-travel-blog/safari-photography-from-vehicle) explains why a vehicle is better for most wildlife shots.
 
+## Who can fly? Age, height and weight rules
+
+Each operator sets its own rules, and they differ:
+
+| Operator / listing | Children | Weight |
+|---|---|---|
+| Governors' Balloon Safaris | At least 8 years old and taller than 1.2 m | Ask the operator |
+| A Talek-area balloon operator | No children under 3 | No fixed limit; passengers over about 250 lb (113 kg) should say so in advance for basket balance |
+| One reseller listing | Minimum age 7 and height 1.4 m | Passengers over 120 kg may need two tickets |
+
+Sources: [Governors' Balloon Safaris FAQ](https://governorsballoonsafaris.odoo.com/faqs); [Trek Africa Tours](https://trekafricatours.com/?p=28633); [Musement listing](https://www.musement.com/uk/mombaca/maasai-mara-hot-air-balloon-safari-221710/). Because the rules vary, tell us everyone's age, height and approximate weight when you book, and we'll match you with a suitable operator. Pregnant travellers and anyone with back, neck or heart conditions should check with the operator and their doctor.
+
+## Where do balloon flights launch?
+
+Several operators fly over different parts of the Mara, and each launches from its own site. Governors' Balloon Safaris, for example, launches from behind Little Governors' Camp in the Musiara area of the reserve, and guests at nearby camps can join. Others fly from the Talek area and other parts of the reserve. **Your camp's location decides which operator is practical**: the closer the launch site, the later your wake-up call and the shorter your drive in the dark. When we plan your trip, we choose a camp and operator that work together.
+
+## What to wear and bring
+
+- **Warm layers:** the hour before sunrise is cold, even in the hottest months. A fleece or light down jacket is ideal.
+- **Closed, flat shoes** for climbing into the basket and walking on rough ground after landing.
+- **A hat** that won't blow away (no wide brims), and **sunglasses** for later.
+- **Your camera** on a strap; there's no room for bulky bags in the basket.
+- **Your park ticket** if the day's reserve fee isn't included; your guide will organise this.
+
+## Photography from the basket
+
+- **Use a fast shutter speed:** the balloon moves gently, so 1/500 s or faster keeps images sharp.
+- **A mid-range zoom (24–105 mm) is ideal** for landscapes and herds; a longer lens helps for animals near the landing site.
+- **Shoot the sunrise early**, then turn your attention to the shadows of the balloon on the plains and the herds below.
+- **Put the camera down for a few minutes.** Many guests say the silence and the view are the part they remember most.
+
+## A balloon morning for honeymoons and celebrations
+
+Balloon flights are a classic honeymoon or anniversary moment. Many couples pair the flight with a stay at one of the Mara's best camps; see our guide to the [best luxury safari lodges in the Masai Mara](/en/african-travel-blog/best-luxury-safari-lodges-masai-mara). Tell us you're celebrating and we'll ask the operator and your camp about small touches on the day.
+
 ## How to book
 
 1. **Choose your dates** and the camp where you will sleep: some camps are closer to launch sites.
@@ -97,6 +141,15 @@ Commercial balloon operations in Kenya are regulated, but, like any aviation act
 
 **Can I see the wildebeest crossing from a balloon?**
 Usually no; crossings occur at rivers at specific times, and the balloon drifts with the wind. You may see herds on the plains.
+
+**How old do children have to be for a balloon safari?**
+It depends on the operator. Governors' Balloon Safaris requires children to be at least 8 years old and taller than 1.2 m; other operators set different limits.
+
+**Is there a weight limit for the Masai Mara balloon?**
+Some operators have no fixed limit but ask heavier passengers to tell them in advance so the basket can be balanced; others may require two tickets above a certain weight. Tell us when you book.
+
+**What should I wear on a balloon safari?**
+Warm layers for the cold pre-dawn start, closed flat shoes and a hat that won't blow off.
 
 **Does the park fee apply?**
 Yes; confirm whether it is in the balloon price.

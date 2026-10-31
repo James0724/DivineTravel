@@ -18,7 +18,16 @@ last_verified: 2026-10-24
 
 **For international visitors, a mountain gorilla permit in Rwanda is US$1,500 per person, and in Uganda it is US$800 per person for foreign non-residents, but one operator reports Uganda's price rising to US$1,000 for treks from 1 January 2027.** Both prices cover a single trek of one hour with a gorilla family, and they are only part of the total trip cost.
 
-Prices and rules differ by nationality and residency, change with notice, and have recently shifted. This guide gives you the numbers with their sources, flags what we couldn't confirm, and compares total costs.
+Prices and rules differ by nationality and residency, change with notice, and have recently shifted. This guide gives you the numbers with their sources, flags what we couldn't confirm, and compares total costs, along with habituation and chimpanzee permits, booking and refunds, and where to stay.
+
+## Key takeaways
+
+- **Rwanda:** US$1,500 per person for foreign visitors, with promotions for some residents.
+- **Uganda:** US$800 per person for foreign non-residents, with a reported rise to US$1,000 from 1 January 2027.
+- **Both permits** buy one visit of up to an hour with a habituated gorilla family, in a group of up to eight visitors.
+- **Uganda's Gorilla Habituation Experience** costs about US$1,500 and gives you around four hours with a family being habituated.
+- **Book 6–12 months ahead** for peak months; permits are sold first come, first served and are usually non-refundable.
+- **Total trip cost**, not just the permit, decides which country is cheaper; Uganda usually wins on longer trips.
 
 ## Gorilla permit prices at a glance
 
@@ -71,6 +80,39 @@ Permit price is only part of it:
 
 Rwanda can be cheaper overall for a short 2–3 day trek, thanks to short transfers, even though the permit costs more. Uganda tends to win for longer itineraries that add Queen Elizabeth or chimp tracking. Our detailed comparison is in [Uganda vs Rwanda gorilla trekking](/en/african-travel-blog/uganda-vs-rwanda-gorilla-trekking). ⚠ We have not compared actual itinerary quotes here; use the figures as guides.
 
+## Gorilla habituation and chimpanzee permits
+
+Gorillas aren't the only primate permit on most itineraries. Uganda Wildlife Authority's published tariff (valid to mid-2026) lists, for foreign non-residents ([Uganda Safari Travel Guide](https://ugandasafaritravelguide.com/cost-of-gorilla-permits/); [Duma Explorer](https://www.dumaexplorer.com/blog/gorilla-trek-cost-uganda-rwanda-permits-prices)):
+
+| Uganda permit | Foreign non-resident price | Notes |
+|---|---|---|
+| Gorilla trekking | US$800 | Reported rise to US$1,000 from January 2027 |
+| Gorilla Habituation Experience | US$1,500 | About four hours with a family being habituated; Bwindi only |
+| Chimpanzee trekking (Kibale) | US$250 | One operator reports a rise to US$300 in 2027 |
+| Chimpanzee habituation (Kibale) | US$300 | A longer day with researchers |
+| Chimpanzee trekking (Kyambura Gorge) | US$100 | Smaller, lower-density population |
+
+Foreign non-residents usually book chimpanzee permits through a licensed tour operator. In **Rwanda**, chimpanzee tracking takes place in **Nyungwe Forest**; ask us for the current RDB price. Our guide to [where to stay for gorilla trekking](/en/african-travel-blog/where-to-stay-gorilla-trekking-bwindi-volcanoes) covers lodges for both gorillas and chimps.
+
+## How to book a gorilla permit
+
+1. **Choose the country and dates.** Have one or two backup dates ready.
+2. **Check availability.** Permits are sold first come, first served, and each gorilla family takes only a small group per day.
+3. **Pay a deposit to secure it.** Operators commonly ask for about 30% up front to request a permit, with the balance before it's issued ([Silverback Gorilla Tours](https://silverbackgorillatours.com/buying-gorilla-permits)).
+4. **Send your passport details.** Permits are issued in the traveller's name and checked at the briefing.
+5. **Book the lodge to match.** In Uganda, your permit names a Bwindi sector, so stay in that sector.
+
+You can book directly with the park authority, but most travellers book through an operator who also handles lodges and transfers. Either way, pay only licensed operators or the official authorities.
+
+## Refunds and changes
+
+Permits are expensive and usually **non-refundable**, so treat the booking as final:
+
+- **Rwanda:** sources describe RDB permits as non-refundable; some operators can help reschedule for a fee ([Katona Tours](https://www.katonatours.com/gorilla-permit-cancellation-policy-in-uganda-and-rwanda)).
+- **Uganda:** refund rules are set by UWA, not the operator, and published summaries conflict, so check the current terms when you book.
+- **Travel insurance** that covers cancellation is the best protection against illness or flight problems.
+- **Health rules:** you won't be allowed to trek if you're unwell, because gorillas can catch human illnesses.
+
 ## How far ahead to book
 
 Permits are limited. Our guidance on the website says permits in Uganda can sell out months ahead, especially in the peak seasons of July–September and December–January, and recommends booking at least six months ahead (up to 12 for peak travel). Read more in [how far in advance to book a safari](/en/african-travel-blog/how-far-in-advance-book-safari). ⚠ The 2027 price change may encourage early booking; make sure you understand the refund and date-change policy before you pay.
@@ -92,6 +134,15 @@ Treks range from about one to several hours and sometimes more, often steep and 
 
 **Can children go?**
 The minimum age is generally 15.
+
+**How much is the Gorilla Habituation Experience in Uganda?**
+About US$1,500 per person for foreign non-residents under UWA's published tariff. It gives you around four hours with a gorilla family that is still being habituated, in Bwindi.
+
+**How much is chimpanzee trekking in Kibale?**
+About US$250 per person for foreign non-residents under the tariff valid to mid-2026; one operator reports a rise to US$300 in 2027.
+
+**Where should I stay for gorilla trekking?**
+Near the park headquarters in Rwanda, or in the Bwindi sector named on your permit in Uganda. See our guide to [gorilla trekking lodges](/en/african-travel-blog/where-to-stay-gorilla-trekking-bwindi-volcanoes).
 
 **Can I combine gorillas with a Kenya safari?**
 Yes, with flights between Nairobi and Entebbe or Kigali. Browse our [Uganda safaris](/en/safaris/uganda), [Rwanda safaris](/en/safaris/rwanda) and the [Rwanda gorilla and chimpanzee trek](/en/safaris/rwanda-gorilla-and-chimpanzee-trek).
