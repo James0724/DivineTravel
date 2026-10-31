@@ -57,8 +57,8 @@ describe('publishPosts', () => {
     const before = await db.collection('posts').findOne({ slug: LEGACY.slug })
     const res = await publishPosts(db, newPosts, { now: new Date('2026-10-30T09:00:00Z') })
 
-    expect(res.inserted).toHaveLength(10)
-    expect(await db.collection('posts').countDocuments()).toBe(11)
+    expect(res.inserted).toHaveLength(newPosts.length)
+    expect(await db.collection('posts').countDocuments()).toBe(newPosts.length + 1)
     expect(await db.collection('posts').findOne({ slug: LEGACY.slug })).toEqual(before)
   })
 
@@ -113,7 +113,7 @@ describe('publishPosts', () => {
     expect(draft!.publishedAt).toBeUndefined()
 
     const dry = await publishPosts(db, newPosts.slice(1), { dryRun: true })
-    expect(dry.inserted).toHaveLength(9)
+    expect(dry.inserted).toHaveLength(newPosts.length - 1)
     expect(await db.collection('posts').countDocuments()).toBe(2)
   })
 })
@@ -122,7 +122,7 @@ describe('Post model', () => {
   it('validates every new post including relatedSafaris and coverImageAlt', async () => {
     await publishPosts(db, newPosts)
     const docs = await PostModel.find({ slug: { $in: newPosts.map((p) => p.slug) } })
-    expect(docs).toHaveLength(10)
+    expect(docs).toHaveLength(newPosts.length)
     for (const doc of docs) {
       await expect(doc.validate()).resolves.toBeUndefined()
       expect(doc.relatedSafaris.length).toBeGreaterThan(0)

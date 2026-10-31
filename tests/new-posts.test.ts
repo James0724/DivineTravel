@@ -22,9 +22,9 @@ const SNAPSHOT = path.join(ROOT, '.local', 'snapshot')
 const hasSnapshot = existsSync(path.join(SNAPSHOT, 'safaris.json'))
 
 describe('new SEO-plan posts', () => {
-  it('has all ten posts with unique slugs', () => {
-    expect(posts).toHaveLength(10)
-    expect(new Set(posts.map((p) => p.slug)).size).toBe(10)
+  it('has all fifteen posts with unique slugs', () => {
+    expect(posts).toHaveLength(15)
+    expect(new Set(posts.map((p) => p.slug)).size).toBe(15)
   })
 
   describe.each(posts.map((p) => [p.slug, p] as const))('%s', (_slug, post) => {
@@ -104,11 +104,15 @@ describe('new SEO-plan posts', () => {
   it.skipIf(!hasSnapshot)('is in sync with the drafts and config (run `npm run blog:build` if this fails)', () => {
     const safaris = JSON.parse(readFileSync(path.join(SNAPSHOT, 'safaris.json'), 'utf8'))
     const live = JSON.parse(readFileSync(path.join(SNAPSHOT, 'posts.json'), 'utf8')) as { slug: string }[]
+    const destinations = (
+      JSON.parse(readFileSync(path.join(SNAPSHOT, 'destinations.json'), 'utf8')) as { slug: string; location?: { country?: string } }[]
+    ).flatMap((d) => (d.location?.country ? [{ slug: d.slug, country: d.location.country }] : []))
     const drafts = NEW_POSTS.map((c) => readFileSync(path.join(ROOT, 'content', 'blog', 'drafts', c.file), 'utf8'))
     const ctx = {
       safaris,
       postSlugs: [...live.map((p) => p.slug), ...drafts.map((d) => parseFrontMatter(d).meta.slug)],
       staticPaths: STATIC_PATHS,
+      destinations,
     }
     const rebuilt = NEW_POSTS.map((cfg, i) => ({ ...buildPostFromDraft(drafts[i], cfg, ctx), author: cfg.author }))
     expect(rebuilt).toEqual(posts)

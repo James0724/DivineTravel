@@ -71,6 +71,8 @@ export interface BuildContext {
   postSlugs: string[]
   /** Non-dynamic site paths that may be linked, without the /en prefix */
   staticPaths: string[]
+  /** Destination pages (/destinations/{country}/{slug}) that may be linked */
+  destinations?: { slug: string; country: string }[]
 }
 
 export interface BuiltPost {
@@ -209,6 +211,7 @@ export function findLinkProblems(html: string, ctx: BuildContext): string[] {
   const safariSlugs = new Set(ctx.safaris.map((s) => s.slug))
   const postSlugs = new Set(ctx.postSlugs)
   const statics = new Set(ctx.staticPaths)
+  const destinations = new Set((ctx.destinations ?? []).map((d) => `${d.country.toLowerCase()}/${d.slug}`))
 
   for (const [, href] of html.matchAll(/<a href="([^"]+)"/g)) {
     if (/^https:\/\//.test(href)) continue
@@ -225,12 +228,15 @@ export function findLinkProblems(html: string, ctx: BuildContext): string[] {
     const rest = m[1] ?? '/'
     const safari = rest.match(/^\/safaris\/([^/]+)$/)
     const post = rest.match(/^\/african-travel-blog\/([^/]+)$/)
+    const destination = rest.match(/^\/destinations\/([a-z]+\/[^/]+)$/)
     if (safari) {
       if (!safariSlugs.has(safari[1]) && !COUNTRY_SAFARI_PAGES.includes(safari[1])) {
         problems.push(`unknown safari: ${href}`)
       }
     } else if (post) {
       if (!postSlugs.has(post[1])) problems.push(`unknown blog post: ${href}`)
+    } else if (destination) {
+      if (!destinations.has(destination[1])) problems.push(`unknown destination: ${href}`)
     } else if (!statics.has(rest)) {
       problems.push(`unknown page: ${href}`)
     }
@@ -244,25 +250,6 @@ function headingIndex(tokens: Token[], heading: string): number {
   return tokens.findIndex(
     (t) => t.type === 'heading' && (t as Token & { depth: number }).depth === 2 && stripInlineMd((t as Token & { text: string }).text) === heading,
   )
-}
-
-/**
- * Characters of paragraph/list text needed to fill the height of a side figure
- * on a desktop screen, so the next heading doesn't leave a gap under it.
- */
-export const MIN_WRAP_TEXT = 420
-export const MIN_WRAP_TEXT_TALL = 680
-
-/** Length of the run of paragraphs and lists starting at `from` — the text that wraps a side figure */
-function textBeside(blocks: Token[], from: number): number {
-  let total = 0
-  for (let i = from; i < blocks.length; i++) {
-    const t = blocks[i]
-    if (t.type === 'space') continue
-    if (t.type !== 'paragraph' && t.type !== 'list') break
-    total += stripInlineMd(t.raw).replace(/\s+/g, ' ').length
-  }
-  return total
 }
 
 export function buildPostFromDraft(markdown: string, config: DraftConfig, ctx: BuildContext): BuiltPost {
@@ -280,9 +267,8 @@ export function buildPostFromDraft(markdown: string, config: DraftConfig, ctx: B
 
   // Placement: call-outs and wide figures go after the section's first block,
   // galleries at the end of the section, and side figures straight after the
-  // heading so the section's text wraps around them. Side figures go in last so
-  // the wrap check below sees the final layout.
-  const inserts: { after: string; html: string; at: 'first' | 'end' | 'heading'; minText?: number }[] = [
+  // heading, so the section opens with its photo.
+  const inserts: { after: string; html: string; at: 'first' | 'end' | 'heading' }[] = [
     ...config.tourCallouts.map((c) => {
       const safari = ctx.safaris.find((s) => s.slug === c.safari)
       if (!safari) throw new Error(`tour call-out references unknown safari "${c.safari}"`)
@@ -294,7 +280,7 @@ export function buildPostFromDraft(markdown: string, config: DraftConfig, ctx: B
     ...(config.galleries ?? []).map((g) => ({ after: g.after, html: galleryHtml(g), at: 'end' as const })),
     ...config.figures
       .filter((f) => f.layout !== 'wide')
-      .map((f) => ({ after: f.after, html: figureHtml(f), at: 'heading' as const, minText: f.tall ? MIN_WRAP_TEXT_TALL : MIN_WRAP_TEXT })),
+      .map((f) => ({ after: f.after, html: figureHtml(f), at: 'heading' as const })),
   ]
   for (const ins of inserts) {
     const h = headingIndex(blocks, ins.after)
@@ -306,11 +292,6 @@ export function buildPostFromDraft(markdown: string, config: DraftConfig, ctx: B
     } else if (ins.at === 'end') {
       at = blocks.findIndex((t, i) => i > h && t.type === 'heading' && (t as Token & { depth: number }).depth <= 2)
       if (at === -1) at = blocks.length
-    } else {
-      const wrapText = textBeside(blocks, at)
-      if (wrapText < ins.minText!) {
-        throw new Error(`not enough text beside the side figure under "${ins.after}" (${wrapText} < ${ins.minText} characters); use another section or a wide figure`)
-      }
     }
     const block = `${ins.html}\n`
     const html: Token = { type: 'html', raw: block, text: block, block: true, pre: false }

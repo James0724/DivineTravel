@@ -9,7 +9,6 @@ import {
   galleryHtml,
   takeawaysToBox,
   tourCalloutHtml,
-  MIN_WRAP_TEXT,
   buildPostFromDraft,
   type DraftConfig,
   type BuildContext,
@@ -167,6 +166,13 @@ describe('findLinkProblems', () => {
     expect(findLinkProblems(html, CTX)).toEqual([])
   })
 
+  it('accepts known destination pages and flags unknown ones', () => {
+    const ctx = { ...CTX, destinations: [{ slug: 'diani-beach', country: 'Kenya' }] }
+    expect(findLinkProblems('<a href="/en/destinations/kenya/diani-beach">x</a>', ctx)).toEqual([])
+    expect(findLinkProblems('<a href="/en/destinations/uganda/diani-beach">x</a>', ctx)).toHaveLength(1)
+    expect(findLinkProblems('<a href="/en/destinations/kenya/atlantis">x</a>', ctx)).toHaveLength(1)
+  })
+
   it('flags unknown targets, missing locale and http links', () => {
     const html = ['/en/safaris/nope', '/en/african-travel-blog/nope', '/contact', '/en/nowhere', 'http://insecure.org']
       .map((h) => `<a href="${h}">x</a>`)
@@ -222,24 +228,13 @@ describe('buildPostFromDraft', () => {
     expect(() => buildPostFromDraft(DRAFT, CONFIG, { ...CTX, postSlugs: ['test-post'] })).toThrow(/unknown blog post/)
   })
 
-  // Section one made long enough to wrap a side figure
-  const LONG = 'Plenty of text to sit beside the photo. '.repeat(Math.ceil(MIN_WRAP_TEXT / 30))
-  const longSection: [string, string][] = [['Second paragraph [EDITOR: add a quote].', LONG]]
   const side = { after: 'Section one', src: 'https://res.cloudinary.com/x/image/upload/v1/s.jpg', alt: 'Side alt', layout: 'right' as const }
 
-  it('puts a side figure straight after its heading so the section text wraps it', () => {
-    const body = buildPostFromDraft(DRAFT, { ...CONFIG, figures: [side], replace: longSection }, CTX).body
+  it('puts a side figure straight after its heading, so the section opens with its photo', () => {
+    const body = buildPostFromDraft(DRAFT, { ...CONFIG, figures: [side] }, CTX).body
     expect(body).toContain(
       '<h2>Section one</h2>\n<figure class="right"><img src="https://res.cloudinary.com/x/image/upload/v1/s.jpg" alt="Side alt"></figure>\n<p>First paragraph',
     )
-  })
-
-  it('rejects a side figure in a section without enough text to wrap it', () => {
-    expect(() => buildPostFromDraft(DRAFT, { ...CONFIG, figures: [side] }, CTX)).toThrow(/not enough text beside/)
-    // A tall figure needs more text than a standard one
-    expect(() =>
-      buildPostFromDraft(DRAFT, { ...CONFIG, figures: [{ ...side, tall: true }], replace: [['Second paragraph [EDITOR: add a quote].', LONG.slice(0, MIN_WRAP_TEXT)]] }, CTX),
-    ).toThrow(/not enough text beside/)
   })
 
   it('can place a wide figure at the end of its section instead', () => {

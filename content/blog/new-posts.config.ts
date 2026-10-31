@@ -42,7 +42,15 @@ export const STATIC_PATHS = [
   '/faq',
   '/safaris',
   '/african-travel-blog',
+  '/accommodations',
   '/accommodations/beach-resorts',
+  '/accommodations/luxury-lodges',
+  '/accommodations/tented-camps',
+  '/destinations',
+  '/destinations/kenya',
+  '/destinations/tanzania',
+  '/destinations/uganda',
+  '/destinations/rwanda',
   '/safari-types/fly-in',
   '/tools/travel-visa-guide',
   '/tools/safari-cost-calculator',
@@ -125,6 +133,12 @@ const IMG = {
   ngorongoroCraterHerds: `${CLD}v1782646607/web_images/safaripackages/qxyxllapiuvhb2bpxw5e.jpg`,
   arushaWildebeest: `${CLD}v1782836781/web_images/destinations/hypnoyn52lokf65gwowh.jpg`,
   mountMeru: `${CLD}v1782839031/web_images/destinations/higswn4hbkk22tf8k6ns.jpg`,
+  zanzibarCoast: `${CLD}v1782836106/web_images/destinations/qoja0hatkvo3ag3gzfn0.jpg`,
+  watamuBeach: `${CLD}v1782839145/web_images/destinations/c1hskmf9uzhrbb2tcgdq.jpg`,
+  malindiPalms: `${CLD}v1782839092/web_images/destinations/giautm9jfyjiupzkmaze.jpg`,
+  kisiteMangroves: `${CLD}v1782839304/web_images/destinations/o7qhbqfjkxwq1se6smci.jpg`,
+  lakeKivu: `${CLD}v1782838344/web_images/destinations/xfjsm4wiswrizj78qgdk.jpg`,
+  queenElizabethTreeLion: `${CLD}v1782835819/web_images/destinations/svd9v3jdr22yabfgkocn.jpg`,
   tarangireElephants: `${CLD}v1782838947/web_images/destinations/yp4lcvxwrezk082lk7hz.jpg`,
 } as const
 
@@ -989,6 +1003,430 @@ export const NEW_POSTS: NewPostConfig[] = [
     ],
     replace: [
       ['(page as of 24 October 2026). [EDITOR: confirm before publishing.]', '(checked 30 October 2026).'],
+    ],
+  },
+  // ── 11 ──────────────────────────────────────────────────────────────────
+  {
+    file: '11-best-luxury-safari-lodges-masai-mara.md',
+    category: 'destinations',
+    tags: ['masai mara', 'luxury safari', 'safari lodges', 'conservancies', 'kenya'],
+    author: AUTHOR,
+    featured: true,
+    cover: {
+      src: IMG.elephantsPastTents,
+      alt: 'An elephant herd with calves walking past green canvas safari tents below wooded hills',
+    },
+    figures: [
+      {
+        after: 'What is the best luxury lodge in the Masai Mara?',
+        layout: 'right',
+        src: IMG.tentInterior,
+        alt: 'Inside a luxury safari tent: a wooden bed with a travel trunk, woven baskets on the wall and armchairs by a window onto the bush',
+        caption: 'At the top end, "tent" means a full suite under canvas.',
+      },
+      {
+        after: "Understanding the Mara's lodge locations",
+        layout: 'wide',
+        src: IMG.maraRiverAerial,
+        alt: 'Aerial view of a shallow river in the Masai Mara with zebras crossing and two safari vehicles parked on the green bank',
+        caption: 'The Mara River runs through the reserve; camps near it are closest to the migration crossings.',
+      },
+      {
+        after: 'Which lodges are best for the Great Migration?',
+        layout: 'left',
+        src: IMG.migrationRiverCrossing,
+        alt: 'A long column of wildebeest crossing a brown river between wooded banks during the Great Migration',
+        caption: 'Crossing days are unpredictable, so a riverside base saves hours of driving.',
+      },
+      {
+        after: 'Fly-in or drive from Nairobi?',
+        layout: 'wide',
+        src: IMG.aircraftLanding,
+        alt: 'A single-engine light aircraft coming in to land on a grass airstrip under heavy grey cloud',
+        caption: 'Light aircraft reach the Mara airstrips in under an hour from Nairobi.',
+      },
+      {
+        after: 'How many nights should you stay in the Masai Mara?',
+        layout: 'right',
+        src: IMG.bushBreakfastSunrise,
+        alt: 'Four guests in orange camp chairs watching the sun rise over the plains, with breakfast laid out on folding tables',
+        caption: 'Three nights gives you time for a slow morning like this one.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Best luxury lodges for families, couples, first-timers and photographers',
+        images: [
+          {
+            src: IMG.balloonOverGrassland,
+            alt: 'A green-striped hot air balloon floating low over grassland beside a flat-topped acacia',
+            caption: 'A sunrise balloon flight for couples',
+          },
+          {
+            src: IMG.lionCoupleGoldenLight,
+            alt: 'A maned male lion and a lioness resting together on green grass in evening light',
+            caption: 'Big cats for photographers',
+          },
+          {
+            src: IMG.guestsOpenVehicleWildebeest,
+            alt: 'Guests in an open-sided safari vehicle watching wildebeest run across a dusty riverbed',
+            caption: 'Migration action for first-timers',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'When should you book a migration-season lodge?',
+        safari: '3-days-masai-mara-great-wildebeest-migration-safari',
+        blurb: 'A ready-made migration itinerary that we can upgrade to any of the lodges in this guide.',
+      },
+    ],
+    relatedSafaris: [
+      'the-ultimate-3-day-masai-mara-big-five-safari',
+      '3-days-masai-mara-great-wildebeest-migration-safari',
+      '4-days-lake-naivasha-and-masai-mara-safari',
+    ],
+  },
+
+  // ── 12 ──────────────────────────────────────────────────────────────────
+  {
+    file: '12-best-hotels-in-nairobi-before-after-safari.md',
+    category: 'planning',
+    tags: ['nairobi', 'hotels', 'where to stay', 'safari planning', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.nairobiSkyline,
+      alt: 'Nairobi’s city-centre skyline, with the round-topped Kenyatta International Convention Centre tower, seen across trees and a rail yard',
+    },
+    figures: [
+      {
+        after: 'Where should you stay in Nairobi before a safari?',
+        layout: 'wide',
+        position: 'end',
+        src: IMG.airstripLightAircraft,
+        alt: 'A white light aircraft parked on a red-earth bush airstrip edged by trees',
+        caption: 'Most flights to the Masai Mara leave from Wilson Airport, so where you sleep the night before matters.',
+      },
+      {
+        after: "Karen and Langata: the safari traveller's favourite",
+        layout: 'wide',
+        src: IMG.lionPairNnp,
+        alt: 'A male lion and a lioness standing in long grass, looking towards the camera',
+        caption: 'Karen and Langata sit beside Nairobi National Park, home to lion and rhino.',
+      },
+      {
+        after: 'Nairobi with children',
+        layout: 'left',
+        src: IMG.zebrasCloseUp,
+        alt: 'Two zebras standing close together in dry grass, one resting its head on the other’s back',
+        caption: 'A short game drive fits easily into a family day in Nairobi.',
+      },
+      {
+        after: 'How to use a spare day in Nairobi',
+        layout: 'right',
+        src: IMG.vehiclesOnTrack,
+        alt: 'Several safari vehicles spaced out along a winding dirt track across open grassland',
+        caption: 'A morning game drive is the best use of a spare few hours.',
+      },
+      {
+        after: 'Safety, transfers and practical tips',
+        layout: 'left',
+        src: IMG.divineGuideVehicle,
+        alt: 'A Divine Travel Nest Safaris team member in a branded hoodie standing beside a safari Land Cruiser parked in town',
+        caption: 'A pre-booked driver who meets you at arrivals is the simplest start.',
+      },
+    ],
+    galleries: [
+      {
+        after: "Karen and Langata: the safari traveller's favourite",
+        images: [
+          {
+            src: IMG.rhinosByTrack,
+            alt: 'Two rhinos on the grassy edge of a dirt track, watched from a safari vehicle',
+            caption: 'Rhinos beside the track',
+          },
+          {
+            src: IMG.nnpGateDivineVehicle,
+            alt: 'A Divine Travel Nest Safaris Land Cruiser at the Nairobi National Park main gate',
+            caption: 'Nairobi National Park main gate',
+          },
+          {
+            src: IMG.lionessWithCubs,
+            alt: 'A lioness lying in dry grass with her cubs curled up against her',
+            caption: 'A lioness with her cubs',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'How we choose your Nairobi hotel',
+        safari: 'nairobi-national-park-half-day-tour-and-sheldrick-elephant-orphanage',
+        blurb: 'Game drive and the elephant orphanage in one half day, easy to fit around a Nairobi hotel night.',
+      },
+    ],
+    relatedSafaris: [
+      'half-day-nairobi-national-park-safari',
+      'nairobi-national-park-half-day-tour-and-sheldrick-elephant-orphanage',
+      'full-day-nairobi-national-park-safari',
+    ],
+  },
+
+  // ── 13 ──────────────────────────────────────────────────────────────────
+  {
+    file: '13-best-beach-resorts-diani-beach-and-bush.md',
+    category: 'destinations',
+    tags: ['diani beach', 'beach resorts', 'beach and bush', 'honeymoon', 'kenya coast'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.dianiBeach,
+      alt: 'A wide white-sand beach with calm turquoise water and trees along the shore at Diani',
+    },
+    figures: [
+      {
+        after: "Why Diani is Kenya's favourite beach-and-bush finish",
+        layout: 'right',
+        src: IMG.emptyBeachFootprints,
+        alt: 'Footprints across an empty white-sand beach beside a calm turquoise sea, with palms in the distance',
+        caption: 'After early game drives, an empty beach is the perfect reset.',
+      },
+      {
+        after: 'How to get to Diani from your safari',
+        layout: 'left',
+        src: IMG.airstripLightAircraft,
+        alt: 'A white light aircraft parked on a red-earth airstrip edged by trees',
+        caption: 'Flying to Ukunda puts you on the beach the same afternoon.',
+      },
+      {
+        after: 'Things to do in Diani between beach days',
+        layout: 'right',
+        tall: true,
+        src: IMG.colobusMonkey,
+        alt: 'A black-and-white colobus monkey sitting on a lichen-covered branch',
+        caption: 'Diani’s coastal forest is home to black-and-white colobus monkeys.',
+      },
+      {
+        after: 'Add one more safari from Diani',
+        layout: 'wide',
+        src: IMG.tsavoEastRedElephant,
+        alt: 'A red-dusted elephant walking past zebras on the dry red plains of Tsavo East',
+        caption: 'Tsavo East’s red elephants are a day trip or an overnight from Diani.',
+      },
+      {
+        after: 'Practical tips for your Diani stay',
+        layout: 'wide',
+        position: 'end',
+        src: IMG.kisiteMangroves,
+        alt: 'Aerial view of mangrove-fringed islands in shallow turquoise water at Kisite-Mpunguti',
+        caption: 'Plan reef and boat trips around the tides.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Diani, Watamu or Zanzibar?',
+        images: [
+          {
+            src: IMG.watamuBeach,
+            alt: 'A coral rock outcrop on a white-sand beach beside turquoise water at Watamu',
+            caption: 'Watamu',
+          },
+          {
+            src: IMG.zanzibarCoast,
+            alt: 'Aerial view of turquoise water along the Zanzibar coast, with beachfront hotels and a jetty',
+            caption: 'Zanzibar',
+          },
+          {
+            src: IMG.malindiPalms,
+            alt: 'Coconut palms and beach umbrellas along the sand at Malindi',
+            caption: 'Malindi',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Add one more safari from Diani',
+        safari: 'tsavo-east-national-park-day-trip-from-diani-or-1-day-tsavo-east-safari',
+        blurb: 'Early pick-up from your Diani hotel, game drives in Tsavo East, back by the evening.',
+      },
+    ],
+    relatedSafaris: [
+      'tsavo-east-national-park-day-trip-from-diani-or-1-day-tsavo-east-safari',
+      '2-days-tsavo-east-safari-from-diani-beach',
+      '4-days-lake-naivasha-and-masai-mara-safari',
+    ],
+  },
+
+  // ── 14 ──────────────────────────────────────────────────────────────────
+  {
+    file: '14-where-to-stay-gorilla-trekking-bwindi-volcanoes.md',
+    category: 'planning',
+    tags: ['gorilla trekking', 'bwindi', 'volcanoes national park', 'uganda', 'rwanda'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.youngGorillaUgandaTour,
+      alt: 'A young mountain gorilla lying in thick green undergrowth and looking up at the camera',
+    },
+    figures: [
+      {
+        after: 'Rwanda or Uganda: how the lodge choice differs',
+        layout: 'wide',
+        position: 'end',
+        src: IMG.nyungweMistyForest,
+        alt: 'Mist rising from steep, densely forested hills in Nyungwe Forest, Rwanda',
+        caption: 'Both countries’ gorillas live in steep, high mountain forest.',
+      },
+      {
+        after: 'Adding chimpanzees: where to stay in Nyungwe',
+        layout: 'right',
+        src: IMG.chimpsKibale,
+        alt: 'Two chimpanzees among palm fronds and leaves in Kibale National Park, Uganda',
+        caption: 'Chimpanzees in Kibale, Uganda’s classic chimp-tracking forest.',
+      },
+      {
+        after: 'Luxury lodge, mid-range or community lodge?',
+        layout: 'left',
+        src: IMG.gorillaFamilyRwandaTour,
+        alt: 'A group of mountain gorillas, including a youngster, resting together in dense green vegetation',
+        caption: 'The encounter is the same whichever lodge you choose.',
+      },
+      {
+        after: 'What a gorilla trekking day looks like at your lodge',
+        layout: 'right',
+        src: IMG.hikersGreenHills,
+        alt: 'A line of hikers with day packs walking a dirt trail through steep green hills',
+        caption: 'Treks can take anything from one to several hours.',
+      },
+      {
+        after: 'Getting to your gorilla lodge',
+        layout: 'left',
+        src: IMG.kigaliCity,
+        alt: 'Kigali from above: office blocks and red-roofed houses among trees on a green hillside',
+        caption: 'Most Rwanda gorilla trips begin in Kigali.',
+      },
+      {
+        after: 'The Gorilla Habituation Experience',
+        layout: 'wide',
+        src: IMG.gorillaMgahinga,
+        alt: 'An adult mountain gorilla sitting among green foliage and looking towards the camera',
+        caption: 'The Habituation Experience gives you much longer with a gorilla family.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Combine your gorilla lodge with more of Rwanda and Uganda',
+        images: [
+          {
+            src: IMG.lakeBunyonyi,
+            alt: 'Islands and inlets of Lake Bunyonyi under a cloudy sky, seen from the hills above',
+            caption: 'Lake Bunyonyi, Uganda',
+          },
+          {
+            src: IMG.lakeKivu,
+            alt: 'Calm water and small wooded islands on Lake Kivu under a pale sky',
+            caption: 'Lake Kivu, Rwanda',
+          },
+          {
+            src: IMG.queenElizabethTreeLion,
+            alt: 'A lioness resting on a thick tree branch in Queen Elizabeth National Park',
+            caption: 'Queen Elizabeth NP, Uganda',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'How to match your permit, lodge and transfers',
+        safari: 'rwanda-gorilla-and-chimpanzee-trek',
+        blurb: 'Gorillas in Volcanoes and chimps in Nyungwe, with permits, lodges and transfers arranged for you.',
+      },
+    ],
+    relatedSafaris: ['rwanda-gorilla-and-chimpanzee-trek', 'primates-of-uganda'],
+  },
+
+  // ── 15 ──────────────────────────────────────────────────────────────────
+  {
+    file: '15-tented-camp-vs-lodge-vs-hotel-safari-accommodation.md',
+    category: 'planning',
+    tags: ['safari accommodation', 'tented camps', 'safari lodges', 'safari budget', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.tentInterior,
+      alt: 'Inside a safari tent: a wooden bed with a travel trunk, woven baskets on the wall and armchairs by a window onto the bush',
+    },
+    figures: [
+      {
+        after: 'What is a tented camp?',
+        layout: 'right',
+        src: IMG.elephantsPastTents,
+        alt: 'An elephant herd with calves walking past green canvas safari tents below wooded hills',
+        caption: 'In an unfenced camp, wildlife sometimes walks right past your tent.',
+      },
+      {
+        after: 'Are tented camps safe?',
+        layout: 'left',
+        src: IMG.lionCoupleGoldenLight,
+        alt: 'A maned male lion and a lioness lying side by side on short green grass in warm evening light',
+        caption: 'You may hear lions at night; stay in your tent after dark.',
+      },
+      {
+        after: "A night in a tented camp: what it's really like",
+        layout: 'right',
+        tall: true,
+        src: IMG.bushBreakfastSunrise,
+        alt: 'Four guests in orange camp chairs watching the sun rise over the plains, with breakfast laid out on folding tables',
+        caption: 'Many camps end a morning drive with breakfast in the bush.',
+      },
+      {
+        after: 'What do budget, mid-range and luxury really mean?',
+        layout: 'wide',
+        position: 'end',
+        src: IMG.vehiclesOnTrack,
+        alt: 'Several safari vehicles spaced out along a winding dirt track across open grassland',
+        caption: 'Budget tiers change the vehicle and the lodge, not the wildlife.',
+      },
+      {
+        after: 'Inside the reserve, outside it, or in a conservancy?',
+        layout: 'left',
+        src: IMG.maraRiverAerial,
+        alt: 'Aerial view of a shallow river in the Masai Mara with zebras crossing and two safari vehicles parked on the green bank',
+        caption: 'Inside the reserve, you’re on the tracks at first light.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Which accommodation suits you?',
+        images: [
+          {
+            src: IMG.topiBesideVehicle,
+            alt: 'Topi antelope in golden grass in front of a pop-up-roof safari vehicle with guests',
+            caption: 'First-timers: an easy game drive',
+          },
+          {
+            src: IMG.balloonAboveVehicles,
+            alt: 'A striped hot air balloon in the sky above safari vehicles on a dirt track through acacia woodland',
+            caption: 'Couples: a sunrise balloon flight',
+          },
+          {
+            src: IMG.emptyBeachFootprints,
+            alt: 'Footprints across an empty white-sand beach beside a calm turquoise sea',
+            caption: 'Everyone: a beach finish',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Mixing styles on one trip',
+        safari: '4-days-lake-naivasha-and-masai-mara-safari',
+        blurb: 'Available at budget, mid-range and luxury level, so you choose the accommodation style.',
+      },
+    ],
+    relatedSafaris: [
+      '3-days-masai-mara-great-wildebeest-migration-safari',
+      '4-days-lake-naivasha-and-masai-mara-safari',
+      'the-ultimate-3-day-masai-mara-big-five-safari',
     ],
   },
 ]

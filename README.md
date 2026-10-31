@@ -138,16 +138,20 @@ on the site does not.
 - **Editor:** the admin post editor has an *Insert image* button. Choose from
   **Site images** (every photo already used on safari, destination,
   accommodation and blog pages), the **Media library**, or a URL. Alt text is
-  required; caption is optional. Pick a **layout**: *Right* or *Left* (4:3, or
-  4:5 with *Tall*; the text wraps beside the photo), *Wide* (16:9, breaks out of
-  the column on desktop) or *Original shape*. Images are saved as `<figure>`
-  elements. The editor also supports tables, note boxes and an HTML source view.
-- **Magazine layout:** a post that uses any photo layout is shown wide
-  (`lib/blog/richLayout.ts`): each section becomes a numbered card, a section's
-  side photo gets its own large sticky column, the text is larger and darker for
-  easy reading, and photos drift gently with the scroll
-  (`components/journal/RichArticleEffects.tsx`, off for reduced-motion users).
-  Posts without photo layouts keep the original narrow design.
+  required; caption is optional. Pick a **layout**: *Right* or *Left* (a large
+  3:2 photo at the start of the section), *Wide* (16:9) or *Original shape*.
+  Images are saved as `<figure>` elements. The editor also supports tables, note
+  boxes, key-takeaways boxes and an HTML source view.
+- **Blog layout with sidebar:** a post that uses any photo layout
+  (`lib/blog/richLayout.ts`) reads as a classic single-column blog with larger,
+  darker text, plus a sticky sidebar (`components/journal/BlogSidebar.tsx`):
+  numbered "In this guide" contents that highlight the section being read, the
+  tours for the article, related reading and a free-quote button. Photos fade
+  in and drift slightly as you scroll
+  (`components/journal/RichArticleEffects.tsx`, motion off for reduced-motion
+  users). Posts without photo layouts keep the original design.
+- **Key takeaways:** a `## Key takeaways` bullet list in a draft becomes a
+  highlighted box under the introduction (`takeawaysToBox`).
 - **Galleries:** `<div class="gallery">` with three `<figure>`s shows three equal
   4:5 photos with captions over them (a swipeable strip on phones).
 - **Rendering:** Cloudinary images in the article body get a resized `srcset`
@@ -156,9 +160,8 @@ on the site does not.
   photos of different sizes line up. All layout styles (`figure.left/right/wide`,
   `.gallery`, `.note`, `.table-wrap`, `.tour-callout`, `ol.steps`) are opt-in by
   class, so posts written earlier look the same as before.
-- **Side figures need text:** `npm run blog:build` refuses a left/right figure
-  in a section without enough text to wrap it (`MIN_WRAP_TEXT` in
-  `lib/blog/buildPost.ts`), so sections don't end in a gap.
+- **Link checks:** `npm run blog:build` fails on any link to a tour, post,
+  destination page (`/destinations/{country}/{park}`) or page that doesn't exist.
 - **Post fields:** `coverImageAlt` (cover alt text) and `relatedSafaris` (safari
   slugs shown as "Tours for this article" cards under the post; tours with no
   price set are skipped). Both are optional.
