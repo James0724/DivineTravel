@@ -20,6 +20,27 @@ last_verified: 2026-10-24
 
 This guide gives you a realistic picture of weather, wildlife and costs so you can decide whether to go and which parks to choose. (This post is about December specifically. For the full-year picture, see our [best time to visit Kenya for a safari](/en/african-travel-blog/best-time-to-visit-kenya-for-a-safari).)
 
+## Key takeaways
+
+- **Weather:** the short rains bring afternoon showers, warm days (around 30°C at midday in the Mara) and green landscapes.
+- **The migration has mostly left** the Mara for Tanzania by December, but resident lions, leopards, cheetahs and elephants stay all year.
+- **Birdlife peaks** as Palearctic migrants arrive, and many antelope give birth on the fresh grass.
+- **It's high season for fees and lodges:** about US$200 per day in the Mara, festive rates and minimum stays over Christmas and New Year.
+- **Book early,** especially for the Christmas and New Year fortnight.
+- **Great combinations:** the Mara for big cats, Amboseli for elephants under Kilimanjaro, and Diani for the beach.
+
+## December at a glance
+
+| | What to expect |
+|---|---|
+| Weather | Warm days, cool mornings, short afternoon showers |
+| Wildlife | Resident predators, elephants, newborn antelope, migratory birds |
+| Migration | Mostly in Tanzania's Serengeti |
+| Crowds | Calm in early December; busy over Christmas and New Year |
+| Mara fee (non-resident adult) | About US$200 per day (July–December rate) |
+| Lodge prices | High, with festive supplements around Christmas and New Year |
+| Best for | Families on school holidays, photographers, safari-and-beach trips |
+
 ## Weather in December
 
 The "short rains" fall in November and December. One safari-camp guide describes them as scattered afternoon bursts rather than constant rain, with midday highs around **30°C** and early mornings near **18°C** in the Mara. ([Governors' Camp, December in the Masai Mara](https://www.governorscamp.com/locations/kenya/masai-mara/december/)) Expect:
@@ -67,6 +88,47 @@ December is classed as **high season** in the Masai Mara: reporting puts the non
 
 **Option C: Safari + coast.** Spend 2 days in Tsavo East, then relax in Diani. See the [2-day Tsavo East safari from Diani](/en/safaris/2-days-tsavo-east-safari-from-diani-beach).
 
+## Christmas and New Year on safari
+
+Spending the festive season in the bush is a special experience, and camps put real effort into it: bush dinners, carols round the fire and New Year's Eve under the stars. It's also the busiest and most expensive fortnight of the year, so plan carefully:
+
+- **Book 9–12 months ahead** for the best-located camps over Christmas and New Year.
+- **Expect minimum stays**, often three or four nights, and festive supplements on top of peak rates. Some luxury lodges, such as Angama Mara, apply their highest rates over the festive weeks; see our [best luxury Masai Mara lodges guide](/en/african-travel-blog/best-luxury-safari-lodges-masai-mara).
+- **Flights fill up** too: light-aircraft seats to the Mara and flights to the coast go early.
+- **Traffic out of Nairobi** is heavy on the days before Christmas, another reason to fly or leave early.
+- **Ask about the programme**: some camps hold a set Christmas dinner, which suits most guests but not all dietary needs.
+
+## Where to stay in December
+
+- **For the Mara:** a riverside or conservancy camp. With the herds gone, conservancies are especially peaceful in December; compare options in our guide to [tented camps vs lodges vs hotels](/en/african-travel-blog/tented-camp-vs-lodge-vs-hotel-safari-accommodation).
+- **Before and after:** a quiet garden hotel in Karen or a hotel near the airport; see the [best hotels in Nairobi](/en/african-travel-blog/best-hotels-in-nairobi-before-after-safari).
+- **On the coast:** December is a lovely time for the beach. Our guide to the [best Diani beach resorts](/en/african-travel-blog/best-beach-resorts-diani-beach-and-bush) explains which suit families and couples.
+
+## December safaris with children
+
+December coincides with school holidays in many countries, so family-friendly camps fill up first. Choose camps with **family tents or interconnecting rooms**, keep drives to three or four hours with younger children, and build in a pool afternoon. Malaria prevention matters in the rains, so talk to your doctor early. Combining two parks with a few beach days keeps everyone happy.
+
+## Photography in December
+
+December is a favourite month with photographers:
+
+- **Green backdrops** and dramatic storm skies make wildlife portraits stand out.
+- **Clear morning air** after rain gives sharp, colourful light.
+- **Rainbows and lightning** are common in the late afternoon.
+- **Mud and dust:** protect your gear with a rain cover and bring cleaning cloths.
+
+## December compared with other months
+
+| Months | Mara fee (non-resident adult) | Highlights |
+|---|---|---|
+| January – February | ~US$100/day | Dry, warm, good value |
+| March – May | ~US$100/day | Long rains; quietest and cheapest |
+| June | ~US$100/day | Drying out; herds may start to arrive late in the month |
+| July – October | ~US$200/day | Great Migration and river crossings |
+| November – December | ~US$200/day | Short rains, green scenery, births, migratory birds |
+
+The fee bands follow the Narok County schedule explained in our [Masai Mara park fees guide](/en/african-travel-blog/masai-mara-park-fees-2026-2027); the timing of the herds varies each year.
+
 ## Practical tips for a December safari
 
 - **Pack for both heat and rain.** A light rain jacket, hat, sunscreen and layers for early mornings. Our [packing checklist](/en/tools/packing-checklist) helps.
@@ -88,6 +150,12 @@ Christmas and New Year weeks are the busiest. The first half of December is calm
 
 **Can I see the migration in Tanzania in December?**
 The herds are in the Serengeti, so a Tanzania safari is the better route. See [Kenya vs Tanzania safari](/en/african-travel-blog/kenya-vs-tanzania-safari).
+
+**How far ahead should I book a Christmas safari in Kenya?**
+For the festive fortnight, 9–12 months ahead gives the best choice of camps and flights. Early December can usually be booked with less notice.
+
+**Is December a good month for a safari and beach holiday?**
+Yes. The coast is warm and sunny in December, so a few days in the Mara or Tsavo followed by Diani is a popular combination.
 
 ## Plan your December safari
 

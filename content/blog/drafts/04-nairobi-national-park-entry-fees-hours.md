@@ -18,19 +18,31 @@ last_verified: 2026-10-24
 
 **For non-resident adults, Nairobi National Park entry is US$80 per 24 hours under the Kenya Wildlife Service (KWS) fee schedule that took effect on 1 October 2025.** The park is open daily, sits about 7 km from Nairobi's city centre, and is the only national park in the world bordering a capital city skyline. ⚠ Confirm the current figure on the KWS site before you budget; fee schedules change.
 
-This guide covers the entry fees, opening hours, how to pay, the Sheldrick Wildlife Trust elephant orphanage visit, and when to go.
+This guide covers the entry fees for every visitor category, opening hours, how to pay, the Sheldrick Wildlife Trust elephant orphanage visit, the animal orphanage and Safari Walk, and when to go.
+
+## Key takeaways
+
+- **Non-resident adults pay US$80** and **non-resident children US$40** per 24 hours (KWS schedule from 1 October 2025).
+- **Kenyan residents and East African citizens** pay in shillings: KSh 1,350 and KSh 1,000 per adult respectively.
+- **The park is about 7 km from the city centre**; the Main Gate is on Lang'ata Road.
+- **Go early:** dawn drives give the best light and the most active wildlife.
+- **The Sheldrick elephant nursery** opens to the public from 11 am to noon daily, by advance booking, with KWS fees on top of the Trust's entry donation.
+- **A half day is enough** for most visitors; a full day lets you explore the quieter south of the park.
 
 ## Nairobi National Park entry fees
 
-According to the KWS schedule (October 2025) and press coverage of it, Nairobi National Park is classed in an "urban park" category, with different rates from the premium parks:
+Nairobi National Park sits in its own fee band in the KWS schedule. These are the rates from **1 October 2025**, per person per 24 hours:
 
-| Visitor | Approximate fee |
-|---|---|
-| Non-resident adult | US$80 per 24 hours |
-| Non-resident child | ⚠ reduced rate: check KWS schedule |
-| Kenyan citizen / East African resident | Lower rates in KSh: check KWS schedule |
+| Visitor | Adult | Child / student |
+|---|---|---|
+| Non-resident | US$80 | US$40 |
+| African citizen (non-resident) | US$40 | US$20 |
+| Kenya resident | KSh 1,350 | KSh 675 |
+| East African citizen | KSh 1,000 | KSh 500 |
 
-Sources: [KWS Conservation Fee schedule, October 2025](https://www.kws.go.ke/sites/default/files/2025-09/KWS%20Conservation%20Fee%20October%20%202025.pdf); [Hapakenya report](https://hapakenya.com/2025/09/30/kws-announces-new-park-fees-effective-october-1-2025). A proposed higher rate for Nairobi was challenged and quashed in court before these rates; make sure any article you read is not referring to that earlier proposal.
+Sources: [KWS Conservation Fee schedule, October 2025](https://www.kws.go.ke/sites/default/files/2025-09/KWS%20Conservation%20Fee%20October%20%202025.pdf); [Hapakenya report](https://hapakenya.com/2025/09/30/kws-announces-new-park-fees-effective-october-1-2025); [NTV Kenya](https://ntvkenya.co.ke/news/what-youll-pay-to-visit-kenyas-parks-starting-october-1/). A proposed higher rate for Nairobi was challenged and quashed in court before these rates; make sure any article you read is not referring to that earlier proposal. Guides differ slightly on the age bands for child rates (very young children are normally free), so check the KWS notice if your children are near a cut-off.
+
+**The "Nairobi Package":** KWS also sells a combined ticket covering Nairobi National Park, the **Nairobi Animal Orphanage** and the **Nairobi Safari Walk** near the Main Gate. Its non-resident child rate is US$55; ask us or KWS for the current adult rate if you'd like to add both.
 
 **Vehicle fees:** KWS typically charges a small fee for entering a vehicle. ⚠ Check the schedule for the current amount.
 
@@ -43,6 +55,10 @@ The park is generally open **6:00 am to 6:00 pm daily**, with the last entry ear
 ## Which gate?
 
 Nairobi National Park has several gates; the main one used by most visitors is the **Main Gate on Lang'ata Road**, close to the city. The **Sheldrick Wildlife Trust Nursery** is accessed from the **KWS Central Workshop Gate (also called the Magadi Gate)** on Magadi Road. ([SWT FAQs](https://sheldrickwildlifetrust.org/faqs))
+
+## About Nairobi National Park
+
+Nairobi National Park was established in **1946**, making it **Kenya's first national park**, and covers about **117 km²** of grassland, acacia bush and forest on the city's southern edge ([Wikipedia](https://en.wikipedia.org/wiki/Nairobi_National_Park)). It's fenced on the city sides and open to the south, where wildlife can move towards the Kitengela plains. The park is one of Kenya's most successful **rhino sanctuaries**, which is why rhino sightings here are often easier than in much larger parks. The city skyline behind grazing giraffes and rhinos is the image most visitors remember.
 
 ## What can you see?
 
@@ -85,6 +101,33 @@ Our combined [Nairobi National Park half-day tour with the Sheldrick Elephant Or
 - Keep windows and roof hatches under your guide's instructions; predators are close to the vehicle tracks.
 - Nairobi traffic can be heavy. Allow a generous buffer to catch a flight. See our [layover advice](/en/african-travel-blog/nairobi-layover-things-to-do).
 
+## The Nairobi Animal Orphanage and Safari Walk
+
+Near the Main Gate on Lang'ata Road, KWS runs two smaller attractions that suit families and short visits:
+
+- **The Nairobi Animal Orphanage**, founded in 1963, cares for orphaned and injured animals.
+- **The Nairobi Safari Walk**, a raised boardwalk through habitats representing Kenya's ecosystems, with close views of animals that are hard to see in the wild.
+
+They're useful on a rainy morning, with young children, or if you'd like to add something to a short game drive. The combined "Nairobi Package" ticket (above) covers both and the park.
+
+## A layover-friendly plan
+
+If you have **six to eight hours** between flights and are allowed to leave the airport (see our [Kenya eTA guide](/en/african-travel-blog/kenya-eta-for-safari-travellers)), a short visit is very doable:
+
+1. **Meet your driver at JKIA** and head to the park; traffic permitting, the Main Gate is not far.
+2. **Game drive for two to three hours**, focusing on rhino and lion territory.
+3. **Optional:** time your visit for the 11 am Sheldrick nursery hour (booked in advance).
+4. **Return to the airport** with a generous buffer for traffic and check-in.
+
+Read more in our guides to a [safari during a Nairobi layover](/en/african-travel-blog/safari-during-nairobi-layover) and the [best hotels in Nairobi](/en/african-travel-blog/best-hotels-in-nairobi-before-after-safari) if you'd rather stay a night.
+
+## Photography tips
+
+- **Early light** (the first two hours after opening) is softest and the animals are most active.
+- **A 100–400 mm lens** or a good superzoom covers most sightings; rhinos and lions are often close to the tracks.
+- **The skyline shot:** ask your guide for viewpoints where you can frame wildlife against the city.
+- **Bring a bean bag** to rest your lens on the vehicle window or roof.
+
 ## Frequently asked questions
 
 **Is Nairobi National Park worth it if I'm going to the Masai Mara?**
@@ -95,6 +138,15 @@ Yes, if you are a foreign visitor entering Kenya. See our [Kenya eTA guide](/en/
 
 **Can I do it in a short layover?**
 Often yes, if you have at least 8–10 hours between flights and your visa/eTA status is in order. Our [layover guide](/en/african-travel-blog/safari-during-nairobi-layover) explains timing.
+
+**How much is Nairobi National Park for children?**
+Non-resident children pay US$40 per 24 hours under the October 2025 KWS schedule; Kenyan resident children pay KSh 675 and East African citizen children KSh 500.
+
+**When was Nairobi National Park established?**
+In 1946. It was Kenya's first national park.
+
+**Can I see elephants in Nairobi National Park?**
+Elephants are not usually part of the park's resident wildlife. Visit the Sheldrick Wildlife Trust nursery to see orphaned baby elephants up close.
 
 ## Book a half-day safari
 

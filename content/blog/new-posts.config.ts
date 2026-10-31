@@ -473,7 +473,6 @@ export const NEW_POSTS: NewPostConfig[] = [
         '⚠ [EDITOR: confirm hours on KWS before publishing; we did not retrieve an official source in this research.]',
         'Check the current hours with KWS before you go, as they can change.',
       ],
-      ['| ⚠ reduced rate: check KWS schedule |', '| Reduced rate: check the KWS schedule |'],
       [
         '| Half day (about 4 hours) | Layovers, short stays |',
         '| Half day (about 5 hours) | Layovers, short stays |',
