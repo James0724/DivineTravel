@@ -24,6 +24,9 @@ async function main() {
 
   const safaris = await snap<SafariRef[]>('safaris')
   const livePosts = await snap<{ slug: string }[]>('posts')
+  const destinations = (await snap<{ slug: string; location?: { country?: string } }[]>('destinations')).flatMap((d) =>
+    d.location?.country ? [{ slug: d.slug, country: d.location.country }] : [],
+  )
 
   const drafts = await Promise.all(
     NEW_POSTS.map(async (cfg) => ({ cfg, md: await readFile(path.join(DRAFTS, cfg.file), 'utf8') })),
@@ -32,7 +35,7 @@ async function main() {
   const clash = newSlugs.filter((s) => livePosts.some((p) => p.slug === s))
   if (clash.length) throw new Error(`these slugs already exist on the live site: ${clash.join(', ')}`)
 
-  const ctx = { safaris, postSlugs: [...livePosts.map((p) => p.slug), ...newSlugs], staticPaths: STATIC_PATHS }
+  const ctx = { safaris, postSlugs: [...livePosts.map((p) => p.slug), ...newSlugs], staticPaths: STATIC_PATHS, destinations }
 
   const built = drafts.map(({ cfg, md }) => {
     try {
