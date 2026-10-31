@@ -24,18 +24,18 @@ describe('enhanceBlogBody', () => {
     expect(out).toContain('alt="Mara"')
   })
 
-  it('crops side figures to 4:3 (4:5 when tall) around the subject', () => {
+  it('crops side figures to 3:2 for the blog column around the subject', () => {
     const side = enhanceBlogBody(`<figure class="right"><img src="${CLD}" alt="Mara"></figure>`)
-    expect(side).toContain('/upload/f_auto,q_auto,w_960,c_fill,g_auto,ar_4:3/v123/')
-    expect(side).toContain('sizes="(max-width: 900px) 100vw, 520px"')
+    expect(side).toContain('/upload/f_auto,q_auto,w_1140,c_fill,g_auto,ar_3:2/v123/')
+    expect(side).toContain('sizes="(max-width: 840px) 100vw, 760px"')
     const tall = enhanceBlogBody(`<figure class="left tall"><img src="${CLD}" alt="Mara"></figure>`)
-    expect(tall).toContain('c_fill,g_auto,ar_4:5/v123/')
+    expect(tall).toContain('c_fill,g_auto,ar_3:2/v123/')
   })
 
   it('crops wide figures to 16:9 and offers large sizes', () => {
     const out = enhanceBlogBody(`<figure class="wide"><img src="${CLD}" alt="Mara"><figcaption>c</figcaption></figure>`)
-    expect(out).toContain('/upload/f_auto,q_auto,w_1080,c_fill,g_auto,ar_16:9/v123/')
-    expect(out).toContain('1920w"')
+    expect(out).toContain('/upload/f_auto,q_auto,w_1320,c_fill,g_auto,ar_16:9/v123/')
+    expect(out).toContain('1760w"')
   })
 
   it('crops every gallery photo to the same 4:5 shape', () => {

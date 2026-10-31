@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isRichBody, layoutRichBody } from '@/lib/blog/richLayout'
+import { addHeadingIds, isRichBody, layoutRichBody } from '@/lib/blog/richLayout'
 import { enhanceBlogBody } from '@/lib/blog/enhanceBody'
 import posts from '@/content/blog/new-posts.json'
 
@@ -24,33 +24,24 @@ describe('isRichBody', () => {
 })
 
 describe('layoutRichBody', () => {
-  it('keeps the opening text outside the cards', () => {
-    const out = layoutRichBody('<p>Lead</p><p>Two</p><h2>A</h2><p>Text</p>')
-    expect(out).toBe('<div class="rs-intro"><p>Lead</p><p>Two</p></div><section class="rs"><div class="rs-card"><h2>A</h2><p>Text</p></div></section>')
+  it('keeps the article as one column in its original order', () => {
+    const html = `<p>Lead</p><h2>A</h2>${side('right')}<p>Text</p>${gallery}<h2>B</h2><p>More</p>${wide}`
+    const out = layoutRichBody(html)
+    expect(out.replace(/<div class="frame">|<\/div>(?=<\/figure>|<figcaption>)/g, '')).toBe(html)
+    expect(out).not.toMatch(/<section|rs-card|rs-media/)
   })
 
-  it('puts a section with a side photo into a card + photo column', () => {
-    const out = layoutRichBody(`<h2>A</h2>\n${side('left tall')}\n<p>Text</p>`)
-    expect(out).toBe(
-      '<section class="rs rs--media rs--media-left"><div class="rs-card"><h2>A</h2><p>Text</p></div>' +
-        '<div class="rs-media"><figure class="left tall"><div class="frame"><img src="s.jpg" alt="S"></div><figcaption>Cap</figcaption></figure></div></section>',
+  it('frames side, wide and gallery photos but not captions', () => {
+    expect(layoutRichBody(side('left tall'))).toBe(
+      '<figure class="left tall"><div class="frame"><img src="s.jpg" alt="S"></div><figcaption>Cap</figcaption></figure>',
     )
-  })
-
-  it('moves wide photos and galleries out of a side-photo section to the full row below', () => {
-    const out = layoutRichBody(`<h2>A</h2>${side('right')}<p>Text</p>${gallery}<p>More</p>`)
-    expect(out).toContain('<div class="rs-card"><h2>A</h2><p>Text</p><p>More</p></div>')
-    expect(out).toMatch(/<div class="rs-after"><div class="gallery">(<figure><div class="frame"><img src="g.jpg" alt="G"><\/div><\/figure>){3}<\/div><\/div><\/section>$/)
-  })
-
-  it('keeps wide photos inside cards without a side photo, framed for parallax', () => {
-    const out = layoutRichBody(`<h2>A</h2><p>Text</p>${wide}`)
-    expect(out).toBe('<section class="rs"><div class="rs-card"><h2>A</h2><p>Text</p><figure class="wide"><div class="frame"><img src="w.jpg" alt="W"></div></figure></div></section>')
+    expect(layoutRichBody(wide)).toBe('<figure class="wide"><div class="frame"><img src="w.jpg" alt="W"></div></figure>')
+    expect(layoutRichBody(gallery)).toBe(`<div class="gallery">${'<figure><div class="frame"><img src="g.jpg" alt="G"></div></figure>'.repeat(3)}</div>`)
   })
 
   it('does not frame tour call-out thumbnails', () => {
     const callout = '<div class="tour-callout"><figure><img src="t.jpg" alt="T"></figure><p>Tour</p></div>'
-    expect(layoutRichBody(`<h2>A</h2>${callout}`)).toContain(callout)
+    expect(layoutRichBody(callout)).toBe(callout)
   })
 
   it.each(posts.map((p) => [p.slug, p.body] as const))('loses no content in %s', (_slug, body) => {
@@ -61,8 +52,23 @@ describe('layoutRichBody', () => {
       expect(count(out, re), String(re)).toBe(count(html, re))
     }
     expect(isRichBody(body)).toBe(true)
-    // every section is a card, and every side photo got its own column
-    expect(count(out, /<section class="rs/g)).toBe(count(html, /<h2/g))
-    expect(count(out, /<div class="rs-media">/g)).toBe(count(html, /<figure class="(left|right)/g))
+    // every layout photo is framed; tour call-out thumbnails are not
+    expect(count(out, /class="frame"/g)).toBe(count(html, /<figure class="(left|right|wide)/g) + 3 * count(html, /class="gallery"/g))
+  })
+})
+
+describe('addHeadingIds', () => {
+  it('gives each h2 a readable, unique id and returns the contents list', () => {
+    const { html, toc } = addHeadingIds('<h2>Best time to go</h2><p>x</p><h2>Best <em>time</em> to go</h2><h2>Park fees &amp; costs (2026)</h2>')
+    expect(html).toBe('<h2 id="best-time-to-go">Best time to go</h2><p>x</p><h2 id="best-time-to-go-2">Best <em>time</em> to go</h2><h2 id="park-fees-costs-2026">Park fees &amp; costs (2026)</h2>')
+    expect(toc).toEqual([
+      { id: 'best-time-to-go', text: 'Best time to go' },
+      { id: 'best-time-to-go-2', text: 'Best time to go' },
+      { id: 'park-fees-costs-2026', text: 'Park fees & costs (2026)' },
+    ])
+  })
+
+  it('keeps ids that are already there', () => {
+    expect(addHeadingIds('<h2 id="x">A</h2>')).toEqual({ html: '<h2 id="x">A</h2>', toc: [{ id: 'x', text: 'A' }] })
   })
 })

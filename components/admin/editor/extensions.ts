@@ -72,7 +72,8 @@ export const Figure = Node.create({
 /**
  * Class-carrying wrapper for the article's boxed blocks — `note` (check-before-
  * you-travel box), `tour-callout` (inline tour link), `table-wrap` (keeps
- * wide tables scrollable on phones) and `gallery` (a row of three figures). Without it the editor would strip these
+ * wide tables scrollable on phones), `gallery` (a row of three figures) and
+ * `takeaways` (the key-takeaways box). Without it the editor would strip these
  * <div>s the first time a rich post is re-saved.
  */
 export const Callout = Node.create({
@@ -91,7 +92,7 @@ export const Callout = Node.create({
   },
 
   parseHTML() {
-    return [{ tag: 'div.note' }, { tag: 'div.tour-callout' }, { tag: 'div.table-wrap' }, { tag: 'div.gallery' }]
+    return [{ tag: 'div.note' }, { tag: 'div.tour-callout' }, { tag: 'div.table-wrap' }, { tag: 'div.gallery' }, { tag: 'div.takeaways' }]
   },
 
   renderHTML({ HTMLAttributes }) {

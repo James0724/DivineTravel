@@ -8,7 +8,12 @@ import PostModel from "@/lib/db/models/Post";
 import SafariModel from "@/lib/db/models/Safari";
 import SafariCard from "@/components/safaris/SafariCard";
 import { enhanceBlogBody } from "@/lib/blog/enhanceBody";
-import { isRichBody, layoutRichBody } from "@/lib/blog/richLayout";
+import {
+  addHeadingIds,
+  isRichBody,
+  layoutRichBody,
+} from "@/lib/blog/richLayout";
+import BlogSidebar from "@/components/journal/BlogSidebar";
 import RichArticleEffects from "@/components/journal/RichArticleEffects";
 import {
   BreadcrumbSchema,
@@ -82,7 +87,10 @@ async function getRelatedSafaris(slugs?: string[]): Promise<Safari[]> {
   if (!slugs?.length) return [];
   try {
     await connectDB();
-    const safaris = await SafariModel.find({ slug: { $in: slugs }, active: true })
+    const safaris = await SafariModel.find({
+      slug: { $in: slugs },
+      active: true,
+    })
       .select("-itinerary -itineraryStops -faqs")
       .lean();
     const bySlug = new Map(
@@ -90,7 +98,9 @@ async function getRelatedSafaris(slugs?: string[]): Promise<Safari[]> {
     );
     return slugs.flatMap((slug) => {
       const safari = bySlug.get(slug);
-      return safari && getLowestPrice(safari.pricing, safari.tripLength) > 0 ? [safari] : [];
+      return safari && getLowestPrice(safari.pricing, safari.tripLength) > 0
+        ? [safari]
+        : [];
     });
   } catch {
     return [];
@@ -183,7 +193,94 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
     CATEGORY_LABELS[post.category as PostCategory] ?? post.category;
   // Posts using photo layouts get the wide magazine layout; older posts render as stored
   const rich = isRichBody(post.body);
-  const bodyHtml = rich ? layoutRichBody(enhanceBlogBody(post.body)) : enhanceBlogBody(post.body);
+  const { html: bodyHtml, toc } = rich
+    ? addHeadingIds(layoutRichBody(enhanceBlogBody(post.body)))
+    : { html: enhanceBlogBody(post.body), toc: [] };
+  // Show "Updated" when the post changed on a later day than it was published
+  const updated =
+    rich &&
+    post.updatedAt &&
+    post.publishedAt &&
+    new Date(post.updatedAt).toDateString() !==
+      new Date(post.publishedAt).toDateString()
+      ? post.updatedAt
+      : undefined;
+
+  const articleColumn = (
+    <div className="article-col">
+      {rich && toc.length > 2 && (
+        <details className="toc-inline">
+          <summary>In this guide</summary>
+          <ol>
+            {toc.map((t) => (
+              <li key={t.id}>
+                <a href={`#${t.id}`}>{t.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+      <div
+        id="article-content"
+        className="prose-blog"
+        dangerouslySetInnerHTML={{ __html: bodyHtml }}
+      />
+      {rich && <RichArticleEffects rootId="article-content" />}
+
+      {post.tags.length > 0 && (
+        <div className="article-tags">
+          {post.tags.map((tag) => (
+            <span key={tag} className="t">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {post.faqs && post.faqs.length > 0 && (
+        <div className="mt-14">
+          <h2
+            className="font-serif font-normal tracking-[-0.02em] text-bone-ink mb-6"
+            style={{ fontSize: "clamp(26px, 3vw, 36px)" }}
+          >
+            Frequently asked questions
+          </h2>
+          <div className="space-y-2">
+            {post.faqs.map((faq, i) => (
+              <details
+                key={i}
+                className="group border border-[rgba(31,29,24,0.14)] rounded-sm overflow-hidden"
+              >
+                <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none select-none font-sans text-sm font-medium text-bone-ink hover:bg-[rgba(31,29,24,0.03)] transition-colors">
+                  <span>{faq.question}</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="flex-shrink-0 text-bone-clay transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </summary>
+                <div className="px-5 pb-5 pt-1">
+                  <p className="font-sans text-[14px] leading-[1.7] text-bone-muted">
+                    {faq.answer}
+                  </p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -243,6 +340,7 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
           <div className="a-meta">
             <span className="cat">{categoryLabel}</span>
             <span>{formatDate(post.publishedAt)}</span>
+            {updated && <span>Updated {formatDate(updated)}</span>}
             <span>{post.readingTime} min read</span>
           </div>
           <h1>{post.title}</h1>
@@ -289,67 +387,14 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
 
       {/* ── Body ─────────────────────────────────────────────────────────────── */}
       <section className={rich ? "article-body article-rich" : "article-body"}>
-        <div className="article-col">
-          <div
-            id="article-content"
-            className="prose-blog"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
-          />
-          {rich && <RichArticleEffects rootId="article-content" />}
-
-          {post.tags.length > 0 && (
-            <div className="article-tags">
-              {post.tags.map((tag) => (
-                <span key={tag} className="t">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {post.faqs && post.faqs.length > 0 && (
-            <div className="mt-14">
-              <h2
-                className="font-serif font-normal tracking-[-0.02em] text-bone-ink mb-6"
-                style={{ fontSize: "clamp(26px, 3vw, 36px)" }}
-              >
-                Frequently asked questions
-              </h2>
-              <div className="space-y-2">
-                {post.faqs.map((faq, i) => (
-                  <details
-                    key={i}
-                    className="group border border-[rgba(31,29,24,0.14)] rounded-sm overflow-hidden"
-                  >
-                    <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none select-none font-sans text-sm font-medium text-bone-ink hover:bg-[rgba(31,29,24,0.03)] transition-colors">
-                      <span>{faq.question}</span>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="flex-shrink-0 text-bone-clay transition-transform duration-200 group-open:rotate-180"
-                        aria-hidden="true"
-                      >
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </summary>
-                    <div className="px-5 pb-5 pt-1">
-                      <p className="font-sans text-[14px] leading-[1.7] text-bone-muted">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+        {rich ? (
+          <div className="article-grid">
+            {articleColumn}
+            <BlogSidebar toc={toc} tours={relatedSafaris} posts={related} />
+          </div>
+        ) : (
+          articleColumn
+        )}
 
         {/* Author card */}
         <div className="author-card-article">
@@ -385,7 +430,10 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
       {relatedSafaris.length > 0 && (
         <section
           className="bg-bone-bg"
-          style={{ borderTop: "1px solid rgba(31,29,24,0.14)", padding: "80px 0" }}
+          style={{
+            borderTop: "1px solid rgba(31,29,24,0.14)",
+            padding: "80px 0",
+          }}
           aria-labelledby="article-tours-heading"
         >
           <div className="container-site">

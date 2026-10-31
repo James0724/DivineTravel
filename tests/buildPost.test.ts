@@ -7,6 +7,7 @@ import {
   findLinkProblems,
   figureHtml,
   galleryHtml,
+  takeawaysToBox,
   tourCalloutHtml,
   MIN_WRAP_TEXT,
   buildPostFromDraft,
@@ -258,5 +259,16 @@ describe('buildPostFromDraft', () => {
 
   it('rejects images without alt text', () => {
     expect(() => buildPostFromDraft(DRAFT, { ...CONFIG, figures: [{ ...CONFIG.figures[0], alt: '  ' }] }, CTX)).toThrow(/alt/)
+  })
+})
+
+describe('takeawaysToBox', () => {
+  it('turns the Key takeaways section into a box instead of a heading', () => {
+    const out = takeawaysToBox('Intro.\n\n## Key takeaways\n\n- One\n- Two\n\n## Next\n\nText')
+    expect(out).toBe('Intro.\n\n<div class="takeaways"><p><strong>Key takeaways</strong></p>\n\n- One\n- Two\n\n</div>\n\n## Next\n\nText')
+  })
+
+  it('leaves drafts without the section alone', () => {
+    expect(takeawaysToBox('A\n\n## B\n\nC')).toBe('A\n\n## B\n\nC')
   })
 })

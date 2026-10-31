@@ -141,6 +141,18 @@ export function extractFaqs(content: string): { content: string; faqs: { questio
   return { content: content.replace(re, ''), faqs }
 }
 
+/**
+ * Turns a "## Key takeaways" section (a bullet list) into a highlighted box
+ * that sits under the introduction, so it isn't another heading in the
+ * article's contents.
+ */
+export function takeawaysToBox(content: string): string {
+  return content.replace(
+    /\n## Key takeaways\n+([\s\S]*?)(?=\n## |$)/,
+    (_m, list: string) => `\n<div class="takeaways"><p><strong>Key takeaways</strong></p>\n\n${list.trim()}\n\n</div>\n`,
+  )
+}
+
 // ─── HTML builders ───────────────────────────────────────────────────────────
 
 const esc = (s: string) =>
@@ -261,7 +273,7 @@ export function buildPostFromDraft(markdown: string, config: DraftConfig, ctx: B
     content = content.split(from).join(to)
   }
   content = stripEditorial(content)
-  const { content: withoutFaqs, faqs } = extractFaqs(content)
+  const { content: withoutFaqs, faqs } = extractFaqs(takeawaysToBox(content))
 
   const tokens = Lexer.lex(withoutFaqs)
   const blocks: Token[] = [...tokens]

@@ -3,23 +3,55 @@
 import { useEffect } from "react";
 
 /**
- * Motion for magazine-layout articles (lib/blog/richLayout.ts):
- *  - section cards fade up as they enter the screen
- *  - photos drift slightly against the scroll (parallax) so they seem to float
+ * Light motion for articles with photo layouts (lib/blog/richLayout.ts):
+ *  - photos fade in as they come on screen
+ *  - each photo drifts a little inside its frame as you scroll (subtle parallax)
+ *  - the sidebar's "In this guide" link for the section being read is highlighted
  *
- * Only transforms and opacity change, written through CSS variables in one
- * requestAnimationFrame per scroll. Does nothing for visitors who ask for
- * reduced motion; without JavaScript every section is simply visible.
+ * The layout itself never moves. Only transforms and opacity change, written
+ * through CSS variables in one requestAnimationFrame per scroll. Visitors who
+ * ask for reduced motion get only the contents highlighting; without
+ * JavaScript photos simply show.
  */
 export default function RichArticleEffects({ rootId }: { rootId: string }) {
   useEffect(() => {
     const root = document.getElementById(rootId);
     if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Contents highlighting works for everyone, including reduced-motion visitors
+    const headings = Array.from(root.querySelectorAll<HTMLElement>("h2[id]"));
+    const links = new Map(
+      Array.from(document.querySelectorAll<HTMLAnchorElement>("a[data-toc]")).map((a) => [a.dataset.toc!, a]),
+    );
+    let current = "";
+    const highlight = () => {
+      const line = window.innerHeight * 0.3;
+      let id = "";
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= line) id = h.id;
+        else break;
+      }
+      if (id === current) return;
+      links.get(current)?.removeAttribute("aria-current");
+      if (id) links.get(id)?.setAttribute("aria-current", "true");
+      current = id;
+    };
+    let tocFrame = 0;
+    const onScroll = () => {
+      if (!tocFrame) tocFrame = requestAnimationFrame(() => ((tocFrame = 0), highlight()));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    highlight();
+    const stopToc = () => {
+      window.removeEventListener("scroll", onScroll);
+      if (tocFrame) cancelAnimationFrame(tocFrame);
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return stopToc;
 
     root.classList.add("fx");
 
-    const sections = Array.from(root.querySelectorAll<HTMLElement>(".rs, .rs-intro"));
+    const figures = Array.from(root.querySelectorAll<HTMLElement>("figure:has(> .frame), .gallery"));
     const reveal = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -29,13 +61,11 @@ export default function RichArticleEffects({ rootId }: { rootId: string }) {
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
     );
-    sections.forEach((s) => reveal.observe(s));
+    figures.forEach((f) => reveal.observe(f));
 
-    // Image inside its frame (--py) and, for side photos and gallery tiles, the whole figure (--float)
     const frames = Array.from(root.querySelectorAll<HTMLElement>(".frame"));
-    const floaters = Array.from(root.querySelectorAll<HTMLElement>(".rs-media > figure, .gallery > figure"));
     const visible = new Set<HTMLElement>();
     const watch = new IntersectionObserver(
       (entries) => {
@@ -47,25 +77,17 @@ export default function RichArticleEffects({ rootId }: { rootId: string }) {
       },
       { rootMargin: "20% 0px" },
     );
-    [...frames, ...floaters].forEach((el) => watch.observe(el));
+    frames.forEach((el) => watch.observe(el));
 
     let frame = 0;
     const update = () => {
       frame = 0;
       const vh = window.innerHeight;
-      // Gentler movement on phones
-      const strength = window.innerWidth < 900 ? 0.5 : 1;
       for (const el of visible) {
         const r = el.getBoundingClientRect();
-        // -1 when the element's centre is a screen below the middle, +1 a screen above
+        // -1 when the photo's centre is a screen below the middle, +1 a screen above
         const p = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / vh));
-        if (el.classList.contains("frame")) {
-          el.style.setProperty("--py", `${(p * 36 * strength).toFixed(1)}px`);
-        } else {
-          const i = Array.prototype.indexOf.call(el.parentElement?.children ?? [], el);
-          const dir = el.closest(".gallery") && i === 1 ? 1 : -1;
-          el.style.setProperty("--float", `${(dir * p * 28 * strength).toFixed(1)}px`);
-        }
+        el.style.setProperty("--py", `${(p * 18).toFixed(1)}px`);
       }
     };
     const schedule = () => {
@@ -76,6 +98,7 @@ export default function RichArticleEffects({ rootId }: { rootId: string }) {
     schedule();
 
     return () => {
+      stopToc();
       reveal.disconnect();
       watch.disconnect();
       window.removeEventListener("scroll", schedule);

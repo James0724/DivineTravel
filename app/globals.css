@@ -672,332 +672,395 @@
     text-decoration-thickness: 1px;
   }
 
-  /* ── Magazine layout ─────────────────────────────────────────────────────
-   * Posts that use photo layouts (lib/blog/richLayout.ts) get a wide page:
-   * sections as cards, side photos in their own sticky column, larger and
-   * higher-contrast text for comfortable reading, and gentle parallax
-   * (components/journal/RichArticleEffects.tsx). Everything is scoped to
-   * .article-rich, so older posts are untouched.
+  /* ── Blog layout for posts with photo layouts ──────────────────────────────
+   * A classic single-column blog (lib/blog/richLayout.ts): one reading
+   * column, large-but-contained photos in the flow of the text, larger and
+   * higher-contrast type for comfortable reading, and a gentle fade/drift on
+   * photos (components/journal/RichArticleEffects.tsx). Scoped to
+   * .article-rich, so older posts keep their original design.
    */
   .article-rich .article-col {
-    max-width: 1280px;
-  }
-  .article-rich .article-tags,
-  .article-rich .article-col > .mt-14 {
-    max-width: 920px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .article-rich .prose-blog {
-    counter-reset: rs;
+    max-width: 840px;
   }
 
   /* Readable type: bigger, darker, more generous */
+  .article-rich .prose-blog > p:first-child {
+    font-size: 23px;
+    line-height: 1.55;
+  }
+  .article-rich .prose-blog > p:first-child::first-letter {
+    font-size: 80px;
+  }
   .article-rich .prose-blog p {
-    font-size: 19.5px;
+    font-size: 19px;
     line-height: 1.8;
     color: #2a2620;
-    margin-bottom: 24px;
   }
   .article-rich .prose-blog ul li,
   .article-rich .prose-blog ol.steps li {
-    font-size: 19px;
+    font-size: 18.5px;
     line-height: 1.7;
     color: #2a2620;
-    padding-bottom: 14px;
-  }
-  .article-rich .prose-blog ul li {
-    padding-left: 30px;
   }
   .article-rich .prose-blog ul li::before {
     top: 12px;
-    width: 8px;
-    height: 8px;
   }
   .article-rich .prose-blog h2 {
-    font-size: clamp(32px, 3.4vw, 46px);
-    line-height: 1.08;
-    margin: 0 0 26px;
-  }
-  .article-rich .prose-blog h3 {
-    font-size: 13.5px;
+    font-size: clamp(32px, 3.2vw, 42px);
+    margin: 64px 0 22px;
   }
   .article-rich .prose-blog a {
     text-decoration-thickness: 1.5px;
-    font-weight: 500;
-  }
-  .article-rich .prose-blog .table-wrap {
-    border-radius: 14px;
-    background: #fff;
   }
   .article-rich .prose-blog .table-wrap table {
-    font-size: 16.5px;
+    font-size: 16px;
   }
-  .article-rich .prose-blog .table-wrap th {
-    font-size: 12px;
-  }
-  .article-rich .prose-blog .note {
-    font-size: 18px;
-    border-radius: 0 14px 14px 0;
-    background: #f3ead8;
-  }
+  .article-rich .prose-blog .note,
   .article-rich .prose-blog .note p {
-    font-size: 18px;
-  }
-  .article-rich .prose-blog .tour-callout {
-    border-radius: 16px;
-    grid-template-columns: 168px 1fr;
-    padding: 16px;
-    background: #f3ead8;
-  }
-  .article-rich .prose-blog .tour-callout img {
-    width: 168px;
-    height: 120px;
-    border-radius: 10px;
-  }
-  .article-rich .prose-blog .tour-callout p {
     font-size: 17.5px;
   }
-  .article-rich .prose-blog .tour-callout p > strong:first-child {
-    font-size: 11.5px;
+  .article-rich .prose-blog .tour-callout p {
+    font-size: 16.5px;
+  }
+
+  /* Photos sit in the column, one after another like a normal blog */
+  .article-rich .prose-blog figure.left,
+  .article-rich .prose-blog figure.right {
+    float: none;
+    width: auto;
+    margin: 36px 0 40px;
+  }
+  .article-rich .prose-blog figure.left img,
+  .article-rich .prose-blog figure.right img,
+  .article-rich .prose-blog figure.tall img {
+    aspect-ratio: 3 / 2;
+  }
+  .article-rich .prose-blog figure.wide {
+    margin: 44px 0 48px;
+  }
+  @media (min-width: 1100px) {
+    /* Wide photos reach slightly past the text, not across the page */
+    .article-rich .prose-blog figure.wide {
+      margin-left: -60px;
+      margin-right: -60px;
+    }
+    .article-rich .prose-blog figure.wide figcaption {
+      margin-left: 60px;
+    }
+  }
+  .article-rich .prose-blog .gallery {
+    margin: 40px 0 48px;
+    gap: 14px;
   }
   .article-rich .prose-blog figure.left figcaption,
   .article-rich .prose-blog figure.right figcaption,
   .article-rich .prose-blog figure.wide figcaption {
     font-size: 15px;
-    line-height: 1.5;
     color: #574f43;
-    margin-top: 16px;
+    margin-top: 14px;
   }
   .article-rich .prose-blog figure.left figcaption::before,
   .article-rich .prose-blog figure.right figcaption::before,
   .article-rich .prose-blog figure.wide figcaption::before {
     top: 11px;
   }
-
-  /* Opening paragraphs */
-  .article-rich .rs-intro {
-    max-width: 920px;
-    margin: 0 auto 64px;
-  }
-  .article-rich .rs-intro > p:first-child {
-    font-size: 24px;
-    line-height: 1.55;
-    color: var(--ink);
-    margin-bottom: 28px;
-  }
-  .article-rich .rs-intro > p:first-child::first-letter {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 86px;
-    line-height: 0.8;
-    float: left;
-    margin: 6px 14px 0 0;
-    color: var(--clay);
-    font-weight: 400;
+  .article-rich .prose-blog .gallery figcaption {
+    font-size: 14px;
   }
 
-  /* Sections as cards, numbered */
-  .article-rich .rs {
-    position: relative;
-    margin: 0 auto 72px;
-    counter-increment: rs;
-  }
-  .article-rich .rs:not(.rs--media) {
-    max-width: 920px;
-  }
-  .article-rich .rs-card {
-    --card-pad: clamp(24px, 4vw, 56px);
-    padding: var(--card-pad);
-    background: #fbf8f2;
-    border: 1px solid var(--line-soft);
-    border-radius: 24px;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.8) inset,
-      0 44px 80px -52px rgba(23, 22, 18, 0.4);
-  }
-  .article-rich .rs-card > h2::before {
-    content: counter(rs, decimal-leading-zero);
-    display: block;
-    margin-bottom: 14px;
-    font-family: "Geist Mono", monospace;
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    color: var(--clay);
-  }
-  .article-rich .rs-card > :last-child {
-    margin-bottom: 0;
-  }
-
-  /* Section with a side photo: text card and a big sticky photo column */
-  .article-rich .rs--media {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: clamp(32px, 4.5vw, 72px);
-    align-items: start;
-  }
-  .article-rich .rs--media-left {
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  }
-  .article-rich .rs--media-left .rs-media {
-    order: -1;
-  }
-  .article-rich .rs-media {
-    position: sticky;
-    top: calc(var(--navbar-h) + 32px);
-    padding-top: 24px;
-  }
-  .article-rich .prose-blog .rs-media figure.left,
-  .article-rich .prose-blog .rs-media figure.right {
-    float: none;
-    width: 100%;
-    margin: 0;
-  }
-  .article-rich .rs-after {
-    grid-column: 1 / -1;
-  }
-  .article-rich .prose-blog .rs-after figure.wide,
-  .article-rich .prose-blog .rs-after .gallery {
-    margin: 8px 0 0;
-  }
-
-  /* Floating photo frames: the image moves inside its frame (parallax) */
+  /* Photo frame: rounded, softly shadowed; the image drifts a little inside it */
   .article-rich .frame {
-    position: relative;
     overflow: hidden;
-    border-radius: 22px;
+    border-radius: 12px;
     background: var(--bg-deep);
-    box-shadow:
-      0 56px 96px -44px rgba(23, 22, 18, 0.55),
-      0 18px 36px -24px rgba(23, 22, 18, 0.35);
-    transition: box-shadow 0.5s ease;
-    transform: translateZ(0);
+    box-shadow: 0 24px 48px -30px rgba(23, 22, 18, 0.5);
   }
   .article-rich .prose-blog .frame img {
     display: block;
     border-radius: 0;
     box-shadow: none;
-    transform: translate3d(0, var(--py, 0px), 0) scale(1.12);
+    transform: translate3d(0, var(--py, 0px), 0) scale(1.06);
     transition: transform 0.25s ease-out;
-    will-change: transform;
-  }
-  .article-rich .rs-media > figure,
-  .article-rich .gallery > figure {
-    transform: translate3d(0, var(--float, 0px), 0);
-    transition: transform 0.25s ease-out;
-  }
-  .article-rich figure:hover > .frame {
-    box-shadow:
-      0 70px 110px -44px rgba(23, 22, 18, 0.6),
-      0 22px 40px -24px rgba(23, 22, 18, 0.4);
-  }
-
-  /* Wide photos and galleries break out of their card */
-  .article-rich .prose-blog .rs-card figure.wide,
-  .article-rich .prose-blog .rs-card .gallery {
-    margin: 52px calc(-1 * var(--card-pad));
-  }
-  @media (min-width: 1100px) {
-    .article-rich .prose-blog .rs-card figure.wide,
-    .article-rich .prose-blog .rs-card .gallery {
-      margin-left: calc(-1 * var(--card-pad) - 120px);
-      margin-right: calc(-1 * var(--card-pad) - 120px);
-    }
-  }
-  .article-rich .prose-blog .rs-card figure.wide figcaption {
-    padding-left: calc(var(--card-pad) + 18px);
-  }
-  .article-rich .prose-blog .rs-card figure.wide figcaption::before {
-    left: var(--card-pad);
-  }
-  @media (min-width: 1100px) {
-    .article-rich .prose-blog .rs-card figure.wide figcaption {
-      padding-left: calc(var(--card-pad) + 138px);
-    }
-    .article-rich .prose-blog .rs-card figure.wide figcaption::before {
-      left: calc(var(--card-pad) + 120px);
-    }
-  }
-
-  /* Gallery tiles float independently (the middle one moves the other way) */
-  .article-rich .prose-blog .gallery {
-    gap: 22px;
-    padding: 28px 0;
-  }
-  .article-rich .prose-blog .gallery figure {
-    overflow: visible;
-    border-radius: 0;
-  }
-  .article-rich .prose-blog .gallery figcaption {
-    border-radius: 0 0 22px 22px;
-    font-size: 15px;
-    padding: 56px 18px 16px;
   }
   .article-rich .prose-blog .gallery figure:hover img {
-    transform: translate3d(0, var(--py, 0px), 0) scale(1.17);
+    transform: translate3d(0, var(--py, 0px), 0) scale(1.1);
   }
 
-  /* Sections rise into place as they come on screen (only when JS runs) */
-  .article-rich .prose-blog.fx :is(.rs, .rs-intro) {
+  /* Photos fade in as they come on screen (only when JS runs) */
+  .article-rich .prose-blog.fx :is(figure:has(> .frame), .gallery) {
     transition:
-      opacity 0.9s ease,
-      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .article-rich .prose-blog.fx :is(.rs, .rs-intro):not(.is-visible) {
+  .article-rich .prose-blog.fx :is(figure:has(> .frame), .gallery):not(.is-visible) {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(24px);
   }
 
-  /* Tablets and phones: photo above its card, one column */
-  @media (max-width: 899px) {
-    .article-rich .rs--media,
-    .article-rich .rs--media-left {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .article-rich .rs-media {
-      position: static;
-      order: -1;
-      padding-top: 0;
-      margin: 0 0 24px;
-    }
-    .article-rich .rs {
-      margin-bottom: 48px;
-    }
-    .article-rich .rs-after {
-      margin-top: 8px;
-    }
-  }
   @media (max-width: 640px) {
     .article-rich .prose-blog p,
     .article-rich .prose-blog ul li,
     .article-rich .prose-blog ol.steps li {
-      font-size: 18.5px;
+      font-size: 18px;
     }
-    .article-rich .rs-intro > p:first-child {
-      font-size: 21px;
+    .article-rich .prose-blog > p:first-child {
+      font-size: 20px;
     }
-    .article-rich .rs-card {
-      border-radius: 18px;
-    }
-    .article-rich .frame {
-      border-radius: 16px;
-    }
-    .article-rich .prose-blog .gallery figcaption {
-      border-radius: 0 0 16px 16px;
-    }
-    .article-rich .prose-blog .tour-callout {
-      grid-template-columns: 104px 1fr;
-    }
-    .article-rich .prose-blog .tour-callout img {
-      width: 104px;
-      height: 84px;
+    .article-rich .prose-blog figure.left img,
+    .article-rich .prose-blog figure.right img,
+    .article-rich .prose-blog figure.tall img {
+      aspect-ratio: 4 / 3;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .article-rich .prose-blog .frame img {
       transform: none;
     }
+  }
+
+  /* Article + sticky sidebar (components/journal/BlogSidebar.tsx) */
+  .article-rich .article-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 64px;
+    align-items: start;
+  }
+  .article-rich .article-grid > .article-col {
+    max-width: 780px;
+    padding: 0;
+    margin: 0;
+  }
+  /* Beside the sidebar, wide photos stay within the text column */
+  .article-rich .article-grid .prose-blog figure.wide {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .article-rich .article-grid .prose-blog figure.wide figcaption {
+    margin-left: 0;
+  }
+  .article-rich .prose-blog h2[id] {
+    scroll-margin-top: calc(var(--navbar-h) + 24px);
+  }
+  .article-aside {
+    position: sticky;
+    top: calc(var(--navbar-h) + 24px);
+    max-height: calc(100vh - var(--navbar-h) - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .aside-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 8px;
+  }
+  .side-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .side-title {
+    font-family: "Geist Mono", monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 12px;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: toc;
+  }
+  .toc li {
+    counter-increment: toc;
+  }
+  .toc a {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    padding: 7px 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #3a352d;
+    border-left: 2px solid transparent;
+    transition: color 0.2s;
+  }
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    padding-top: 3px;
+    color: var(--muted);
+  }
+  .toc a:hover,
+  .toc a[aria-current] {
+    color: var(--clay);
+  }
+  .toc a[aria-current] {
+    font-weight: 600;
+  }
+  .toc a[aria-current]::before {
+    color: var(--clay);
+  }
+  .side-tours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .side-tours a {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .side-tours .thumb {
+    width: 72px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .side-tours b {
+    display: block;
+    font-weight: 500;
+    font-size: 14.5px;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .side-tours a:hover b {
+    color: var(--clay);
+  }
+  .side-tours small {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .side-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .side-links li + li {
+    border-top: 1px solid var(--line-soft);
+  }
+  .side-links a {
+    display: block;
+    padding: 9px 0;
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: #3a352d;
+  }
+  .side-links a:hover {
+    color: var(--clay);
+  }
+  .side-cta {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #f4efe2;
+  }
+  .side-cta .side-title {
+    color: #f4d4a8;
+  }
+  .side-cta p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+    color: rgba(244, 239, 226, 0.85);
+  }
+  .side-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #f4efe2;
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .side-btn:hover {
+    background: #fff;
+  }
+
+  /* "In this guide" inside the article, for screens without the sidebar */
+  .toc-inline {
+    display: none;
+    margin: 0 0 36px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 20px;
+  }
+  .toc-inline summary {
+    cursor: pointer;
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .toc-inline ol {
+    margin: 12px 0 4px;
+    padding-left: 22px;
+    list-style: decimal;
+  }
+  .toc-inline li {
+    padding: 5px 0;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .toc-inline a {
+    color: #3a352d;
+  }
+
+  @media (max-width: 1023px) {
+    .article-rich .article-grid {
+      display: block;
+      padding: 0;
+    }
+    .article-rich .article-grid > .article-col {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+    .article-aside {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      max-width: 840px;
+      margin: 48px auto 0;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+    .article-aside .toc {
+      display: none;
+    }
+    .toc-inline {
+      display: block;
+    }
+  }
+
+  /* Key takeaways box near the top of an article */
+  .article-rich .prose-blog .takeaways {
+    margin: 8px 0 40px;
+    padding: 22px 26px 8px;
+    background: #f3ead8;
+    border-radius: 12px;
+    border-left: 4px solid var(--clay);
+  }
+  .article-rich .prose-blog .takeaways > p:first-child {
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 12px;
+  }
+  .article-rich .prose-blog .takeaways ul li {
+    font-size: 17.5px;
+    padding-bottom: 10px;
   }
 
   /* ── Author card ────────────────────────────────────────────────────────── */
