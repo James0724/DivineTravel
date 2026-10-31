@@ -120,6 +120,7 @@ npm run dev
 
 | Command | What it does |
 |---|---|
+| `npm run local:start` | **Day-to-day start:** starts the local MongoDB if it isn't running, starts the dev server on :3000 and pre-compiles the home page, blog, the new posts, safaris and admin login so the first click isn't slow. Ctrl+C stops it all |
 | `npm run local:db` | Starts a local `mongod` (downloaded on first run; no install or Docker needed) |
 | `npm run local:snapshot` | Read-only download of published posts, safaris, destinations, accommodations, testimonials and settings from the live public API into `.local/snapshot/` |
 | `npm run local:seed` | Wipes the **local** DB and loads the snapshot. Refuses to run if `MONGODB_URI` is not local |
