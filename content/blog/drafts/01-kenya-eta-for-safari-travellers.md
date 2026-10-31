@@ -21,20 +21,31 @@ last_verified: 2026-10-24
 
 **Most visitors to Kenya must get an Electronic Travel Authorisation (eTA) online before they fly, and since early October 2026 they must also buy government-sanctioned travel health insurance as part of the process.** Apply only on the official portal, **etakenya.go.ke**, and do it at least two weeks before departure.
 
-This guide covers who needs the eTA, what it costs, how long it takes, the new insurance rule, and the mistakes that cause delays at the airport. Rules here were checked on **24 October 2026**; Kenya has changed them several times in two years, so confirm on the official portal before you pay.
+This guide covers who needs the eTA (and who no longer does), what it costs, how long it takes, the new insurance rule, transit, what happens when you land, and the mistakes that cause delays at the airport. Rules here were checked on **31 October 2026**; Kenya has changed them several times in two years, so confirm on the official portal before you pay.
+
+## Key takeaways
+
+- **Most visitors** (including UK, US, EU, Australian and Asian passport holders) need an eTA before they fly. Apply only at **etakenya.go.ke**.
+- **Since July 2025, most African nationals and several Caribbean nationals are exempt** from the eTA for stays of 60, 90 or 180 days depending on nationality.
+- **Since October 2026**, visitors must also buy **government-sanctioned travel health insurance** (about US$44) as part of the process.
+- **Apply 2–3 weeks before departure.** Processing is reported at about three working days; each traveller, including infants, needs their own eTA.
+- **The eTA is single-entry.** Leaving Kenya for Tanzania and coming back usually means a new eTA, with an exception for trips to other East African Community countries.
+- **Transit passengers** who stay inside the airport don't need an eTA.
 
 ## Who needs a Kenya eTA?
 
 Almost every foreign visitor, including infants and children, needs an eTA before travelling to Kenya. The requirement has applied since January 2024 and replaced visa-on-arrival for most nationalities. ([Kenya Embassy, Bangkok](https://kenyaembassybangkok.mfa.go.ke/node/21))
 
-**Exempt from applying** (per the embassy guidance we checked):
+**In July 2025 Kenya widened the exemptions considerably** ([EIG Law](https://eiglaw.com/kenya-removes-eta-requirement-for-most-african-and-select-foreign-nationals/); [The Standard](https://www.standardmedia.co.ke/business/amp/national/article/2001520571/government-introduces-immigration-laws-exempting-some-travelers-from-acquiring-etas)). You do **not** need an eTA if you are:
 
-- Kenyan citizens
-- Citizens of East African Community partner states (for example Uganda, Rwanda, Tanzania)
-- Holders of valid Kenyan permanent residence, work permits or passes
-- Certain UN travel document holders
+- **A Kenyan citizen.**
+- **A citizen of an East African Community partner state** (Burundi, DR Congo, Rwanda, South Sudan, Tanzania or Uganda), for stays of up to 180 days.
+- **A national of one of the many African and Caribbean countries on the exemption lists**, for stays of up to 90 days (for example South Africa, Ghana, Ethiopia, Zambia, Zimbabwe, Jamaica, Barbados, and Trinidad and Tobago) or up to 60 days (for example Nigeria, Egypt, Morocco, Senegal and Algeria).
+- **A holder of Kenyan permanent residence**, a valid work permit or pass, or a valid re-entry pass.
+- **A transit passenger** who doesn't leave the airport.
+- **Crew** listed on an official manifest, and holders of certain diplomatic and official passports.
 
-Some nationalities (reported as including South Africa and Ethiopia) still apply but have had the fee waived under a 2024 decision. ([The EastAfrican](https://www.theeastafrican.co.ke/tea/news/east-africa/kenya-exempts-ethiopia-south-africa-from-eta-fees-4532712)) If you hold one of these passports, check the portal for your own position.
+The lists are long and change from time to time, so check your own passport on the official portal or our [travel visa guide tool](/en/tools/travel-visa-guide). Exempt travellers may still need to buy the new travel health insurance through the eCitizen portal (see below).
 
 > **Combining Kenya with Tanzania, Uganda or Rwanda?** Each country has its own entry rules. See the border section in our guide to a [Kenya and Tanzania combined safari](/en/african-travel-blog/kenya-tanzania-combined-safari-border) and our [travel visa guide tool](/en/tools/travel-visa-guide).
 
@@ -80,6 +91,59 @@ A quick rule: apply **2–3 weeks before departure** if your safari is booked, a
 - **Yellow fever certificate:** Kenya requires proof of vaccination if you arrive from a country with yellow fever transmission risk. Many safari itineraries that cross into Uganda or Tanzania make a certificate worth carrying regardless. ([UK FCDO](https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements)) See our full guide on [is Kenya safe for a safari](/en/african-travel-blog/is-kenya-safe-for-safari) for the health picture.
 - **Enhanced screening:** Because of the 2026 Ebola (Bundibugyo) outbreak centred in the DR Congo, travellers arriving in Kenya, particularly from Uganda, Ethiopia and the DRC, may face additional health screening. ([UK FCDO](https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements)) The WHO advises against travel restrictions on affected countries. Build a little extra time into airport connections.
 
+## Transit through Nairobi: do you need an eTA?
+
+If you're **changing planes at Nairobi's JKIA and staying inside the airport**, you don't need an eTA. The 2025 rules exempt passengers who arrive and leave on the same aircraft, or transfer to another aircraft, without leaving the airport precincts ([EIG Law](https://eiglaw.com/kenya-removes-eta-requirement-for-most-african-and-select-foreign-nationals/)).
+
+If you want to **leave the airport during a layover** (for example, for a few hours in Nairobi National Park), you need permission to enter Kenya, which for most nationalities means an eTA, applied for in advance like any other trip. Some third-party guides mention a separate transit eTA; follow the official portal's current options. Our guides to a [safari during a Nairobi layover](/en/african-travel-blog/safari-during-nairobi-layover) and [things to do on a Nairobi layover](/en/african-travel-blog/nairobi-layover-things-to-do) show what's possible in a few hours.
+
+## What happens when you land in Kenya
+
+Most safari travellers arrive at **Jomo Kenyatta International Airport (JKIA)** in Nairobi. Here's what to expect:
+
+1. **Immigration.** Have your passport and your eTA approval (printed and on your phone) ready. Officers may ask about your trip, so keep your safari itinerary or lodge confirmations handy. An eTA is permission to travel, not a guarantee of entry; the final decision is made at the border.
+2. **Health insurance proof.** Under the October 2026 rule, you may be asked to show proof of the government travel health insurance ([Fragomen](https://www.fragomen.com/insights/kenya-travel-health-insurance-requirement-implemented.html)).
+3. **Health checks.** Carry your yellow fever certificate if you're arriving from a country with yellow fever risk, and expect possible extra screening while the 2026 Ebola outbreak continues in the region.
+4. **Baggage and customs.** Collect your bags and pass through customs. Plastic carrier bags are banned in Kenya, so avoid packing them.
+5. **Meet your driver.** On our safaris, your driver waits in the arrivals hall with a name board and takes you to your hotel. See our guide to the [best hotels in Nairobi](/en/african-travel-blog/best-hotels-in-nairobi-before-after-safari) for where to stay.
+
+If you're flying straight on to the Masai Mara or the coast, allow plenty of time between landing and your domestic flight; most safari flights leave from Wilson Airport, across the city.
+
+## If your eTA is delayed or rejected
+
+- **Check the status** on the official portal, etakenya.go.ke, using your application reference.
+- **Check your spam folder** for the approval email, and confirm the email address and passport details you entered.
+- **If it's rejected,** you can re-apply. Read the reason carefully, correct the details (usually a name, passport number or missing document) and submit a complete new application ([Atlys](https://atlys.com/tools/kenya-visa-status-checker)).
+- **If your flight is close,** contact the portal's support channel and tell us; we can't speed up the government process, but we can rearrange transfers and first-night plans.
+
+The best protection is to apply two to three weeks ahead, so there's time to fix a problem.
+
+## Kenya eTA vs the East Africa Tourist Visa
+
+If your trip includes **Uganda or Rwanda**, you may have heard of the **East Africa Tourist Visa (EATV)**, a joint visa covering Kenya, Uganda and Rwanda, reported at US$100 for multiple entries over 90 days. How the EATV works alongside Kenya's eTA isn't clearly explained in the sources we checked, so ask the Kenyan immigration department or the portal before relying on it. **Tanzania is not part of the EATV** and has its own e-visa.
+
+The eTA is **single-entry**: if you leave Kenya and come back (for example, Kenya to Tanzania and back to Nairobi for your flight home), you'll usually need a new eTA. Guidance suggests an exception for trips to other East African Community countries that return before the original eTA expires, so check your route with us. Our [Kenya and Tanzania combined safari guide](/en/african-travel-blog/kenya-tanzania-combined-safari-border) explains the border crossings.
+
+## Applying for families and groups
+
+- **Every traveller needs their own eTA and insurance**, including babies and children.
+- **Parents or guardians apply for children**, using the child's own passport.
+- **Names must match passports exactly**, including middle names, across eTAs and flight tickets.
+- **Group bookings:** one person can fill in all the forms, but each application is separate. Keep a folder (paper and digital) with every traveller's approval.
+- **Different passports in one family** may follow different rules; an exempt parent may still need eTAs for children with other passports.
+
+## Your Kenya entry checklist
+
+| Item | Who needs it | Where to get it | When |
+|---|---|---|---|
+| Passport valid 6+ months, with blank pages | Everyone | Your passport office | Check before booking |
+| Kenya eTA | Most non-exempt visitors | etakenya.go.ke | 2–3 weeks before departure |
+| Government travel health insurance | Visitors staying under 12 months (since October 2026) | Through the eTA or eCitizen portal | With your eTA application |
+| Your own travel insurance with medical evacuation | Everyone (strongly recommended) | Your insurer | When you book the trip |
+| Yellow fever certificate | Arrivals from yellow-fever-risk countries | A vaccination clinic | At least 10 days before travel |
+| Return or onward ticket | Everyone | Your airline | Before applying for the eTA |
+| Safari itinerary and lodge confirmations | Everyone | Your safari operator | Carry printed and on your phone |
+
 ## Common mistakes that delay travellers
 
 - Applying through a third-party site that charges a "service fee."
@@ -100,7 +164,13 @@ No. You need approval before boarding. Airlines may refuse to carry you without 
 Some operators help guests with the form. Because the application contains passport data and payment, we recommend you submit it yourself on the official portal, and we will happily check your answers before you press submit.
 
 **Do I need the eTA if I'm only transiting through Nairobi?**
-Transit rules depend on whether you leave the airport and on your airline route. Check the portal's guidance, or ask us if you are adding a Nairobi stopover to your safari. Our [Nairobi layover safari guide](/en/african-travel-blog/safari-during-nairobi-layover) explains what a short stop can include.
+Not if you stay inside the airport. Transit passengers who don't leave the airport precincts are exempt. If you want to leave the airport during a layover, you need permission to enter Kenya, usually an eTA. Our [Nairobi layover safari guide](/en/african-travel-blog/safari-during-nairobi-layover) explains what a short stop can include.
+
+**Which nationalities don't need a Kenya eTA?**
+Since July 2025, citizens of East African Community states and many African and Caribbean countries are exempt for stays of 60 to 180 days, depending on nationality. Check your passport on the official portal.
+
+**Is the Kenya eTA single or multiple entry?**
+Single entry. If you leave Kenya and come back, you'll usually need a new eTA, with a possible exception for short trips to other East African Community countries.
 
 ## Ready to book your Kenya safari?
 

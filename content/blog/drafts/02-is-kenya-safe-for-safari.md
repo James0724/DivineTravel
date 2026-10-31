@@ -20,7 +20,16 @@ last_verified: 2026-10-24
 
 **Millions of visitors travel to Kenya's safari parks without incident, but "safe" depends on where you go, how you travel and what is happening right now, and right now there is an Ebola outbreak in the region that governments are taking seriously.** This page sets out what the official advisories say as of 24 October 2026, which risks are real, and how safari travel actually reduces most of them.
 
-We are a Nairobi-based operator, so we have an interest in you travelling. That is exactly why we have tried to write this without spin, and why we link to the official sources so you can judge for yourself.
+We are a Nairobi-based operator, so we have an interest in you travelling. That is exactly why we have tried to write this without spin, and why we link to the official sources so you can judge for yourself. *Ebola figures updated 31 October 2026.*
+
+## Key takeaways
+
+- **The classic safari parks** (Masai Mara, Amboseli, Nakuru, Naivasha, Tsavo) are outside the areas governments tell visitors to avoid.
+- **The real day-to-day risks** are road traffic, petty theft in cities and malaria, all of which you can reduce with simple precautions.
+- **Ebola (2026):** Kenya's nine confirmed cases are a single linked cluster, with no evidence of community spread; the WHO and ECDC rate the risk to travellers as low.
+- **The US advisory is at Level 3** ("reconsider travel"), mainly for health reasons; the UK advises against travel only to specific north-eastern and coastal border areas.
+- **Insurance matters:** buy cover with medical evacuation and check what happens if official advice changes.
+- **A licensed operator,** daylight driving and flights between parks remove most of the risk.
 
 ## The short answer
 
@@ -46,6 +55,7 @@ Two things stand out. First, the governments agree on **which parts of Kenya to 
 - A large outbreak of **Bundibugyo virus disease** is centred in the Democratic Republic of the Congo, which the WHO has declared a public health emergency of international concern.
 - On 5–6 October 2026 Kenya confirmed an **imported** case: a traveller who had come from the DRC via Uganda and died in Nairobi. Later cases were mainly **close contacts and health workers** who treated him, and reports say they were already in quarantine. As of 22 October, ECDC counted nine confirmed cases in Kenya. ([ECDC](https://www.ecdc.europa.eu/en/ebola-outbreak-democratic-republic-congo-and-uganda), [Al Jazeera, 19 Oct](https://www.aljazeera.com/news/2026/10/19/kenya-confirms-eighth-ebola-case-amid-widening-regional-outbreak))
 - Ebola spreads through contact with the body fluids of a symptomatic person, not through casual contact or wildlife viewing. Staying away from sick people, health facilities treating Ebola patients and bushmeat is the core precaution. (General WHO guidance; see the link above.)
+- **Latest position (WHO, 26 October 2026):** Kenya has reported **nine confirmed cases and two deaths**, all part of one connected cluster, with **no evidence that the virus has spread in the community**. The last case was reported on 20 October, and 20 contacts of the first case were released from quarantine on 26 October after completing 21 days of monitoring ([WHO Africa](https://www.afro.who.int/countries/kenya/news/twenty-contacts-kenyas-first-ebola-case-released-quarantine); [UN News](https://news.un.org/en/story/2026/10/1168676)).
 - ECDC describes the current risk to European travellers visiting affected areas of Kenya as **low**, and the risk elsewhere in the EU as very low.
 - Travellers arriving from Uganda, Ethiopia and the DRC may face enhanced screening. ([UK FCDO](https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements))
 
@@ -91,6 +101,58 @@ Both the US advisory and common sense point to **road traffic** as one of the la
 - **Families:** many lodges are family-friendly, but the Ebola situation and malaria are worth discussing with your paediatrician. See [family safaris in East Africa](/en/african-travel-blog/family-safari-east-africa-guide).
 - **Older travellers:** consider a slower pace, fewer long transfers and flights between parks.
 
+## Safety by destination
+
+| Destination | Main safety topics | Our view |
+|---|---|---|
+| Masai Mara | Road transfer from Nairobi, wildlife rules in unfenced camps | Very popular and well managed; fly in to cut road time |
+| Amboseli, Tsavo | Long road transfers, heat, dust | Travel in daylight with an experienced driver |
+| Lake Nakuru, Naivasha | Busy highways from Nairobi | Short, well-trodden routes; start early |
+| Nairobi | Petty theft, traffic, protests at times | Use hotel or operator transport, especially at night |
+| Diani and the south coast | Beach vendors, sun and sea, petty theft | Relaxed resort area; see our [Diani resorts guide](/en/african-travel-blog/best-beach-resorts-diani-beach-and-bush) |
+| North-east and the coast near Somalia | Terrorism and kidnapping risk | Governments advise against travel; not on safari itineraries |
+
+## Common scams and how to avoid them
+
+Most visitors never meet a scam, but these come up often enough to know about:
+
+- **Fake booking websites and "too good to be true" safari deals.** Check that an operator is licensed and established, pay through traceable methods and be wary of large cash or wire payments to individuals.
+- **Lookalike eTA websites** that charge several times the official fee. Apply only at etakenya.go.ke; see our [Kenya eTA guide](/en/african-travel-blog/kenya-eta-for-safari-travellers).
+- **Unofficial "guides" at airports and bus stations** who offer help with bags or taxis. Arrange your transfer in advance, so you know who is meeting you.
+- **Investment, gold or gemstone offers.** The US advisory specifically flags these. Never accept them.
+- **Card skimming.** Use ATMs inside banks, malls or hotels, and cover your PIN.
+
+## Safety tips for women travellers
+
+Many women travel in Kenya on their own or in small groups, and a guided safari is one of the most comfortable ways to do it. A few practical points:
+
+- **Book transfers** through your operator or hotel rather than hailing cars at night.
+- **Dress modestly in towns and on the coast**, especially away from resorts; safari clothing is fine in the parks.
+- **Share your itinerary** and your guide's name with someone at home.
+- **Trust your instincts**: it's fine to decline conversations and offers.
+- Our [solo safari guide](/en/african-travel-blog/solo-safari-east-africa-guide) covers single supplements and joining small groups.
+
+## Medical care and emergencies
+
+- **Emergency numbers:** 999 and 112 are the main emergency numbers in Kenya. In practice, the fastest help on safari usually comes from your **lodge or operator**, so save their 24-hour numbers in your phone before you set off.
+- **Hospitals:** Nairobi has well-equipped private hospitals; facilities in remote areas are basic, which is why **medical evacuation cover** matters.
+- **Air evacuation:** for serious injuries in the parks, patients are usually flown to Nairobi. Check that your insurance covers this; it can be very expensive otherwise.
+- **Medicines:** bring enough of your regular prescriptions in your hand luggage, with a copy of the prescription.
+- **Water:** drink bottled or filtered water; most lodges provide it.
+
+## How to choose a safe safari operator
+
+Whoever you book with, ask these questions:
+
+1. **Are you licensed** by the Kenyan tourism authorities, and how long have you operated?
+2. **Who will drive us, and how experienced are they?**
+3. **What vehicles do you use**, and how are they maintained?
+4. **Do you avoid driving after dark** between parks?
+5. **What happens if official advice changes** before or during our trip?
+6. **Do you have a 24-hour emergency contact** while we're on safari?
+
+A good operator will answer all of these clearly and in writing.
+
 ## A practical checklist before you go
 
 1. Read the current advisories above for your own government.
@@ -113,6 +175,12 @@ With the same precautions as most big cities, yes for most visitors. Take care a
 
 **Will my insurance cover a trip if my government advises against travel?**
 Often not. Ask your insurer in writing.
+
+**What is the emergency number in Kenya?**
+999 and 112 are the main emergency numbers. On safari, your lodge or operator is usually the quickest source of help, so keep their 24-hour numbers handy.
+
+**Is the Kenyan coast safe for tourists?**
+The main resort areas, such as Diani and Watamu, are popular and generally safe with normal precautions. Governments advise against travel only to parts of the coast near the Somali border, which are not on tourist itineraries.
 
 ## Planning a safari and want a straight answer?
 
