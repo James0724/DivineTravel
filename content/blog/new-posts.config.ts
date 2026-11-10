@@ -140,6 +140,14 @@ const IMG = {
   lakeKivu: `${CLD}v1782838344/web_images/destinations/xfjsm4wiswrizj78qgdk.jpg`,
   queenElizabethTreeLion: `${CLD}v1782835819/web_images/destinations/svd9v3jdr22yabfgkocn.jpg`,
   tarangireElephants: `${CLD}v1782838947/web_images/destinations/yp4lcvxwrezk082lk7hz.jpg`,
+  gorillaBwindiUndergrowth: `${CLD}v1782835974/web_images/destinations/rxepwxkog7s8qebic8nj.jpg`,
+  ngorongoroRimView: `${CLD}v1782646678/web_images/safaripackages/nmlqxwjx4osisqyqfbmu.jpg`,
+
+  // Tour photos (named by the tour the site files them under)
+  rhinoGrazingOlPejeta: `${CLD}v1783679685/web_images/safaripackages/i3jrysq1byuw8xm3ifev.jpg`,
+  whiteRhinosWithRanger: `${CLD}v1782557450/web_images/safaripackages/n3qzbhbncbywndfbrycu.jpg`,
+  blackRhinoDryBush: `${CLD}v1782837518/web_images/destinations/ayudnwotvafuv4nfe6mg.jpg`,
+  tarangireElephantsBalloon: `${CLD}v1782646801/web_images/safaripackages/rbkw9qjftfb3q2ghy9qm.jpg`,
 } as const
 
 export const NEW_POSTS: NewPostConfig[] = [
@@ -1426,6 +1434,769 @@ export const NEW_POSTS: NewPostConfig[] = [
       '3-days-masai-mara-great-wildebeest-migration-safari',
       '4-days-lake-naivasha-and-masai-mara-safari',
       'the-ultimate-3-day-masai-mara-big-five-safari',
+    ],
+  },
+
+  // ── 16 ──────────────────────────────────────────────────────────────────
+  {
+    file: '16-masai-mara-packages-for-kenyan-residents.md',
+    category: 'planning',
+    tags: ['masai mara', 'kenyan residents', 'resident rates', 'safari budget', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.openVehicleGoldenGrass,
+      alt: 'An open-sided safari vehicle parked in tall golden grass, with a guest standing in the back looking out over the plains',
+    },
+    figures: [
+      {
+        after: 'What does a resident Masai Mara package include?',
+        layout: 'right',
+        src: IMG.divineGuideVehicle,
+        alt: 'A Divine Travel Nest Safaris team member in a branded hoodie standing beside a safari Land Cruiser parked in town',
+        caption: 'Most resident packages include a vehicle and driver-guide from Nairobi.',
+      },
+      {
+        after: 'Getting from Nairobi to the Masai Mara',
+        layout: 'wide',
+        src: IMG.dirtRoadPlains,
+        alt: 'A safari vehicle far along a long, straight dirt road between tall grass and scattered acacia trees',
+        caption: 'The road trip takes five to six hours, and game viewing starts once you reach the reserve.',
+      },
+      {
+        after: 'The best time for residents to visit the Masai Mara',
+        layout: 'left',
+        src: IMG.wildebeestLongGrass,
+        alt: 'A herd of wildebeest standing close together in long green grass',
+        caption: 'January to June brings the lower reserve fees.',
+      },
+      {
+        after: 'Families: making the Mara work with children',
+        layout: 'right',
+        src: IMG.elephantsBesideVehicle,
+        alt: 'An elephant family with a small calf feeding on green grass right beside a pop-up-roof safari vehicle full of guests',
+        caption: 'Children aged 8 and under enter the reserve free.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Masai Mara or another park? Resident alternatives',
+        images: [
+          {
+            src: IMG.rhinosByTrack,
+            alt: 'Two rhinos on the grassy edge of a dirt track, watched from a safari vehicle',
+            caption: 'Rhinos closer to Nairobi',
+          },
+          {
+            src: IMG.amboseliElephantsKilimanjaro,
+            alt: 'An elephant family with calves crossing a dusty track in Amboseli, with the slopes of Mount Kilimanjaro behind',
+            caption: 'Amboseli’s elephants',
+          },
+          {
+            src: IMG.nakuruPelicans,
+            alt: 'Pelicans flying low over Lake Nakuru in front of a forest of yellow fever trees',
+            caption: 'Birdlife at Lake Nakuru',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'How much does a Masai Mara package cost for residents?',
+        safari: 'the-ultimate-3-day-masai-mara-big-five-safari',
+        blurb: 'Our classic three-day Mara trip. Ask for resident pricing in KSh.',
+      },
+    ],
+    relatedSafaris: [
+      'the-ultimate-3-day-masai-mara-big-five-safari',
+      '4-days-lake-nakuru-and-masai-mara-group-joining-safari',
+      '4-days-lake-naivasha-and-masai-mara-safari',
+    ],
+  },
+
+  // ── 17 ──────────────────────────────────────────────────────────────────
+  {
+    file: '17-christmas-new-year-safari-kenya.md',
+    category: 'planning',
+    tags: ['christmas safari', 'new year safari', 'short safaris', 'kenya', 'family safari'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.bushBreakfastSunrise,
+      alt: 'Four guests in orange camp chairs watching the sun rise over the plains, with breakfast laid out on folding tables beside them',
+    },
+    figures: [
+      {
+        after: 'Why go on safari at Christmas or New Year?',
+        layout: 'right',
+        src: IMG.elephantCalfSilhouette,
+        alt: 'An elephant and her calf silhouetted against a low orange sun over the grassland',
+        caption: 'Many parks have young animals over the festive season.',
+      },
+      {
+        after: 'Which festive safari suits your group?',
+        layout: 'wide',
+        position: 'end',
+        src: IMG.boatOnLake,
+        alt: 'A covered boat carrying passengers across a calm lake fringed with yellow fever trees',
+        caption: 'A boat ride on one of the Rift Valley lakes is an easy family outing.',
+      },
+      {
+        after: "What's the weather like at Christmas and New Year?",
+        layout: 'left',
+        src: IMG.dirtRoadMoodySky,
+        alt: 'A safari vehicle on a red dirt track through grassland and acacia trees under a dramatic cloudy sky',
+        caption: 'Late-December showers are usually short.',
+      },
+      {
+        after: 'Making a festive safari work for families',
+        layout: 'right',
+        src: IMG.elephantsBesideVehicle,
+        alt: 'An elephant family with a small calf feeding on green grass right beside a pop-up-roof safari vehicle full of guests',
+        caption: 'A private vehicle lets the day run at your family’s pace.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Short safari ideas from Nairobi',
+        images: [
+          {
+            src: IMG.lionCoupleGoldenLight,
+            alt: 'A maned male lion and a lioness lying side by side on short green grass in warm evening light',
+            caption: 'Big cats in the Mara',
+          },
+          {
+            src: IMG.amboseliElephantHerd,
+            alt: 'A large elephant family with a young calf walking across the dry Amboseli plains',
+            caption: 'Elephant families in Amboseli',
+          },
+          {
+            src: IMG.flamingosShallows,
+            alt: 'Flamingos wading in shallow water among tufts of green reeds',
+            caption: 'Birdlife on the lakes',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'A sample Christmas itinerary: 24–27 December, Naivasha and the Mara',
+        safari: '4-days-lake-naivasha-and-masai-mara-safari',
+        blurb: 'Four days with a night at the lake. We can run it on these festive dates.',
+      },
+    ],
+    relatedSafaris: [
+      'the-ultimate-3-day-masai-mara-big-five-safari',
+      '2-days-amboseli-safari',
+      '2-days-lake-nakuru-and-naivasha-safari',
+    ],
+  },
+
+  // ── 18 ──────────────────────────────────────────────────────────────────
+  {
+    file: '18-amboseli-vs-tsavo.md',
+    category: 'destinations',
+    tags: ['amboseli', 'tsavo', 'elephants', 'park comparison', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.amboseliElephantsKilimanjaro,
+      alt: 'An elephant family with calves crossing a dusty track in Amboseli, with the slopes of Mount Kilimanjaro behind',
+    },
+    figures: [
+      {
+        after: 'Which park is better for elephants?',
+        layout: 'right',
+        src: IMG.tsavoEastRedElephant,
+        alt: 'A red-dusted elephant walking past zebras on the dry plains of Tsavo East',
+        caption: 'Tsavo’s elephants take their colour from the red soil.',
+      },
+      {
+        after: 'Scenery and landscape',
+        layout: 'wide',
+        src: IMG.tsavoWestGiraffes,
+        alt: 'A group of giraffes browsing among green bushes on red earth in Tsavo West',
+        caption: 'Tsavo West is hillier and greener than Amboseli.',
+      },
+      {
+        after: 'Other wildlife: beyond the elephants',
+        layout: 'left',
+        src: IMG.buffaloHerd,
+        alt: 'A large herd of Cape buffalo grazing on green grassland',
+        caption: 'Buffalo are common in both parks.',
+      },
+      {
+        after: 'Best time to visit',
+        layout: 'right',
+        src: IMG.elephantGoldenSunset,
+        alt: 'An elephant walking through golden grass at sunset, with grazing herds and a lone acacia behind',
+        caption: 'Dry-season evenings bring warm light for photographs.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Photography tips for both parks',
+        images: [
+          {
+            src: IMG.amboseliElephantHerd,
+            alt: 'A large elephant family with a young calf walking across the dry Amboseli plains',
+            caption: 'Amboseli: families on open plains',
+          },
+          {
+            src: IMG.elephantCalfSilhouette,
+            alt: 'An elephant and her calf silhouetted against a low orange sun over the grassland',
+            caption: 'Backlight at sunset',
+          },
+          {
+            src: IMG.elephantsBesideVehicle,
+            alt: 'An elephant family with a small calf feeding on green grass right beside a pop-up-roof safari vehicle full of guests',
+            caption: 'Close encounters from the vehicle',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Can you combine Amboseli and Tsavo?',
+        safari: 'amboseli-and-kilimanjaro-elephant-safari',
+        blurb: 'Five days in elephant country, which we can extend into Tsavo and the coast.',
+      },
+    ],
+    relatedSafaris: [
+      '2-days-amboseli-safari',
+      'amboseli-day-trip-from-nairobi',
+      '2-days-tsavo-east-safari-from-diani-beach',
+    ],
+  },
+
+  // ── 19 ──────────────────────────────────────────────────────────────────
+  {
+    file: '19-3-day-gorilla-trekking-kigali-or-entebbe.md',
+    category: 'destinations',
+    tags: ['gorilla trekking', 'rwanda', 'uganda', 'bwindi', 'volcanoes national park'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.gorillaFamilyRwandaTour,
+      alt: 'A group of mountain gorillas, including a youngster, resting together in dense green vegetation',
+    },
+    figures: [
+      {
+        after: 'Can you really go gorilla trekking in three days?',
+        layout: 'right',
+        src: IMG.youngGorillaUgandaTour,
+        alt: 'A young mountain gorilla lying in thick green undergrowth and looking up at the camera',
+        caption: 'Your permit allows up to one hour with a habituated family.',
+      },
+      {
+        after: 'Route 1: Kigali to Volcanoes National Park (Rwanda)',
+        layout: 'left',
+        src: IMG.kigaliCity,
+        alt: 'Kigali from above: office blocks and red-roofed houses among trees on a green hillside',
+        caption: 'Kigali is about 2.5–3 hours from Volcanoes National Park.',
+      },
+      {
+        after: 'Route 2: Kigali to Bwindi via the border (Uganda)',
+        layout: 'right',
+        src: IMG.gorillaBwindiUndergrowth,
+        alt: 'A mountain gorilla in Bwindi Impenetrable Forest sitting in dense green undergrowth, half hidden by leaves',
+        caption: 'Bwindi’s southern sectors are closer to Kigali than to Entebbe.',
+      },
+      {
+        after: 'Physical fitness and what to expect on the trek',
+        layout: 'wide',
+        src: IMG.hikersGreenHills,
+        alt: 'A line of hikers with day packs walking a dirt trail through steep green hills',
+        caption: 'Trails are steep and often muddy; a porter makes a big difference.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Combining gorillas with a Kenya or Tanzania safari',
+        images: [
+          {
+            src: IMG.lakeBunyonyi,
+            alt: 'Islands and inlets of Lake Bunyonyi under a cloudy sky, seen from the hills above',
+            caption: 'Lake Bunyonyi, Uganda',
+          },
+          {
+            src: IMG.nyungweMistyForest,
+            alt: 'Mist rising from steep, densely forested hills in Nyungwe Forest, Rwanda',
+            caption: 'Nyungwe Forest, Rwanda',
+          },
+          {
+            src: IMG.chimpsKibale,
+            alt: 'Two chimpanzees among palm fronds and leaves in Kibale National Park, Uganda',
+            caption: 'Chimpanzees in Kibale, Uganda',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Sample itinerary: 3 days in Rwanda from Kigali',
+        safari: 'rwanda-gorilla-and-chimpanzee-trek',
+        blurb: 'Five days: gorillas in Volcanoes plus chimpanzee tracking in Nyungwe.',
+      },
+    ],
+    relatedSafaris: [
+      'rwanda-gorilla-and-chimpanzee-trek',
+      'primates-of-uganda',
+      'the-ultimate-3-day-masai-mara-big-five-safari',
+    ],
+  },
+
+  // ── 20 ──────────────────────────────────────────────────────────────────
+  {
+    file: '20-masai-mara-in-january-february-march.md',
+    category: 'destinations',
+    tags: ['masai mara', 'dry season', 'best time to visit', 'big cats', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.lionessWithCubs,
+      alt: 'A lioness lying in dry grass with her cubs curled up against her',
+    },
+    figures: [
+      {
+        after: 'Is January to March a good time to visit the Masai Mara?',
+        layout: 'right',
+        src: IMG.openVehicleGoldenGrass,
+        alt: 'An open-sided safari vehicle parked in tall golden grass, with a guest standing in the back looking out over the plains',
+        caption: 'Dry weather and few vehicles make for unhurried game drives.',
+      },
+      {
+        after: "Wildlife: what you'll see without the migration",
+        layout: 'left',
+        src: IMG.lionCoupleGoldenLight,
+        alt: 'A maned male lion and a lioness lying side by side on short green grass in warm evening light',
+        caption: 'Short grass makes lions and cheetahs easier to find.',
+      },
+      {
+        after: 'Where is the Great Migration in January to March?',
+        layout: 'wide',
+        src: IMG.wildebeestLinesPlains,
+        alt: 'Long lines of wildebeest crossing open grassland under a heavy, cloudy sky',
+        caption: 'Early in the year, the main herds graze the southern Serengeti.',
+      },
+      {
+        after: 'Hot air balloon safaris in the dry season',
+        layout: 'right',
+        src: IMG.balloonOverGrassland,
+        alt: 'A green-striped hot air balloon floating low over grassland beside a flat-topped acacia and a dirt track',
+        caption: 'Clear mornings suit a balloon flight.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Photography tips for January to March',
+        images: [
+          {
+            src: IMG.topiBesideVehicle,
+            alt: 'Topi antelope in golden grass in front of a pop-up-roof safari vehicle with guests looking out',
+            caption: 'Topi on the open plains',
+          },
+          {
+            src: IMG.zebrasCloseUp,
+            alt: 'Two zebras standing close together in dry grass, one resting its head on the other’s back',
+            caption: 'Resident zebra',
+          },
+          {
+            src: IMG.hornbillsOnBranch,
+            alt: 'Two yellow-billed hornbills perched on a bare branch against a blue sky',
+            caption: 'Birdlife in the dry season',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Sample 3-day dry-season itinerary',
+        safari: 'the-ultimate-3-day-masai-mara-big-five-safari',
+        blurb: 'Three days in the Mara, timed for the quiet, dry early months.',
+      },
+    ],
+    relatedSafaris: [
+      'the-ultimate-3-day-masai-mara-big-five-safari',
+      'masai-mara-and-serengeti-safaris',
+      '8-day-kenya-and-tanzania-safari',
+    ],
+  },
+
+  // ── 21 ──────────────────────────────────────────────────────────────────
+  {
+    file: '21-easter-safari-kenya-2027.md',
+    category: 'planning',
+    tags: ['easter safari', 'holiday packages', 'short safaris', 'kenya', 'family safari'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.giraffeAboveLake,
+      alt: 'A giraffe standing among acacia scrub above a lake, with a volcanic peak on the hazy horizon',
+    },
+    figures: [
+      {
+        after: "What's the weather like at Easter?",
+        layout: 'right',
+        src: IMG.dirtRoadMoodySky,
+        alt: 'A safari vehicle on a red dirt track through grassland and acacia trees under a dramatic cloudy sky',
+        caption: 'Late March can bring big skies and afternoon storms.',
+      },
+      {
+        after: 'Best Easter safari ideas from Nairobi',
+        layout: 'wide',
+        src: IMG.guestsOpenVehicleWildebeest,
+        alt: 'Guests in an open-sided, canopied safari vehicle watching wildebeest kick up dust as they run across a dry riverbed',
+        caption: 'A long weekend is enough for a proper safari.',
+      },
+      {
+        after: 'Easter with children: practical tips',
+        layout: 'left',
+        src: IMG.nnpGateDivineVehicle,
+        alt: 'A Divine Travel Nest Safaris Land Cruiser with branded spare-wheel covers at the Nairobi National Park main gate',
+        caption: 'A 4x4 copes best if the rains arrive early.',
+      },
+      {
+        after: 'Visiting from abroad?',
+        layout: 'right',
+        src: IMG.nairobiSkyline,
+        alt: 'Nairobi’s city-centre skyline, with the round-topped Kenyatta International Convention Centre tower, seen across trees and a rail yard',
+        caption: 'Most Easter safaris start and end in Nairobi.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Which Easter safari suits you?',
+        images: [
+          {
+            src: IMG.hipposInShallows,
+            alt: 'Two hippos surfacing in brown, reedy shallows with only their heads above the water',
+            caption: 'Hippos from the boat',
+          },
+          {
+            src: IMG.rhinosByTrack,
+            alt: 'Two rhinos on the grassy edge of a dirt track, watched from a safari vehicle',
+            caption: 'Rhinos for rhino lovers',
+          },
+          {
+            src: IMG.amboseliElephantHerd,
+            alt: 'A large elephant family with a young calf walking across the dry Amboseli plains',
+            caption: 'Amboseli’s elephants',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Sample Easter itinerary: four days, Naivasha and the Masai Mara',
+        safari: '4-days-lake-naivasha-and-masai-mara-safari',
+        blurb: 'Fits the Good Friday to Easter Monday weekend exactly.',
+      },
+    ],
+    relatedSafaris: [
+      '4-days-lake-naivasha-and-masai-mara-safari',
+      '2-days-amboseli-safari',
+      '2-days-lake-nakuru-and-naivasha-safari',
+    ],
+  },
+
+  // ── 22 ──────────────────────────────────────────────────────────────────
+  {
+    file: '22-masai-mara-conservancies-explained.md',
+    category: 'destinations',
+    tags: ['masai mara', 'conservancies', 'luxury safari', 'night drives', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.vehicleSilhouetteSunset,
+      alt: 'A safari vehicle with guests on board silhouetted on a low ridge against an orange evening sky',
+    },
+    figures: [
+      {
+        after: 'What is a Masai Mara conservancy?',
+        layout: 'right',
+        src: IMG.lookingDownOnRiver,
+        alt: 'Two travellers in hats looking down from high above onto a river winding through the green Masai Mara plains',
+        caption: 'The conservancies border the reserve to the north and east.',
+      },
+      {
+        after: 'Conservancy vs the national reserve',
+        layout: 'wide',
+        position: 'end',
+        src: IMG.vehiclesOnTrack,
+        alt: 'Several safari vehicles spaced out along a winding dirt track across open grassland',
+        caption: 'Conservancies cap vehicle numbers; the reserve can be busy in peak season.',
+      },
+      {
+        after: "What can you do in a conservancy that you can't do in the reserve?",
+        layout: 'left',
+        src: IMG.bushBreakfastSunrise,
+        alt: 'Four guests in orange camp chairs watching the sun rise over the plains, with breakfast laid out on folding tables beside them',
+        caption: 'Walks and bush breakfasts are part of conservancy life.',
+      },
+      {
+        after: 'Conservancies and the Great Migration',
+        layout: 'right',
+        src: IMG.migrationRiverCrossing,
+        alt: 'A long column of wildebeest crossing a brown river between wooded banks during the Great Migration',
+        caption: 'Most river crossings happen in the reserve, so plan a day there.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Who should stay in a conservancy?',
+        images: [
+          {
+            src: IMG.lionessWithCubs,
+            alt: 'A lioness lying in dry grass with her cubs curled up against her',
+            caption: 'Photographers: private sightings',
+          },
+          {
+            src: IMG.balloonAboveVehicles,
+            alt: 'A striped hot air balloon in the sky above safari vehicles on a dirt track through acacia woodland',
+            caption: 'Couples: a sunrise flight',
+          },
+          {
+            src: IMG.tentInterior,
+            alt: 'Inside a safari tent: a wooden bed with a travel trunk at its foot, woven baskets on the wall and armchairs by a window onto the bush',
+            caption: 'Small camps, few guests',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Sample itinerary: conservancy and reserve in five days',
+        safari: '3-days-masai-mara-great-wildebeest-migration-safari',
+        blurb: 'Our migration safari, which we can extend with conservancy nights.',
+      },
+    ],
+    relatedSafaris: [
+      '3-days-masai-mara-great-wildebeest-migration-safari',
+      'the-ultimate-3-day-masai-mara-big-five-safari',
+      '4-days-lake-naivasha-and-masai-mara-safari',
+    ],
+  },
+
+  // ── 23 ──────────────────────────────────────────────────────────────────
+  {
+    file: '23-ol-pejeta-conservancy-guide.md',
+    category: 'destinations',
+    tags: ['ol pejeta', 'rhinos', 'chimpanzees', 'day trips', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.rhinoGrazingOlPejeta,
+      alt: 'A rhino grazing beside a muddy track in green grassland, seen from inside a safari vehicle',
+    },
+    figures: [
+      {
+        after: 'Rhinos at Ol Pejeta',
+        layout: 'wide',
+        src: IMG.whiteRhinosWithRanger,
+        alt: 'Two white rhinos grazing on dry grass inside a fenced enclosure, watched by a ranger in a green uniform and bush hat',
+        caption: 'Rangers guard Ol Pejeta’s rhinos around the clock.',
+      },
+      {
+        after: 'The Sweetwaters Chimpanzee Sanctuary',
+        layout: 'left',
+        src: IMG.chimpsKibale,
+        alt: 'Two chimpanzees among palm fronds and leaves in Kibale National Park, Uganda',
+        caption: 'Wild chimps live in Uganda’s Kibale Forest; Ol Pejeta’s are rescued animals.',
+      },
+      {
+        after: 'Other wildlife at Ol Pejeta',
+        layout: 'right',
+        src: IMG.buffaloLongGrass,
+        alt: 'A Cape buffalo with heavy curved horns grazing in long grass',
+        caption: 'Buffalo, elephants, lions and leopards complete the Big Five.',
+      },
+      {
+        after: 'Ol Pejeta day trip or overnight?',
+        layout: 'left',
+        src: IMG.blackRhinoDryBush,
+        alt: 'A black rhino with a hooked upper lip standing in dry grass among bare bushes and boulders',
+        caption: 'Rhinos are most active in the cool early morning, one reason to stay overnight.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Ol Pejeta in a wider Kenya safari',
+        images: [
+          {
+            src: IMG.nakuruFlamingoFlock,
+            alt: 'A flock of pink flamingos taking off from a lake in front of a forested hillside, near Nakuru',
+            caption: 'Lake Nakuru',
+          },
+          {
+            src: IMG.lookingDownOnRiver,
+            alt: 'Two travellers in hats looking down from high above onto a river winding through the green Masai Mara plains',
+            caption: 'The Masai Mara',
+          },
+          {
+            src: IMG.colobusMonkey,
+            alt: 'A black-and-white colobus monkey sitting on a lichen-covered branch',
+            caption: 'Forest wildlife',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Ol Pejeta entry fees for 2026',
+        safari: 'ol-pejeta-conservancy-day-trip-from-nairobi',
+        blurb: 'A full day at Ol Pejeta from Nairobi, with transport and entry arranged.',
+      },
+    ],
+    relatedSafaris: [
+      '2-days-ol-pejeta-safari-from-nairobi',
+      'ol-pejeta-conservancy-day-trip-from-nairobi',
+      '5-days-kenya-aberdares-nakuru-and-masai-mara',
+    ],
+  },
+
+  // ── 24 ──────────────────────────────────────────────────────────────────
+  {
+    file: '24-ngorongoro-crater-safari-guide.md',
+    category: 'destinations',
+    tags: ['ngorongoro crater', 'tanzania', 'park fees', 'northern circuit', 'safari planning'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.ngorongoroRimView,
+      alt: 'View from the forested rim down onto the wide, pale floor of the Ngorongoro Crater, with a shallow lake and distant crater walls',
+    },
+    figures: [
+      {
+        after: 'What is the Ngorongoro Crater?',
+        layout: 'right',
+        src: IMG.ngorongoroZebra,
+        alt: 'A zebra walking across the grassy floor of the Ngorongoro Crater',
+        caption: 'The crater’s wildlife lives there all year.',
+      },
+      {
+        after: 'What wildlife will you see in the crater?',
+        layout: 'wide',
+        src: IMG.ngorongoroCraterHerds,
+        alt: 'Herds of wildebeest and zebra grazing across the green floor of the Ngorongoro Crater below its rim',
+        caption: 'Plains game crowds the crater floor below the steep walls.',
+      },
+      {
+        after: 'Best time to visit Ngorongoro',
+        layout: 'left',
+        src: IMG.wildebeestLinesPlains,
+        alt: 'Long lines of wildebeest crossing open grassland under a heavy, cloudy sky',
+        caption: 'From January to March the migration calves on the nearby Ndutu plains.',
+      },
+      {
+        after: 'Ngorongoro itineraries',
+        layout: 'right',
+        src: IMG.tarangireElephantsBalloon,
+        alt: 'Elephants with calves crossing a sandy track through green grass and palms, with a striped hot air balloon in the sky',
+        caption: 'Tarangire, known for its elephants, pairs well with the crater.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Ngorongoro vs the Serengeti',
+        images: [
+          {
+            src: IMG.serengetiSign,
+            alt: 'The carved Serengeti National Park entrance sign on the open, dry plains',
+            caption: 'The Serengeti',
+          },
+          {
+            src: IMG.tarangireElephants,
+            alt: 'A line of elephants crossing a dirt track through green woodland and palms in Tarangire National Park',
+            caption: 'Tarangire',
+          },
+          {
+            src: IMG.zanzibarCoast,
+            alt: 'Aerial view of turquoise water along the Zanzibar coast, with beachfront hotels and a jetty',
+            caption: 'A Zanzibar beach finish',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Where to stay for an Ngorongoro safari',
+        safari: '3-days-lake-manyara-and-ngorongoro-crater-safari',
+        blurb: 'Three days from Arusha: Lake Manyara and a full day in the crater.',
+      },
+    ],
+    relatedSafaris: [
+      '3-days-lake-manyara-and-ngorongoro-crater-safari',
+      '4-days-tarangire-lake-manyara-and-ngorongoro-safari',
+      'serengeti-plains-and-ngorongoro-crater',
+    ],
+  },
+
+  // ── 25 ──────────────────────────────────────────────────────────────────
+  {
+    file: '25-nairobi-to-masai-mara-road-vs-flight.md',
+    category: 'planning',
+    tags: ['masai mara', 'getting there', 'fly-in safari', 'road safari', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.airstripLightAircraft,
+      alt: 'A white light aircraft parked on a red-earth bush airstrip edged by trees',
+    },
+    figures: [
+      {
+        after: 'Option 1: Driving from Nairobi to the Masai Mara',
+        layout: 'right',
+        src: IMG.dirtRoadPlains,
+        alt: 'A safari vehicle far along a long, straight dirt road between tall grass and scattered acacia trees',
+        caption: 'By road, your game-drive vehicle is also your transport.',
+      },
+      {
+        after: 'Option 2: Flying from Nairobi to the Masai Mara',
+        layout: 'left',
+        src: IMG.aircraftLanding,
+        alt: 'A single-engine light aircraft coming in to land on a grass airstrip under heavy grey cloud',
+        caption: 'Flights from Wilson Airport take about 45–60 minutes.',
+      },
+      {
+        after: 'Road vs flight: which is cheaper?',
+        layout: 'wide',
+        position: 'end',
+        src: IMG.divineTeamVehicles,
+        alt: 'The Divine Travel Nest Safaris team posing on and around a safari vehicle with branded spare-wheel covers',
+        caption: 'Sharing one vehicle makes the road the cheapest option for groups.',
+      },
+      {
+        after: 'The best of both: drive in, fly out',
+        layout: 'right',
+        src: IMG.boatOnLake,
+        alt: 'A covered boat carrying passengers across a calm lake fringed with yellow fever trees',
+        caption: 'Break the drive with a night at one of the Rift Valley lakes.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Which option suits your trip?',
+        images: [
+          {
+            src: IMG.guestsOpenVehicleWildebeest,
+            alt: 'Guests in an open-sided, canopied safari vehicle watching wildebeest kick up dust as they run across a dry riverbed',
+            caption: 'Straight into a game drive',
+          },
+          {
+            src: IMG.lookingDownOnRiver,
+            alt: 'Two travellers in hats looking down from high above onto a river winding through the green Masai Mara plains',
+            caption: 'Views over the Mara',
+          },
+          {
+            src: IMG.maraRiverAerial,
+            alt: 'Aerial view of a shallow river in the Masai Mara with zebras crossing and two safari vehicles parked on the green bank',
+            caption: 'Riverside camps by air',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Getting to the Mara from elsewhere',
+        safari: '4-days-lake-naivasha-and-masai-mara-safari',
+        blurb: 'Breaks the road journey with a night at Lake Naivasha. Ask about flying back.',
+      },
+    ],
+    relatedSafaris: [
+      'the-ultimate-3-day-masai-mara-big-five-safari',
+      '3-days-masai-mara-great-wildebeest-migration-safari',
+      '4-days-lake-naivasha-and-masai-mara-safari',
     ],
   },
 ]

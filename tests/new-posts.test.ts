@@ -22,9 +22,9 @@ const SNAPSHOT = path.join(ROOT, '.local', 'snapshot')
 const hasSnapshot = existsSync(path.join(SNAPSHOT, 'safaris.json'))
 
 describe('new SEO-plan posts', () => {
-  it('has all fifteen posts with unique slugs', () => {
-    expect(posts).toHaveLength(15)
-    expect(new Set(posts.map((p) => p.slug)).size).toBe(15)
+  it('has all twenty-five posts with unique slugs', () => {
+    expect(posts).toHaveLength(25)
+    expect(new Set(posts.map((p) => p.slug)).size).toBe(posts.length)
   })
 
   describe.each(posts.map((p) => [p.slug, p] as const))('%s', (_slug, post) => {
