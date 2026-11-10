@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Divine Travel Nest Safaris — Forfaits safari Kenya, Tanzanie, Ouganda et Rwanda 2026/2027",
-    "description": "Circuits safari au Kenya guidés par des experts, game drives au Masai Mara, forfaits Serengeti en Tanzanie, trekking de gorilles en Ouganda à Bwindi et safaris aux Volcans du Rwanda — sur mesure par une équipe basée à Nairobi. Du budget au luxe, 2026/2027."
+    "title": "Safari au Kenya et circuits en Afrique de l'Est | Divine Travel Nest Safaris",
+    "description": "Forfaits safari au Kenya depuis Nairobi : Masai Mara, Amboseli, Serengeti et trekking des gorilles en Ouganda et au Rwanda. Sur mesure, du budget au luxe."
   },
   "faqSchema": [
     {
@@ -30,6 +30,7 @@
     }
   ],
   "hero": {
+    "title": "Safaris au Kenya et en Afrique de l'Est",
     "eyebrow": "Experts du safari africain",
     "line1": "Kenya, Tanzanie,",
     "line2": "Ouganda & Rwanda —",
@@ -46,7 +47,7 @@
         "label": "D'expérience de guidage"
       },
       {
-        "num": "3",
+        "num": "4",
         "sup": "×",
         "label": "Pays"
       },

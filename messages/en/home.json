@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Divine Travel Nest Safaris — Kenya, Tanzania, Uganda & Rwanda Safari Packages 2026/2027",
-    "description": "Expert-guided Kenya safari tours, Masai Mara game drives, Serengeti Tanzania packages, Uganda gorilla trekking in Bwindi and Rwanda Volcanoes safaris — tailor-made by a Nairobi-based team. Budget to luxury, 2026/2027."
+    "title": "Kenya Safari Packages & East Africa Tours | Divine Travel Nest Safaris",
+    "description": "Kenya safari packages and tours from Nairobi: Masai Mara, Amboseli, the Serengeti and gorilla trekking in Uganda and Rwanda. Tailor-made, budget to luxury."
   },
   "faqSchema": [
     {
@@ -30,13 +30,14 @@
     }
   ],
   "hero": {
+    "title": "Kenya & East Africa Safari Tours",
     "eyebrow": "African Safari Experts",
     "line1": "Kenya, Tanzania,",
     "line2": "Uganda & Rwanda —",
     "line3Before": "East Africa ",
     "line3Em": "safari",
     "line4": "packages 2026.",
-    "description": "Experience legendary game drives in Kenya's Masai Mara, witness the Great Migration in Tanzania's Serengeti, and trek with mountain gorillas in Uganda’s Bwindi and Rwanda’s Volcanoes. Crafted from budget to luxury by our expert.",
+    "description": "Game drives in Kenya's Masai Mara, the Great Migration in Tanzania's Serengeti and gorilla trekking in Uganda's Bwindi and Rwanda's Volcanoes. Kenya safari packages from budget to luxury, planned by our Nairobi team.",
     "planSafari": "Plan my safari",
     "exploreJourneys": "Explore our journeys",
     "stats": [
@@ -46,7 +47,7 @@
         "label": "Guiding experience"
       },
       {
-        "num": "3",
+        "num": "4",
         "sup": "×",
         "label": "Countries"
       },
@@ -70,7 +71,7 @@
         "label": "Reservation by email"
       }
     ],
-    "paragraph1Rest": "elcome to Divine Travel Nest Safaris, the home of immersive, authentic, and expertly crafted East Africa safari experiences. We specialize in Kenya safaris, Tanzania safaris, cross-border Kenya–Tanzania safari circuits, unforgettable Uganda gorilla trekking and Rwanda gorilla safaris.",
+    "paragraph1Rest": "elcome to Divine Travel Nest Safaris, a Nairobi-based safari company creating immersive, authentic and expertly guided East Africa safaris. We specialize in Kenya safari tours and packages, Tanzania safaris, cross-border Kenya–Tanzania safari circuits, and gorilla trekking in Uganda and Rwanda.",
     "paragraph2": "Whether you dream of witnessing the Great Wildebeest Migration in the Masai Mara, tracking mountain gorillas deep in Bwindi Forest, or exploring the vast Serengeti plains, we are your dedicated travel partner — turning safari dreams into life-lasting memories.",
     "paragraph3": "At Divine Travel Nest Safaris, every journey is designed with passion, precision, and personalized attention.",
     "missionLabel": "Our mission",

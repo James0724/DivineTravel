@@ -231,7 +231,7 @@ export default function Hero() {
           <TitleHero
             variant="transparent"
             eyebrow={t("eyebrow")}
-            title="Kenya Safari and Beyond...."
+            title={t("title")}
             description={t("description")}
           />
         </div>

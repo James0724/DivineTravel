@@ -32,9 +32,13 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
   return {
-    title: t("meta.title"),
+    // Absolute: the meta title already ends with the brand, so skip the layout's "| brand" template
+    title: { absolute: t("meta.title") },
     description: t("meta.description"),
     keywords: [
+      "Kenya safari packages",
+      "Kenya safari tours from Nairobi",
+      "Masai Mara safari",
       "Kenya safari packages 2026",
       "Tanzania safari tours",
       "Uganda gorilla trekking",
@@ -53,6 +57,10 @@ export async function generateMetadata({
       "Africa wildlife tour",
     ],
     alternates: buildAlternates(locale, "/"),
+    openGraph: {
+      title: t("meta.title"),
+      description: t("meta.description"),
+    },
   };
 }
 

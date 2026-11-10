@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Divine Travel Nest Safaris — Safari-Pakete Kenia, Tansania, Uganda & Ruanda 2026/2027",
-    "description": "Fachkundig geführte Kenia-Safari-Touren, Masai-Mara-Pirschfahrten, Serengeti-Tansania-Pakete, Uganda-Gorilla-Trekking in Bwindi und Ruanda-Vulkane-Safaris — maßgeschneidert von einem in Nairobi ansässigen Team. Vom Budget- bis zum Luxussegment, 2026/2027."
+    "title": "Kenia Safari-Pakete & Ostafrika-Reisen | Divine Travel Nest Safaris",
+    "description": "Kenia-Safari-Pakete ab Nairobi: Masai Mara, Amboseli, Serengeti und Gorilla-Trekking in Uganda und Ruanda. Maßgeschneidert, vom Budget- bis zum Luxussegment."
   },
   "faqSchema": [
     {
@@ -30,6 +30,7 @@
     }
   ],
   "hero": {
+    "title": "Kenia & Ostafrika Safari-Reisen",
     "eyebrow": "Afrikanische Safari-Experten",
     "line1": "Kenia, Tansania,",
     "line2": "Uganda & Ruanda —",
@@ -46,7 +47,7 @@
         "label": "Führungserfahrung"
       },
       {
-        "num": "3",
+        "num": "4",
         "sup": "×",
         "label": "Länder"
       },
