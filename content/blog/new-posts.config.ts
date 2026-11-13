@@ -1,5 +1,5 @@
 /**
- * Editorial settings for the ten SEO-plan posts in content/blog/drafts/.
+ * Editorial settings for the SEO-plan posts in content/blog/drafts/.
  *
  * `npm run blog:build` combines each draft with its entry here and writes
  * content/blog/new-posts.json, which `npm run blog:publish` loads into the
@@ -148,6 +148,16 @@ const IMG = {
   whiteRhinosWithRanger: `${CLD}v1782557450/web_images/safaripackages/n3qzbhbncbywndfbrycu.jpg`,
   blackRhinoDryBush: `${CLD}v1782837518/web_images/destinations/ayudnwotvafuv4nfe6mg.jpg`,
   tarangireElephantsBalloon: `${CLD}v1782646801/web_images/safaripackages/rbkw9qjftfb3q2ghy9qm.jpg`,
+
+  // Added for posts 26–35 (photos from the site's destination and tour pages)
+  aberdareWaterfall: `${CLD}v1782837825/web_images/destinations/jm1478hpd5wowvbsdn8w.jpg`,
+  mountKenyaPeaks: `${CLD}v1782839452/web_images/destinations/of4qfzoywas80bco9c9u.jpg`,
+  manyaraZebrasFlamingos: `${CLD}v1782835763/web_images/destinations/olouowxyt03ynvj5xiky.jpg`,
+  wildebeestBelowEscarpment: `${CLD}v1782654310/web_images/safaripackages/ff3sbz4884kahekth9vy.jpg`,
+  pelicansOverNaivasha: `${CLD}v1782839377/web_images/destinations/vdrimeanxmbd5tupmxnk.jpg`,
+  hipposNaivasha: `${CLD}v1783680519/web_images/safaripackages/ebizcac2sknmigargqow.jpg`,
+  elephantDryBush: `${CLD}v1780316640/web_images/safaripackages/ocsxw1fjaaaik6ybjeit.jpg`,
+  volcanoCone: `${CLD}v1782836040/web_images/destinations/qmebdcspihmv6mmds9xd.jpg`,
 } as const
 
 export const NEW_POSTS: NewPostConfig[] = [
@@ -2197,6 +2207,724 @@ export const NEW_POSTS: NewPostConfig[] = [
       'the-ultimate-3-day-masai-mara-big-five-safari',
       '3-days-masai-mara-great-wildebeest-migration-safari',
       '4-days-lake-naivasha-and-masai-mara-safari',
+    ],
+  },
+
+  // ── 26 ──────────────────────────────────────────────────────────────────
+  {
+    file: '26-best-day-trips-from-nairobi.md',
+    category: 'planning',
+    tags: ['day trips', 'nairobi', 'nairobi national park', 'lake naivasha', 'lake nakuru'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.nnpGateDivineVehicle,
+      alt: 'A Divine Travel Nest Safaris Land Cruiser with branded spare-wheel covers at the Nairobi National Park main gate',
+    },
+    figures: [
+      {
+        after: '1. Half-day Nairobi National Park safari',
+        layout: 'right',
+        src: IMG.lionPairNnp,
+        alt: 'A male lion and a lioness standing in long grass, looking towards the camera',
+        caption: 'Lions live minutes from the city in Nairobi National Park.',
+      },
+      {
+        after: '4. Lake Naivasha day trip: boat ride and Crescent Island',
+        layout: 'wide',
+        src: IMG.hipposNaivasha,
+        alt: 'Two hippos with their heads above the water of a lake, one close to the camera',
+        caption: 'Hippos are seen up close on the Lake Naivasha boat ride.',
+      },
+      {
+        after: '5. Lake Nakuru National Park day trip',
+        layout: 'left',
+        src: IMG.rhinosByTrack,
+        alt: 'Two rhinos on the grassy edge of a dirt track, watched from a safari vehicle',
+        caption: 'Rhinos are the reason most guests choose the Lake Nakuru day trip.',
+      },
+      {
+        after: '6. Amboseli day trip',
+        layout: 'right',
+        src: IMG.amboseliElephantsKilimanjaro,
+        alt: 'An elephant family with calves crossing a dusty track in Amboseli, with the slopes of Mount Kilimanjaro behind',
+        caption: 'Elephants and Kilimanjaro: worth the long day, better with a night.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Tips for the best day trip from Nairobi',
+        images: [
+          {
+            src: IMG.pelicansOverNaivasha,
+            alt: 'Pelicans flying low over Lake Naivasha in front of a forest of yellow fever trees and distant cliffs',
+            caption: 'Lake Naivasha',
+          },
+          {
+            src: IMG.nakuruFlamingoFlock,
+            alt: 'A flock of pink flamingos taking off from a lake in front of a forested hillside, near Nakuru',
+            caption: 'Lake Nakuru',
+          },
+          {
+            src: IMG.rhinoGrazingOlPejeta,
+            alt: 'A rhino grazing beside a muddy track in green grassland, seen from inside a safari vehicle',
+            caption: 'Ol Pejeta',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: '2. Nairobi National Park and the Sheldrick elephant orphanage',
+        safari: 'nairobi-national-park-half-day-tour-and-sheldrick-elephant-orphanage',
+        blurb: 'A morning game drive, then the 11 am elephant feeding. We book the nursery visit for you.',
+      },
+    ],
+    relatedSafaris: [
+      'half-day-nairobi-national-park-safari',
+      'lake-naivasha-day-trip-from-nairobi-or-crescent-island-and-boat-safari',
+      'lake-nakuru-national-park-day-trip',
+    ],
+  },
+
+  // ── 27 ──────────────────────────────────────────────────────────────────
+  {
+    file: '27-budget-masai-mara-safari.md',
+    category: 'planning',
+    tags: ['masai mara', 'budget safari', 'group joining', 'park fees', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.guestsOpenVehicleWildebeest,
+      alt: 'Guests in an open-sided, canopied safari vehicle watching wildebeest kick up dust as they run across a dry riverbed',
+    },
+    figures: [
+      {
+        after: 'Where the money goes on a Masai Mara safari',
+        layout: 'right',
+        src: IMG.vehiclesOnTrack,
+        alt: 'Several safari vehicles spaced out along a winding dirt track across open grassland',
+        caption: 'Budget or luxury, everyone shares the same Mara.',
+      },
+      {
+        after: 'Budget camps: what you actually get',
+        layout: 'left',
+        src: IMG.elephantsPastTents,
+        alt: 'An elephant herd with calves walking past green canvas safari tents below wooded hills',
+        caption: 'A tent near the gate puts you close to the action for less.',
+      },
+      {
+        after: 'Road or flight: the biggest budget decision',
+        layout: 'right',
+        src: IMG.dirtRoadPlains,
+        alt: 'A safari vehicle far along a long, straight dirt road between tall grass and scattered acacia trees',
+        caption: 'Driving in is the single biggest saving after park fees.',
+      },
+      {
+        after: 'The best time for a budget Masai Mara safari',
+        layout: 'wide',
+        src: IMG.wildebeestLinesPlains,
+        alt: 'Long lines of wildebeest crossing open grassland under a heavy, cloudy sky',
+        caption: 'Migration months cost more; January to June costs less.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Extras worth paying for on a budget',
+        images: [
+          {
+            src: IMG.balloonOverGrassland,
+            alt: 'A green-striped hot air balloon floating low over grassland beside a flat-topped acacia and a dirt track',
+            caption: 'The big splurge',
+          },
+          {
+            src: IMG.lionCoupleGoldenLight,
+            alt: 'A maned male lion and a lioness lying side by side on short green grass in warm evening light',
+            caption: 'Free with every game drive',
+          },
+          {
+            src: IMG.bushBreakfastSunrise,
+            alt: 'Four guests in orange camp chairs watching the sun rise over the plains, with breakfast laid out on folding tables beside them',
+            caption: 'A bush breakfast',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Group joining safari vs private safari',
+        safari: '4-days-lake-nakuru-and-masai-mara-group-joining-safari',
+        blurb: 'Shared vehicle, fixed departures and rhinos at Lake Nakuru on the way to the Mara.',
+      },
+    ],
+    relatedSafaris: [
+      '3-days-masai-mara-safari',
+      '4-days-lake-nakuru-and-masai-mara-group-joining-safari',
+      'the-ultimate-3-day-masai-mara-big-five-safari',
+    ],
+  },
+
+  // ── 28 ──────────────────────────────────────────────────────────────────
+  {
+    file: '28-7-day-kenya-safari-itinerary.md',
+    category: 'planning',
+    tags: ['kenya itinerary', '7 day safari', 'masai mara', 'amboseli', 'samburu'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.dirtRoadMoodySky,
+      alt: 'A safari vehicle on a red dirt track through grassland and acacia trees under a dramatic cloudy sky',
+    },
+    figures: [
+      {
+        after: 'Route 1: The classic Kenya safari (Amboseli, Naivasha, Masai Mara)',
+        layout: 'wide',
+        src: IMG.amboseliElephantsKilimanjaro,
+        alt: 'An elephant family with calves crossing a dusty track in Amboseli, with the slopes of Mount Kilimanjaro behind',
+        caption: 'The classic route opens with Amboseli’s elephants.',
+      },
+      {
+        after: 'Route 2: The northern route (Samburu, Lake Nakuru, Masai Mara)',
+        layout: 'left',
+        src: IMG.grevysZebras,
+        alt: 'Grevy’s zebras with narrow stripes, white bellies and large rounded ears grazing in golden grass under a pale evening sky',
+        caption: 'Grevy’s zebra, one of the northern specials.',
+      },
+      {
+        after: 'Route 3: A week in the Masai Mara',
+        layout: 'right',
+        src: IMG.migrationRiverCrossing,
+        alt: 'A long column of wildebeest crossing a brown river between wooded banks during the Great Migration',
+        caption: 'A week in the Mara gives the best odds of a crossing.',
+      },
+      {
+        after: 'Driving vs flying on a 7-day safari',
+        layout: 'left',
+        src: IMG.aircraftLanding,
+        alt: 'A single-engine light aircraft coming in to land on a grass airstrip under heavy grey cloud',
+        caption: 'Flying back from the Mara saves a long drive.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'How to choose your 7-day Kenya route',
+        images: [
+          {
+            src: IMG.hipposNaivasha,
+            alt: 'Two hippos with their heads above the water of a lake, one close to the camera',
+            caption: 'Lake Naivasha',
+          },
+          {
+            src: IMG.rhinoGrazingOlPejeta,
+            alt: 'A rhino grazing beside a muddy track in green grassland, seen from inside a safari vehicle',
+            caption: 'Rhinos',
+          },
+          {
+            src: IMG.lionessWithCubs,
+            alt: 'A lioness lying in dry grass with her cubs curled up against her',
+            caption: 'Big cats',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'The three 7-day routes at a glance',
+        safari: '8-days-magical-sopa-safari',
+        blurb: 'Want one more day? Amboseli, Lake Nakuru, the Aberdares and the Mara in eight days.',
+      },
+    ],
+    relatedSafaris: [
+      'kenyan-safari-experience-7-day-adventure',
+      '5-days-amboseli-lake-naivasha-and-masai-mara-safari-from-nairobi',
+      'great-wildebeest-migration-safari',
+    ],
+  },
+
+  // ── 29 ──────────────────────────────────────────────────────────────────
+  {
+    file: '29-kenya-tanzania-zanzibar-itinerary.md',
+    category: 'planning',
+    tags: ['kenya', 'tanzania', 'zanzibar', 'itinerary', 'safari and beach'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.zanzibarCoast,
+      alt: 'Aerial view of turquoise water along the Zanzibar coast, with beachfront hotels and a jetty',
+    },
+    figures: [
+      {
+        after: 'Why combine Kenya, Tanzania and Zanzibar?',
+        layout: 'right',
+        src: IMG.maraRiverAerial,
+        alt: 'Aerial view of a shallow river in the Masai Mara with zebras crossing and two safari vehicles parked on the green bank',
+        caption: 'The Mara is the northern end of the Serengeti ecosystem.',
+      },
+      {
+        after: 'The 14-day Kenya, Tanzania and Zanzibar itinerary',
+        layout: 'wide',
+        src: IMG.ngorongoroCraterHerds,
+        alt: 'Herds of wildebeest and zebra grazing across the green floor of the Ngorongoro Crater below its rim',
+        caption: 'Day 9: the Ngorongoro Crater floor.',
+      },
+      {
+        after: 'Crossing the Kenya–Tanzania border',
+        layout: 'left',
+        src: IMG.serengetiSign,
+        alt: 'The carved Serengeti National Park entrance sign on the open, dry plains',
+        caption: 'Over the border and into the Serengeti.',
+      },
+      {
+        after: 'Zanzibar: where to stay',
+        layout: 'right',
+        src: IMG.emptyBeachFootprints,
+        alt: 'Footprints across an empty white-sand beach beside a calm turquoise sea, with palms in the distance',
+        caption: 'Four or five nights on the beach to finish.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Tips for a smooth trip',
+        images: [
+          {
+            src: IMG.airstripLightAircraft,
+            alt: 'A white light aircraft parked on a red-earth bush airstrip edged by trees',
+            caption: 'Light aircraft',
+          },
+          {
+            src: IMG.wildebeestLinesPlains,
+            alt: 'Long lines of wildebeest crossing open grassland under a heavy, cloudy sky',
+            caption: 'The migration',
+          },
+          {
+            src: IMG.ngorongoroZebra,
+            alt: 'A zebra walking across the grassy floor of the Ngorongoro Crater',
+            caption: 'Ngorongoro',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'A shorter 10-day version',
+        safari: '8-day-kenya-and-tanzania-safari',
+        blurb: 'The Mara, Serengeti, Ngorongoro and Tarangire. Add Zanzibar at the end.',
+      },
+    ],
+    relatedSafaris: [
+      '8-day-kenya-and-tanzania-safari',
+      '7-day-kenya-and-tanzania-safari',
+      'masai-mara-and-serengeti-safaris',
+    ],
+  },
+
+  // ── 30 ──────────────────────────────────────────────────────────────────
+  {
+    file: '30-bwindi-gorilla-trekking-guide.md',
+    category: 'destinations',
+    tags: ['gorilla trekking', 'bwindi', 'uganda', 'permits', 'primates'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.gorillaBwindiUndergrowth,
+      alt: 'A mountain gorilla in Bwindi Impenetrable Forest sitting in dense green undergrowth, half hidden by leaves',
+    },
+    figures: [
+      {
+        after: 'Why trek in Bwindi?',
+        layout: 'right',
+        src: IMG.youngGorillaUgandaTour,
+        alt: 'A young mountain gorilla lying in thick green undergrowth and looking up at the camera',
+        caption: 'Bwindi holds roughly half of all mountain gorillas.',
+      },
+      {
+        after: 'How hard is gorilla trekking in Bwindi?',
+        layout: 'left',
+        src: IMG.hikersGreenHills,
+        alt: 'A line of hikers with day packs walking a dirt trail through steep green hills',
+        caption: 'Steep and muddy at times; porters help a lot.',
+      },
+      {
+        after: 'Getting to Bwindi',
+        layout: 'wide',
+        src: IMG.lakeBunyonyi,
+        alt: 'Islands and inlets of Lake Bunyonyi under a cloudy sky, seen from the hills above',
+        caption: 'Lake Bunyonyi is a restful stop near the southern sectors.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'A day on a Bwindi gorilla trek',
+        images: [
+          {
+            src: IMG.gorillaMgahinga,
+            alt: 'An adult mountain gorilla sitting among green foliage and looking towards the camera in Mgahinga Gorilla National Park',
+            caption: 'One hour with the family',
+          },
+          {
+            src: IMG.chimpsKibale,
+            alt: 'Two chimpanzees among palm fronds and leaves in Kibale National Park, Uganda',
+            caption: 'Chimps in Kibale',
+          },
+          {
+            src: IMG.queenElizabethTreeLion,
+            alt: 'A lioness resting on a thick tree branch in Queen Elizabeth National Park',
+            caption: 'Queen Elizabeth NP',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Bwindi vs Volcanoes National Park in Rwanda',
+        safari: 'rwanda-gorilla-and-chimpanzee-trek',
+        blurb: 'Prefer Rwanda? Gorillas in Volcanoes and chimps in Nyungwe in five days.',
+      },
+    ],
+    relatedSafaris: [
+      'primates-of-uganda',
+      'rwanda-gorilla-and-chimpanzee-trek',
+      'masai-mara-and-serengeti-safaris',
+    ],
+  },
+
+  // ── 31 ──────────────────────────────────────────────────────────────────
+  {
+    file: '31-chimpanzee-trekking-kibale-vs-nyungwe.md',
+    category: 'destinations',
+    tags: ['chimpanzee trekking', 'kibale', 'nyungwe', 'uganda', 'rwanda'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.chimpsKibale,
+      alt: 'Two chimpanzees among palm fronds and leaves in Kibale National Park, Uganda',
+    },
+    figures: [
+      {
+        after: 'Chimpanzee trekking in Kibale, Uganda',
+        layout: 'right',
+        src: IMG.colobusMonkey,
+        alt: 'A black-and-white colobus monkey sitting on a lichen-covered branch',
+        caption: 'Kibale has 13 primate species, colobus among them.',
+      },
+      {
+        after: 'Chimpanzee trekking in Nyungwe, Rwanda',
+        layout: 'wide',
+        src: IMG.nyungweMistyForest,
+        alt: 'Mist rising from steep, densely forested hills in Nyungwe Forest, Rwanda',
+        caption: 'Nyungwe’s steep mountain rainforest.',
+      },
+      {
+        after: 'Combining chimpanzees and gorillas',
+        layout: 'left',
+        src: IMG.gorillaFamilyRwandaTour,
+        alt: 'A group of mountain gorillas, including a youngster, resting together in dense green vegetation',
+        caption: 'Pair your chimp trek with a gorilla family.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Which should you choose?',
+        images: [
+          {
+            src: IMG.volcanoCone,
+            alt: 'A volcano cone rising above clouds, with green shrubs in the foreground',
+            caption: 'The Virunga volcanoes',
+          },
+          {
+            src: IMG.lakeKivu,
+            alt: 'Calm water and small wooded islands on Lake Kivu under a pale sky',
+            caption: 'Lake Kivu',
+          },
+          {
+            src: IMG.kigaliCity,
+            alt: 'Kigali from above: office blocks and red-roofed houses among trees on a green hillside',
+            caption: 'Kigali',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Which should you choose?',
+        safari: 'rwanda-gorilla-and-chimpanzee-trek',
+        blurb: 'Volcanoes gorillas, golden monkeys and Nyungwe chimps in five days from Kigali.',
+      },
+    ],
+    relatedSafaris: [
+      'rwanda-gorilla-and-chimpanzee-trek',
+      'primates-of-uganda',
+      'ol-pejeta-conservancy-day-trip-from-nairobi',
+    ],
+  },
+
+  // ── 32 ──────────────────────────────────────────────────────────────────
+  {
+    file: '32-tanzania-northern-circuit-safari.md',
+    category: 'planning',
+    tags: ['tanzania', 'northern circuit', 'serengeti', 'ngorongoro', 'tarangire'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.ngorongoroRimView,
+      alt: 'View from the forested rim down onto the wide, pale floor of the Ngorongoro Crater, with a shallow lake and distant crater walls',
+    },
+    figures: [
+      {
+        after: 'The four parks of the northern circuit',
+        layout: 'wide',
+        src: IMG.manyaraZebrasFlamingos,
+        alt: 'Zebras grazing on a lakeshore with flamingos wading in the shallow water behind',
+        caption: 'Lake Manyara: zebras on the shore, flamingos on the lake.',
+      },
+      {
+        after: 'Drive times on the northern circuit',
+        layout: 'right',
+        src: IMG.dirtRoadPlains,
+        alt: 'A safari vehicle far along a long, straight dirt road between tall grass and scattered acacia trees',
+        caption: 'Unpaved roads turn short distances into long drives.',
+      },
+      {
+        after: 'Northern circuit park fees',
+        layout: 'left',
+        src: IMG.serengetiSign,
+        alt: 'The carved Serengeti National Park entrance sign on the open, dry plains',
+        caption: 'Every park gate means another 24-hour fee.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Sample northern circuit itineraries',
+        images: [
+          {
+            src: IMG.tarangireElephants,
+            alt: 'A line of elephants crossing a dirt track through green woodland and palms in Tarangire National Park',
+            caption: 'Tarangire',
+          },
+          {
+            src: IMG.ngorongoroCraterHerds,
+            alt: 'Herds of wildebeest and zebra grazing across the green floor of the Ngorongoro Crater below its rim',
+            caption: 'Ngorongoro',
+          },
+          {
+            src: IMG.wildebeestLinesPlains,
+            alt: 'Long lines of wildebeest crossing open grassland under a heavy, cloudy sky',
+            caption: 'Serengeti plains',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'How many days do you need?',
+        safari: '4-days-tarangire-lake-manyara-and-ngorongoro-safari',
+        blurb: 'Tarangire, Lake Manyara and the crater: the best-value four days in Tanzania.',
+      },
+    ],
+    relatedSafaris: [
+      '3-days-lake-manyara-and-ngorongoro-crater-safari',
+      '5-days-tanzania-camping-safari',
+      'serengeti-plains-and-ngorongoro-crater',
+    ],
+  },
+
+  // ── 33 ──────────────────────────────────────────────────────────────────
+  {
+    file: '33-tarangire-national-park-guide.md',
+    category: 'destinations',
+    tags: ['tarangire', 'tanzania', 'elephants', 'baobabs', 'northern circuit'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.tarangireElephants,
+      alt: 'A line of elephants crossing a dirt track through green woodland and palms in Tarangire National Park',
+    },
+    figures: [
+      {
+        after: "Tarangire's wildlife",
+        layout: 'wide',
+        src: IMG.tarangireElephantsBalloon,
+        alt: 'Elephants with calves crossing a sandy track through green grass and palms, with a striped hot air balloon in the sky',
+        caption: 'Elephant herds are Tarangire’s signature sight.',
+      },
+      {
+        after: 'Best time to visit Tarangire',
+        layout: 'right',
+        src: IMG.elephantDryBush,
+        alt: 'An elephant browsing among dry, golden bushes in the dry season',
+        caption: 'In the dry season, elephants move to the river.',
+      },
+      {
+        after: 'Tarangire vs Lake Manyara',
+        layout: 'left',
+        src: IMG.manyaraZebrasFlamingos,
+        alt: 'Zebras grazing on a lakeshore with flamingos wading in the shallow water behind',
+        caption: 'Lake Manyara, Tarangire’s smaller neighbour.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Tarangire in a Tanzania itinerary',
+        images: [
+          {
+            src: IMG.ngorongoroCraterHerds,
+            alt: 'Herds of wildebeest and zebra grazing across the green floor of the Ngorongoro Crater below its rim',
+            caption: 'Ngorongoro Crater',
+          },
+          {
+            src: IMG.serengetiSign,
+            alt: 'The carved Serengeti National Park entrance sign on the open, dry plains',
+            caption: 'The Serengeti',
+          },
+          {
+            src: IMG.arushaWildebeest,
+            alt: 'Wildebeest grazing on a green plain below forested hills in Arusha National Park',
+            caption: 'Arusha National Park',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'How long to spend in Tarangire',
+        safari: '5-days-tanzania-camping-safari',
+        blurb: 'Tarangire, Lake Manyara, the crater and the Serengeti on a budget.',
+      },
+    ],
+    relatedSafaris: [
+      '4-days-tarangire-lake-manyara-and-ngorongoro-safari',
+      '4-days-luxury-tanzania-safari',
+      '8-day-kenya-and-tanzania-safari',
+    ],
+  },
+
+  // ── 34 ──────────────────────────────────────────────────────────────────
+  {
+    file: '34-samburu-national-reserve-guide.md',
+    category: 'destinations',
+    tags: ['samburu', 'northern kenya', 'special five', 'elephants', 'kenya'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.grevysZebras,
+      alt: 'Grevy’s zebras with narrow stripes, white bellies and large rounded ears grazing in golden grass under a pale evening sky',
+    },
+    figures: [
+      {
+        after: 'The Samburu Special Five',
+        layout: 'right',
+        src: IMG.zebrasCloseUp,
+        alt: 'Two zebras standing close together in dry grass, one resting its head on the other’s back',
+        caption: 'Plains zebras have broader stripes than the Grevy’s zebra.',
+      },
+      {
+        after: 'Other wildlife in Samburu',
+        layout: 'wide',
+        src: IMG.elephantDryBush,
+        alt: 'An elephant browsing among dry, golden bushes in the dry season',
+        caption: 'Dry-country elephants are a Samburu highlight.',
+      },
+      {
+        after: 'How to get to Samburu from Nairobi',
+        layout: 'left',
+        src: IMG.mountKenyaPeaks,
+        alt: 'Jagged rocky peaks of Mount Kenya under a blue sky with clouds, with snow on the slopes in front',
+        caption: 'The road north passes Mount Kenya.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Samburu in a Kenya itinerary',
+        images: [
+          {
+            src: IMG.rhinoGrazingOlPejeta,
+            alt: 'A rhino grazing beside a muddy track in green grassland, seen from inside a safari vehicle',
+            caption: 'Ol Pejeta',
+          },
+          {
+            src: IMG.nakuruFlamingoFlock,
+            alt: 'A flock of pink flamingos taking off from a lake in front of a forested hillside, near Nakuru',
+            caption: 'Lake Nakuru',
+          },
+          {
+            src: IMG.migrationRiverCrossing,
+            alt: 'A long column of wildebeest crossing a brown river between wooded banks during the Great Migration',
+            caption: 'The Masai Mara',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'Where to stay in Samburu',
+        safari: '2-days-ol-pejeta-safari-from-nairobi',
+        blurb: 'Break the drive north with rhinos and chimps at Ol Pejeta.',
+      },
+    ],
+    relatedSafaris: [
+      'kenyan-safari-experience-7-day-adventure',
+      '2-days-ol-pejeta-safari-from-nairobi',
+      '5-days-kenya-aberdares-nakuru-and-masai-mara',
+    ],
+  },
+
+  // ── 35 ──────────────────────────────────────────────────────────────────
+  {
+    file: '35-aberdare-national-park-guide.md',
+    category: 'destinations',
+    tags: ['aberdares', 'tree hotels', 'treetops', 'kenya', 'waterfalls'],
+    author: AUTHOR,
+    cover: {
+      src: IMG.aberdareWaterfall,
+      alt: 'A waterfall plunging over a cliff of dark basalt columns into a pool, framed by green forest',
+    },
+    figures: [
+      {
+        after: 'The Aberdare tree hotels',
+        layout: 'right',
+        src: IMG.buffaloHerd,
+        alt: 'A large herd of Cape buffalo grazing on green grassland',
+        caption: 'Buffalo are regular visitors at the tree-hotel waterholes.',
+      },
+      {
+        after: 'Wildlife in the Aberdares',
+        layout: 'left',
+        src: IMG.colobusMonkey,
+        alt: 'A black-and-white colobus monkey sitting on a lichen-covered branch',
+        caption: 'Colobus monkeys live in the forest canopy.',
+      },
+      {
+        after: 'Waterfalls and scenery',
+        layout: 'wide',
+        src: IMG.mountKenyaPeaks,
+        alt: 'Jagged rocky peaks of Mount Kenya under a blue sky with clouds, with snow on the slopes in front',
+        caption: 'On clear days the moorland looks across to Mount Kenya.',
+      },
+    ],
+    galleries: [
+      {
+        after: 'Aberdares vs Mount Kenya',
+        images: [
+          {
+            src: IMG.nakuruFlamingoFlock,
+            alt: 'A flock of pink flamingos taking off from a lake in front of a forested hillside, near Nakuru',
+            caption: 'Lake Nakuru',
+          },
+          {
+            src: IMG.grevysZebras,
+            alt: 'Grevy’s zebras with narrow stripes, white bellies and large rounded ears grazing in golden grass under a pale evening sky',
+            caption: 'Northern Kenya',
+          },
+          {
+            src: IMG.lionCoupleGoldenLight,
+            alt: 'A maned male lion and a lioness lying side by side on short green grass in warm evening light',
+            caption: 'The Masai Mara',
+          },
+        ],
+      },
+    ],
+    tourCallouts: [
+      {
+        after: 'How to fit the Aberdares into a Kenya safari',
+        safari: '5-days-kenya-aberdares-nakuru-and-masai-mara',
+        blurb: 'Highland forest, Lake Nakuru’s flamingos and the Mara’s Big Five in five days.',
+      },
+    ],
+    relatedSafaris: [
+      '5-days-kenya-aberdares-nakuru-and-masai-mara',
+      '8-days-magical-sopa-safari',
+      'kenyas-aquatic-and-savannah-landscapes',
     ],
   },
 ]

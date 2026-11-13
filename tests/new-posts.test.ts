@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import posts from '@/content/blog/new-posts.json'
 import { AUTHOR_PROFILES, NEW_POSTS, STATIC_PATHS } from '@/content/blog/new-posts.config'
-import { buildPostFromDraft, parseFrontMatter } from '@/lib/blog/buildPost'
+import { buildPostFromDraft, parseFrontMatter, type SafariRef } from '@/lib/blog/buildPost'
+import { withFixedTourCovers } from '@/lib/blog/imageFixes'
 
 /**
  * Content checks for the ten SEO-plan posts — what the plan asks of each
@@ -22,8 +23,8 @@ const SNAPSHOT = path.join(ROOT, '.local', 'snapshot')
 const hasSnapshot = existsSync(path.join(SNAPSHOT, 'safaris.json'))
 
 describe('new SEO-plan posts', () => {
-  it('has all twenty-five posts with unique slugs', () => {
-    expect(posts).toHaveLength(25)
+  it('has all thirty-five posts with unique slugs', () => {
+    expect(posts).toHaveLength(35)
     expect(new Set(posts.map((p) => p.slug)).size).toBe(posts.length)
   })
 
@@ -102,7 +103,7 @@ describe('new SEO-plan posts', () => {
   })
 
   it.skipIf(!hasSnapshot)('is in sync with the drafts and config (run `npm run blog:build` if this fails)', () => {
-    const safaris = JSON.parse(readFileSync(path.join(SNAPSHOT, 'safaris.json'), 'utf8'))
+    const safaris = withFixedTourCovers(JSON.parse(readFileSync(path.join(SNAPSHOT, 'safaris.json'), 'utf8')) as SafariRef[])
     const live = JSON.parse(readFileSync(path.join(SNAPSHOT, 'posts.json'), 'utf8')) as { slug: string }[]
     const destinations = (
       JSON.parse(readFileSync(path.join(SNAPSHOT, 'destinations.json'), 'utf8')) as { slug: string; location?: { country?: string } }[]
