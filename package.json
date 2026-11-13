@@ -36,6 +36,8 @@
     "local:setup": "npm run local:snapshot && npm run local:seed && npm run blog:build && npm run blog:publish",
     "blog:build": "tsx scripts/content/build-new-posts.ts",
     "blog:publish": "tsx scripts/content/publish-new-posts.ts",
+    "blog:fix-images": "tsx scripts/content/fix-blog-images.ts",
+    "safari:seo": "tsx scripts/content/apply-safari-seo.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

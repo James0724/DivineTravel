@@ -5,7 +5,20 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import { Link } from "@/i18n/navigation";
 import connectDB from "@/lib/db/mongoose";
 import SafariModel from "@/lib/db/models/Safari";
+import PostModel from "@/lib/db/models/Post";
+import DestinationModel from "@/lib/db/models/Destination";
 import type { Safari } from "@/types";
+import { SAFARI_SEO } from "@/content/safaris/seo.config";
+import {
+  BRAND,
+  cleanSafariTitle,
+  clampDescription,
+  countriesFromEntry,
+  destinationLink,
+  getSafariSeoEntry,
+  safariHub,
+  type DestinationLink,
+} from "@/lib/seo/safariSeo";
 import {
   BreadcrumbSchema,
   SafariSchema,
@@ -150,27 +163,110 @@ const getSafari = cache(async (slug: string): Promise<Safari | null> => {
   }
 });
 
+/** Countries a tour visits — the SEO config's destinations are authoritative
+ *  because several legacy tours have an incomplete `location`. */
+function countriesOf(safari: Safari): string[] {
+  const fromConfig = countriesFromEntry(getSafariSeoEntry(safari.slug)).map(
+    (c) => c.charAt(0).toUpperCase() + c.slice(1),
+  );
+  if (fromConfig.length) return fromConfig;
+  const fromDb = safari.location.countries?.length
+    ? safari.location.countries
+    : [safari.location.country];
+  return [...new Set(fromDb.filter(Boolean))];
+}
+
+const RELATED_FIELDS =
+  "name slug tagline location duration durationLabel tripLength pricing coverImage images category featured rating";
+
+/**
+ * "You may also like": tours sharing a park with this one come first (the
+ * strongest topical link for both visitors and crawlers), then other tours in
+ * the same country. Park overlap uses the SEO config, since the `parks` field
+ * is missing or inaccurate on several legacy tours.
+ */
 const getRelatedSafaris = cache(
   async (slug: string, country: string): Promise<Safari[]> => {
     try {
       await connectDB();
-      const safaris = await SafariModel.find({
-        active: true,
-        slug: { $ne: slug },
-        "location.country": { $regex: country, $options: "i" },
-      })
-        .sort({ duration: 1, rating: -1 })
-        .limit(3)
-        .select(
-          "name slug tagline location duration durationLabel tripLength pricing coverImage images category featured rating",
+      const mine = new Set(getSafariSeoEntry(slug)?.destinations ?? []);
+      const sharesPark = Object.entries(SAFARI_SEO)
+        .filter(
+          ([s, e]) => s !== slug && e.destinations.some((d) => mine.has(d)),
         )
-        .lean();
-      return JSON.parse(JSON.stringify(safaris)) as Safari[];
+        .map(([s, e]) => ({
+          slug: s,
+          overlap: e.destinations.filter((d) => mine.has(d)).length,
+        }))
+        .sort((a, b) => b.overlap - a.overlap)
+        .map((x) => x.slug);
+
+      const [byPark, byCountry] = await Promise.all([
+        SafariModel.find({ active: true, slug: { $in: sharesPark } })
+          .select(RELATED_FIELDS)
+          .lean(),
+        SafariModel.find({
+          active: true,
+          slug: { $nin: [slug, ...sharesPark] },
+          "location.country": { $regex: `^${country}$`, $options: "i" },
+        })
+          .sort({ duration: 1, rating: -1 })
+          .limit(3)
+          .select(RELATED_FIELDS)
+          .lean(),
+      ]);
+      const ordered = [
+        ...sharesPark
+          .map((s) => byPark.find((d) => d.slug === s))
+          .filter(Boolean),
+        ...byCountry,
+      ].slice(0, 3);
+      return JSON.parse(JSON.stringify(ordered)) as Safari[];
     } catch {
       return [];
     }
   },
 );
+
+interface PlanLinks {
+  guides: { slug: string; title: string; excerpt: string }[];
+  destinations: DestinationLink[];
+}
+
+/** Guides (blog posts) and park pages this tour links to — published/active only. */
+const getPlanLinks = cache(async (slug: string): Promise<PlanLinks> => {
+  const entry = getSafariSeoEntry(slug);
+  if (!entry) return { guides: [], destinations: [] };
+  try {
+    await connectDB();
+    const destSlugs = entry.destinations.map((d) => d.split("/")[1]);
+    const [posts, dests] = await Promise.all([
+      PostModel.find({ slug: { $in: entry.guides }, published: true })
+        .select("slug title excerpt")
+        .lean(),
+      DestinationModel.find({ slug: { $in: destSlugs }, active: true })
+        .select("slug name")
+        .lean(),
+    ]);
+    const names = new Map(dests.map((d) => [d.slug as string, d.name as string]));
+    return {
+      // Keep the config's order (most relevant first)
+      guides: entry.guides
+        .map((g) => posts.find((p) => p.slug === g))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
+        .map((p) => ({
+          slug: p.slug as string,
+          title: p.title as string,
+          excerpt: (p.excerpt as string) ?? "",
+        })),
+      destinations: entry.destinations
+        .filter((d) => names.has(d.split("/")[1]))
+        .map((d) => destinationLink(d, names)),
+    };
+  } catch {
+    return { guides: [], destinations: [] };
+  }
+});
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
@@ -188,22 +284,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Safari Not Found" };
   }
 
-  const title =
-    safari.seo?.metaTitle ?? `${safari.name} | Divine Travel Nest Safaris`;
-  const description = safari.seo?.metaDescription ?? safari.tagline;
+  // The root layout's template appends "| Divine Travel Nest Safaris", so the
+  // stored title must not carry a brand of its own (legacy ones did, doubling it)
+  const title = cleanSafariTitle(safari.seo?.metaTitle, safari.name);
+  const description = clampDescription(
+    safari.seo?.metaDescription || safari.tagline || safari.description,
+  );
+  const alternates = buildAlternates(locale, `/safaris/${safari.slug}`);
+  const image = safari.coverImage || safari.images?.[0]?.url;
+  const imageAlt = `${safari.name}, ${countriesOf(safari).join(" & ")} safari`;
 
   return {
     title,
     description,
-    keywords: safari.seo?.keywords?.join(", "),
-    alternates: buildAlternates(locale, `/safaris/${safari.slug}`),
+    keywords: safari.seo?.keywords?.length ? safari.seo.keywords : undefined,
+    alternates,
     openGraph: {
-      title,
+      title: `${title} | ${BRAND}`,
       description,
       type: "website",
-      images: [
-        { url: safari.coverImage, width: 1200, height: 630, alt: safari.name },
-      ],
+      url: alternates.canonical,
+      siteName: BRAND,
+      images: image
+        ? [{ url: image, width: 1200, height: 630, alt: imageAlt }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${BRAND}`,
+      description,
+      images: image ? [image] : undefined,
     },
   };
 }
@@ -660,14 +770,24 @@ export default async function SafariDetailPage({ params }: Props) {
     : safari.location.park
       ? [safari.location.park]
       : [];
-  const countries = safari.location.countries?.length
-    ? safari.location.countries
-    : [safari.location.country];
+  const countries = countriesOf(safari);
   const heroImage =
     safari.coverImage ||
     safari.images?.[0]?.url ||
     "https://images.pexels.com/photos/10800257/pexels-photo-10800257.jpeg?auto=compress&cs=tinysrgb&w=1700&q=68";
-  const related = await getRelatedSafaris(safari.slug, safari.location.country);
+  const hub = safariHub(countries);
+  const [related, planLinks] = await Promise.all([
+    getRelatedSafaris(safari.slug, countries[0] ?? safari.location.country),
+    getPlanLinks(safari.slug),
+  ]);
+  const heroAlt = [
+    safari.name,
+    planLinks.destinations.map((d) => d.label).join(", ") ||
+      parks.join(", ") ||
+      countries.join(" & "),
+  ]
+    .filter(Boolean)
+    .join(": ");
 
   const tripFacts: { label: string; value: string }[] = [
     {
@@ -701,13 +821,20 @@ export default async function SafariDetailPage({ params }: Props) {
   return (
     <>
       <BreadcrumbSchema
+        // Locale-prefixed so each crumb is the canonical URL, not a 307 redirect
         items={[
-          { name: "Home", href: "/" },
-          { name: "Tours & Safaris", href: "/safaris" },
-          { name: safari.name, href: `/safaris/${safari.slug}` },
+          { name: "Home", href: `/${locale}` },
+          { name: "Tours & Safaris", href: `/${locale}/safaris` },
+          ...(hub ? [{ name: hub.label, href: `/${locale}${hub.href}` }] : []),
+          { name: safari.name, href: `/${locale}/safaris/${safari.slug}` },
         ]}
       />
-      <SafariSchema safari={safari} locale={locale} />
+      <SafariSchema
+        safari={safari}
+        locale={locale}
+        destinations={planLinks.destinations}
+        countries={countries}
+      />
       {safari.faqs?.length > 0 && <FaqSchema items={safari.faqs} />}
 
       {/* ════════════════════════════════════════════════════════════════════
@@ -716,7 +843,7 @@ export default async function SafariDetailPage({ params }: Props) {
       <section className="relative h-[42vh] sm:h-[48vh] md:h-[52vh] min-h-[340px] sm:min-h-[420px] md:min-h-[480px] lg:min-h-[540px] overflow-hidden text-white">
         <OptimizedImage
           src={heroImage}
-          alt={safari.name}
+          alt={heroAlt}
           fill
           priority
           className="object-cover"
@@ -728,10 +855,38 @@ export default async function SafariDetailPage({ params }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 md:gap-12 items-end">
             {/* Title */}
             <div>
-              <div className="font-mono text-[11px] tracking-[0.16em] uppercase opacity-85 mb-3">
-                Tours &amp; Safaris · {countries.join(" · ")} ·{" "}
-                {parks[0] || safari.location.region}
-              </div>
+              {/* Visible breadcrumb — mirrors the BreadcrumbList schema */}
+              <nav
+                aria-label="Breadcrumb"
+                className="font-mono text-[11px] tracking-[0.16em] uppercase opacity-85 mb-3"
+              >
+                <Link href="/safaris" className="hover:underline">
+                  Tours &amp; Safaris
+                </Link>
+                {hub && (
+                  <>
+                    {" · "}
+                    <Link href={hub.href} className="hover:underline">
+                      {hub.label}
+                    </Link>
+                  </>
+                )}
+                {(planLinks.destinations[0]?.label || parks[0] || safari.location.region) && (
+                  <>
+                    {" · "}
+                    {planLinks.destinations[0] ? (
+                      <Link
+                        href={planLinks.destinations[0].href}
+                        className="hover:underline"
+                      >
+                        {planLinks.destinations[0].label}
+                      </Link>
+                    ) : (
+                      parks[0] || safari.location.region
+                    )}
+                  </>
+                )}
+              </nav>
               <h1 className="font-serif font-light text-[clamp(28px,4.4vw,58px)] leading-[1.05] tracking-[-0.02em] max-w-[26ch] break-words">
                 {safari.name}
               </h1>
@@ -1136,6 +1291,97 @@ export default async function SafariDetailPage({ params }: Props) {
       )}
 
       {/* ════════════════════════════════════════════════════════════════════
+          PLAN THIS SAFARI — internal links to the parks on this tour and the
+          guides that answer the questions people ask before booking it.
+          Driven by content/safaris/seo.config.ts; hidden when empty.
+      ════════════════════════════════════════════════════════════════════ */}
+      {(planLinks.guides.length > 0 || planLinks.destinations.length > 0) && (
+        <section
+          aria-labelledby="plan-this-safari"
+          className="py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-t border-[var(--line)]"
+        >
+          <div className="max-w-[1480px] mx-auto px-5 sm:px-8 md:px-12">
+            <Reveal>
+              <Eyebrow>Plan this safari</Eyebrow>
+              <h2
+                id="plan-this-safari"
+                className="font-serif font-normal text-[clamp(26px,3.4vw,44px)] leading-[1.05] tracking-[-0.02em] mt-3.5 mb-10 max-w-[28ch]"
+              >
+                Before you book the{" "}
+                <em className="italic text-[var(--clay)]">{safari.name}</em>
+              </h2>
+            </Reveal>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-16">
+              {planLinks.destinations.length > 0 && (
+                <Reveal>
+                  <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--muted)] mb-5">
+                    Parks &amp; places on this trip
+                  </h3>
+                  <ul className="list-none p-0 m-0 flex flex-col">
+                    {planLinks.destinations.map((d) => (
+                      <li key={d.href} className="border-t border-[var(--line)] last:border-b">
+                        <Link
+                          href={d.href}
+                          className="flex justify-between items-center gap-4 py-4 font-serif text-[20px] sm:text-[22px] text-[var(--ink)] hover:text-[var(--clay)] transition-colors"
+                        >
+                          <span>{d.label} guide</span>
+                          <span aria-hidden className="text-[var(--clay)]">→</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-3 mt-8">
+                    {hub && (
+                      <Link
+                        href={hub.href}
+                        className="inline-flex items-center px-[18px] py-2.5 border border-[var(--line)] rounded-full text-[13px] text-[var(--ink)] hover:border-[var(--clay)] transition-colors"
+                      >
+                        All {hub.label.replace(/ Safaris$/, "")} safari packages
+                      </Link>
+                    )}
+                    <Link
+                      href="/plan-my-safari"
+                      className="inline-flex items-center px-[18px] py-2.5 border border-[var(--line)] rounded-full text-[13px] text-[var(--ink)] hover:border-[var(--clay)] transition-colors"
+                    >
+                      Plan a tailor-made safari
+                    </Link>
+                  </div>
+                </Reveal>
+              )}
+
+              {planLinks.guides.length > 0 && (
+                <Reveal delay={0.1}>
+                  <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--muted)] mb-5">
+                    Read before you go
+                  </h3>
+                  <ul className="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+                    {planLinks.guides.map((g) => (
+                      <li key={g.slug} className="border-t border-[var(--line)] py-4">
+                        <Link
+                          href={`/african-travel-blog/${g.slug}`}
+                          className="group block"
+                        >
+                          <span className="block font-serif text-[18px] leading-[1.25] text-[var(--ink)] group-hover:text-[var(--clay)] transition-colors">
+                            {g.title}
+                          </span>
+                          {g.excerpt && (
+                            <span className="block mt-1.5 text-[13px] leading-[1.5] text-[var(--muted)] line-clamp-2">
+                              {g.excerpt}
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ════════════════════════════════════════════════════════════════════
           RELATED SAFARIS
       ════════════════════════════════════════════════════════════════════ */}
       {related.length > 0 && (
@@ -1154,10 +1400,10 @@ export default async function SafariDetailPage({ params }: Props) {
                   </h2>
                 </div>
                 <Link
-                  href="/safaris"
+                  href={hub?.href ?? "/safaris"}
                   className="inline-flex items-center gap-3 px-[22px] py-3 bg-[var(--forest)] text-[var(--paper)] rounded-full text-[13px] tracking-[0.02em] whitespace-nowrap transition-opacity hover:opacity-90"
                 >
-                  All safari packages →
+                  {hub ? `All ${hub.label} →` : "All safari packages →"}
                 </Link>
               </div>
             </Reveal>

@@ -267,9 +267,15 @@ export function CollectionPageSchema({
 export function SafariSchema({
   safari,
   locale = "en",
+  destinations = [],
+  countries,
 }: {
   safari: Safari;
   locale?: string;
+  /** Park pages this tour visits (from the tour SEO config) */
+  destinations?: { href: string; label: string }[];
+  /** Countries the tour visits; falls back to safari.location */
+  countries?: string[];
 }) {
   // Resolve the "from" price for a tier: minimum per6 across seasons, or fallback to legacy pricePerPerson
   const tierFrom = (tier: typeof safari.pricing.budget): number => {
@@ -297,42 +303,73 @@ export function SafariSchema({
     tierMax(safari.pricing.luxury),
   );
   const currency = safari.pricing.budget?.currency ?? "USD";
+  // Canonical URLs carry the locale prefix (localePrefix: "always"); the bare
+  // path is only a 307 redirect
+  const abs = (path: string) => buildAbsoluteUrl(`/${locale}${path}`);
 
   const schema = {
     "@context": "https://schema.org",
     // "Product" is the type Google actually renders price rich snippets
     // for; "TouristTrip" is kept alongside for schema.org semantic accuracy.
     "@type": ["TouristTrip", "Product"],
-    "@id": buildAbsoluteUrl(`/safaris/${safari.slug}#trip`),
+    "@id": abs(`/safaris/${safari.slug}#trip`),
     name: safari.name,
-    description: safari.description,
-    url: buildAbsoluteUrl(`/safaris/${safari.slug}`),
-    image: safari.images?.map((img) => img.url) ?? [],
+    // Plain text: the stored description is HTML
+    description:
+      (safari.seo?.metaDescription ||
+        (safari.description ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 500)) ||
+      safari.tagline,
+    url: abs(`/safaris/${safari.slug}`),
+    image: [
+      ...new Set(
+        [safari.coverImage, ...(safari.images?.map((img) => img.url) ?? [])].filter(Boolean),
+      ),
+    ],
     inLanguage: locale,
     brand: { "@type": "Brand", name: "Divine Travel Nest Safaris" },
-    touristType: safari.category,
-    itinerary: safari.location.park
+    touristType: safari.category?.length ? safari.category : undefined,
+    keywords: safari.seo?.keywords?.length ? safari.seo.keywords.join(", ") : undefined,
+    // The real day-by-day plan when there is one; otherwise the parks visited
+    itinerary: safari.itinerary?.length
       ? {
           "@type": "ItemList",
           name: `${safari.name} Itinerary`,
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: safari.location.park,
-            },
-          ],
+          numberOfItems: safari.itinerary.length,
+          itemListElement: safari.itinerary.map((day, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: day.title.replace(/^Day\s*\d+\s*[:.–-]\s*/i, `Day ${day.day ?? i + 1}: `),
+          })),
         }
-      : undefined,
+      : destinations.length || safari.location.park
+        ? {
+            "@type": "ItemList",
+            name: `${safari.name} Itinerary`,
+            itemListElement: (destinations.length
+              ? destinations.map((d) => d.label)
+              : [safari.location.park as string]
+            ).map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
+          }
+        : undefined,
     provider: { "@id": `${APP_URL}/#organization` },
-    location: {
-      "@type": "TouristDestination",
-      name: safari.location.park ?? safari.location.country,
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: safari.location.country,
-      },
-    },
+    location: destinations.length
+      ? destinations.map((d) => ({
+          "@type": "TouristDestination",
+          name: d.label,
+          url: abs(d.href),
+          address: {
+            "@type": "PostalAddress",
+            addressCountry: d.href.split("/")[2]?.replace(/^\w/, (c) => c.toUpperCase()),
+          },
+        }))
+      : {
+          "@type": "TouristDestination",
+          name: safari.location.park ?? safari.location.country,
+          address: {
+            "@type": "PostalAddress",
+            addressCountry: (countries?.[0] ?? safari.location.country) || undefined,
+          },
+        },
     offers: {
       "@type": "AggregateOffer",
       lowPrice: lowestPrice > 0 ? lowestPrice : undefined,
@@ -340,7 +377,7 @@ export function SafariSchema({
       priceCurrency: currency,
       offerCount: 3,
       availability: "https://schema.org/InStock",
-      url: buildAbsoluteUrl(`/safaris/${safari.slug}`),
+      url: abs(`/safaris/${safari.slug}`),
       offers: [
         {
           "@type": "Offer",
@@ -349,7 +386,7 @@ export function SafariSchema({
           priceCurrency: safari.pricing.budget.currency,
           description: safari.pricing.budget.accommodationType || undefined,
           availability: "https://schema.org/InStock",
-          url: buildAbsoluteUrl(`/contact`),
+          url: abs(`/contact`),
         },
         {
           "@type": "Offer",
@@ -358,7 +395,7 @@ export function SafariSchema({
           priceCurrency: safari.pricing.midRange.currency,
           description: safari.pricing.midRange.accommodationType || undefined,
           availability: "https://schema.org/InStock",
-          url: buildAbsoluteUrl(`/contact`),
+          url: abs(`/contact`),
         },
         {
           "@type": "Offer",
@@ -367,7 +404,7 @@ export function SafariSchema({
           priceCurrency: safari.pricing.luxury.currency,
           description: safari.pricing.luxury.accommodationType || undefined,
           availability: "https://schema.org/InStock",
-          url: buildAbsoluteUrl(`/contact`),
+          url: abs(`/contact`),
         },
       ],
     },
