@@ -41,6 +41,9 @@ export const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
           charDelay={charDelay}
         />
 
+        {/* Real spaces between the parts so the heading's text reads as words
+            for crawlers; not rendered inside this flex row */}
+        {highlightedText && " "}
         {highlightedText && (
           <LettersPullUp
             text={highlightedText}
@@ -50,6 +53,7 @@ export const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
           />
         )}
 
+        {textAfter && " "}
         {textAfter && (
           <LettersPullUp
             text={textAfter}

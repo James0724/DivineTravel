@@ -25,6 +25,7 @@ import { buildAbsoluteUrl, getLowestPrice } from "@/lib/utils";
 import type { JournalPost, PostCategory, Safari } from "@/types";
 import CtaBand from "@/components/ui/CtaBand";
 import { buildAlternates } from "@/lib/seo/hreflang";
+import { BRAND, cleanSafariTitle } from "@/lib/seo/safariSeo";
 
 export const revalidate = 3600;
 
@@ -113,9 +114,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Article Not Found" };
 
   const metaAuthor = resolveAuthor(post.author);
-  const title =
-    post.seo?.metaTitle ?? `${post.title} | Divine Travel Nest Safaris`;
+  // The root layout's title template appends "| Divine Travel Nest Safaris";
+  // older posts stored the brand in their meta title too, so it showed twice.
+  // Only the rendered <title> changes — the stored post is untouched.
+  const title = cleanSafariTitle(post.seo?.metaTitle, post.title);
   const description = post.seo?.metaDescription ?? post.excerpt;
+  const alternates = buildAlternates(locale, `/african-travel-blog/${post.slug}`);
 
   return {
     title,
@@ -123,10 +127,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: post.seo?.keywords?.join(", "),
     authors: [{ name: metaAuthor.name }],
     openGraph: {
-      title,
+      title: `${title} | ${BRAND}`,
       description,
       type: "article",
-      url: `/african-travel-blog/${post.slug}`,
+      url: alternates.canonical,
       publishedTime: post.publishedAt,
       authors: [metaAuthor.name],
       tags: post.tags,
@@ -141,11 +145,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${title} | ${BRAND}`,
       description,
       images: [post.coverImage],
     },
-    alternates: buildAlternates(locale, `/african-travel-blog/${post.slug}`),
+    alternates,
   };
 }
 

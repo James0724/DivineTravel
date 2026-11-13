@@ -64,8 +64,14 @@ export function LettersPullUp({
       aria-label={text}
     >
       {words.map((word, wordIndex) => (
-        /* The inline-block and whitespace-nowrap wrappers keep words whole */
-        <span key={wordIndex} className="inline-block whitespace-nowrap">
+        /* The inline-block and whitespace-nowrap wrappers keep words whole.
+           The real space after each word is what crawlers and copy-paste read
+           ("Four countries", not "Fourcountries"); inside this flex row a
+           whitespace-only text node isn't rendered, so the layout and the
+           gap-x spacing are unchanged. */
+        <React.Fragment key={wordIndex}>
+        {wordIndex > 0 && " "}
+        <span className="inline-block whitespace-nowrap">
           {word.split("").map((char) => {
             const currentIdx = charIndexCounter;
             charIndexCounter++; // increment for the next letter
@@ -86,6 +92,7 @@ export function LettersPullUp({
             );
           })}
         </span>
+        </React.Fragment>
       ))}
     </span>
   );
