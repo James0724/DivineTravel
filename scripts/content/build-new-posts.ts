@@ -13,6 +13,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { NEW_POSTS, STATIC_PATHS } from '../../content/blog/new-posts.config'
 import { buildPostFromDraft, parseFrontMatter, type SafariRef } from '../../lib/blog/buildPost'
+import { withFixedTourCovers } from '../../lib/blog/imageFixes'
 
 const ROOT = process.cwd()
 const DRAFTS = path.join(ROOT, 'content', 'blog', 'drafts')
@@ -22,7 +23,8 @@ async function main() {
   const snap = async <T>(name: string) =>
     JSON.parse(await readFile(path.join(ROOT, '.local', 'snapshot', `${name}.json`), 'utf8')) as T
 
-  const safaris = await snap<SafariRef[]>('safaris')
+  // Tour cards embed each tour's cover — never ship a known-dead one
+  const safaris = withFixedTourCovers(await snap<SafariRef[]>('safaris'))
   const livePosts = await snap<{ slug: string }[]>('posts')
   const destinations = (await snap<{ slug: string; location?: { country?: string } }[]>('destinations')).flatMap((d) =>
     d.location?.country ? [{ slug: d.slug, country: d.location.country }] : [],

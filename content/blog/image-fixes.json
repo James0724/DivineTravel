@@ -1,0 +1,231 @@
+{
+  "note": "Blog images whose original files no longer exist (old WordPress uploads, deleted Unsplash/Cloudinary photos), each mapped to a working site photo of the same place or subject. Applied by `npm run blog:fix-images`.",
+  "fixes": [
+    {
+      "from": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1709229913/Safari_packages/od37gnweggbkpjxvxzk7.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782836185/web_images/destinations/do6hakdpb8pbxi4wrrli.jpg",
+      "source": "destinations:Serengeti National Park [cover]",
+      "why": "Mara–Serengeti route → Serengeti"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-22-at-14.36.41.jpeg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782023993/web_images/safaripackages/vrlbh3taa1sujafi1sws.jpg",
+      "source": "safaris:Half Day Nairobi National Park Safari [cover]",
+      "why": "Nairobi NP layover"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2026/05/Divine-travel-nest-layover.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782644957/web_images/safaripackages/ktlhaumsurqvqchpeoei.jpg",
+      "source": "safaris:Full Day Nairobi National Park Safari [cover]",
+      "why": "Nairobi NP game drive"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2026/01/pexels-simon-brandintel-891205-3992510.jpg",
+      "to": "https://images.unsplash.com/photo-1549366021-9f761d450615?w=1200&q=80",
+      "source": "destinations:Nairobi National Park — Lion resting in Nairobi National Park",
+      "why": "Nairobi NP"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/11/caption-29.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782836935/web_images/destinations/wrdjbxilwrt2prk23wcx.jpg",
+      "source": "destinations:Masai Mara National Reserve [cover]",
+      "why": "Musiara Marsh → Masai Mara"
+    },
+    {
+      "from": "https://images.unsplash.com/photo-1526073733167-4f0f5afc5c90?auto=format&fit=crop&w=1600&q=75",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1786093055/web_images/safaripackages/f01dy3nnnxftxf96eksr.jpg",
+      "source": "safaris:7 Day Kenya & Tanzania Safari [cover]",
+      "why": "Kenya & Tanzania"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2026/01/500038755_1016292230630438_395391103800386103_n.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782836185/web_images/destinations/do6hakdpb8pbxi4wrrli.jpg",
+      "source": "destinations:Serengeti National Park [cover]",
+      "why": "Central Serengeti"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/experience-the-beauty-1.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782835974/web_images/destinations/rxepwxkog7s8qebic8nj.jpg",
+      "source": "destinations:Bwindi Impenetrable Forest [cover]",
+      "why": "Bwindi"
+    },
+    {
+      "from": "https://images.unsplash.com/photo-1504173010664-32509107de5c?auto=format&fit=crop&w=1600&q=75",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1780316456/web_images/safaripackages/nmzyxnomxdvjutpfgafi.jpg",
+      "source": "safaris:Serengeti Plains & Ngorongoro Crater [cover]",
+      "why": "Serengeti / Kenya parks",
+      "perPost": {
+        "top-national-parks-to-visit-on-a-kenya-safari": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782836935/web_images/destinations/wrdjbxilwrt2prk23wcx.jpg"
+      }
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2026/01/606377387_1291064929726781_5444803271117951649_n.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1786525231/web_images/safaripackages/tp2mumehrvtsjhvvmrno.jpg",
+      "source": "safaris:3 Days Masai Mara Safari [cover]",
+      "why": "Safari vehicle, Masai Mara"
+    },
+    {
+      "from": "https://images.unsplash.com/photo-1589840700256-41c5d84ef38b?auto=format&fit=crop&w=1600&q=75",
+      "to": "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&q=80",
+      "source": "accommodations:Mahali Mzuri [cover]",
+      "why": "Honeymoon → luxury camp"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2026/01/608128647_1288085906691350_7632202921800311470_n.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782654310/web_images/safaripackages/ff3sbz4884kahekth9vy.jpg",
+      "source": "safaris:5 Days Tanzania Camping Safari [cover]",
+      "why": "Ndutu / Serengeti plains"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/mflurmaldtx9khlfz99m-scaled.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782023993/web_images/safaripackages/vrlbh3taa1sujafi1sws.jpg",
+      "source": "safaris:Half Day Nairobi National Park Safari [cover]",
+      "why": "Nairobi NP morning drive"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/12/caption-4.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1780316640/web_images/safaripackages/ocsxw1fjaaaik6ybjeit.jpg",
+      "source": "safaris:8 Days Magical Sopa Safari [cover]",
+      "why": "Kenya circuit"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/12/samburu-intrepids-luxury.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1780316205/web_images/safaripackages/kfhrrhufd8agneze3udj.jpg",
+      "source": "safaris:Great Wildebeest Migration Safari [cover]",
+      "why": "Vehicle on open plains"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/17.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1786528615/web_images/safaripackages/lo8dvzbxrjbsghf75pox.jpg",
+      "source": "safaris:4 Days Lake Naivasha & Masai Mara Safari [cover]",
+      "why": "First-time safari"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/12/buffalo-poses-for-the.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782645472/web_images/safaripackages/cof5aklebeqd5qqn47yy.jpg",
+      "source": "safaris:3 Days Masai Mara great wildebeest migration safari [cover]",
+      "why": "Masai Mara plains"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/12/game-drive-at-mahali.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1786525231/web_images/safaripackages/tp2mumehrvtsjhvvmrno.jpg",
+      "source": "safaris:3 Days Masai Mara Safari [cover]",
+      "why": "Mara game drive"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/12/dining-tent-at-mahali.jpg",
+      "to": "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=1200&q=80",
+      "source": "accommodations:Sanctuary Kichakani Serengeti Camp — Mobile camp set up under acacia trees",
+      "why": "Camp"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/12/family-tent.jpg",
+      "to": "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&q=80",
+      "source": "accommodations:Mahali Mzuri [cover]",
+      "why": "Luxury tent"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/caption-15-1024x768.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1780316205/web_images/safaripackages/kfhrrhufd8agneze3udj.jpg",
+      "source": "safaris:Great Wildebeest Migration Safari [cover]",
+      "why": "Migration"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/7-serengeti-national-1024x682.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782836185/web_images/destinations/do6hakdpb8pbxi4wrrli.jpg",
+      "source": "destinations:Serengeti National Park [cover]",
+      "why": "Serengeti"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/tourists-watching-lions-1024x683.jpg",
+      "to": "https://images.unsplash.com/photo-1549366021-9f761d450615?w=1200&q=80",
+      "source": "destinations:Nairobi National Park — Lion resting in Nairobi National Park",
+      "why": "Lions"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/nakuru-national-park-1024x576.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782837571/web_images/destinations/k9wro5yi1pqeefogd6g3.jpg",
+      "source": "destinations:Lake Nakuru National Park [cover]",
+      "why": "Lake Nakuru"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/85.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782837687/web_images/destinations/e9pmlultmhmh4t1zvf4l.jpg",
+      "source": "destinations:Amboseli National Park [cover]",
+      "why": "Amboseli wildlife"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/Kenya-15903-1024x653.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782836411/web_images/destinations/s1p6avo1xnyciavg9ko0.jpg",
+      "source": "destinations:Tsavo East National Park [cover]",
+      "why": "Tsavo wildlife"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/a-lioness-searches-for.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782645550/web_images/safaripackages/kawnw4dvouipzimp0fsq.jpg",
+      "source": "safaris:4 Days Lake Nakuru and Masai Mara Group Joining Safari [cover]",
+      "why": "Mara lions"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/a-wildebeest.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782645472/web_images/safaripackages/cof5aklebeqd5qqn47yy.jpg",
+      "source": "safaris:3 Days Masai Mara great wildebeest migration safari [cover]",
+      "why": "Wildebeest"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-18-at-12.05.59-1024x682.jpeg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1786530940/web_images/safaripackages/ghkbi1fzfhejmgioks4u.jpg",
+      "source": "safaris:5 Days Amboseli, Lake Naivasha & Masai Mara Safari from Nairobi [cover]",
+      "why": "Kenya safari"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/entumoto-safari-camp.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782836935/web_images/destinations/wrdjbxilwrt2prk23wcx.jpg",
+      "source": "destinations:Masai Mara National Reserve [cover]",
+      "why": "Entumoto (Mara camp) → Mara"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/entumoto-safari-camp-1.jpg",
+      "to": "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=1200&q=80",
+      "source": "accommodations:Sanctuary Kichakani Serengeti Camp — Mobile camp set up under acacia trees",
+      "why": "Camp"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/entumoto-safari-camp-2.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782645653/web_images/safaripackages/fzw5orpetonoovkowa7o.jpg",
+      "source": "safaris:5 Days Kenya Aberdares, Nakuru & Masai Mara [cover]",
+      "why": "Kenya safari"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/entumoto-safari-camp-1024x625.jpg",
+      "to": "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=1200&q=80",
+      "source": "accommodations:Sanctuary Kichakani Serengeti Camp — Mobile camp set up under acacia trees",
+      "why": "Camp"
+    },
+    {
+      "from": "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/ac.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782645472/web_images/safaripackages/cof5aklebeqd5qqn47yy.jpg",
+      "source": "safaris:3 Days Masai Mara great wildebeest migration safari [cover]",
+      "why": "3 Days Mara migration"
+    },
+    {
+      "from": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1783680306/web_images/safaripackages/ze9o9ux91gx5ud0ssvgo.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782837687/web_images/destinations/e9pmlultmhmh4t1zvf4l.jpg",
+      "source": "destinations:Amboseli National Park [cover]",
+      "why": "Amboseli Day Trip tour cover (deleted from Cloudinary) → Amboseli"
+    },
+    {
+      "from": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782653630/web_images/safaripackages/jmaydums1njkmf93lyrq.jpg",
+      "to": "https://res.cloudinary.com/dk2j3k15k/image/upload/v1782838947/web_images/destinations/yp4lcvxwrezk082lk7hz.jpg",
+      "source": "destinations:Tarangire National Park [cover]",
+      "why": "4 Days Luxury Tanzania Safari tour cover (deleted from Cloudinary) → Tarangire, which the tour visits"
+    }
+  ],
+  "removeAvatars": {
+    "note": "Author photos that no longer exist. They are removed (not replaced: they show real people), so the byline shows the author initial instead. Upload the real photos in admin to restore them.",
+    "urls": [
+      "https://divinetravelnestsafaris.com/wp-content/uploads/2025/07/caption-3-550x825.jpg",
+      "https://divinetravelnestsafaris.com/wp-content/uploads/2025/11/pexels-ghida-basma-196023-609749.jpg"
+    ]
+  }
+}
