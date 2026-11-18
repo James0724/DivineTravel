@@ -277,7 +277,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const comingSoonTitle = SAFARI_COMING_SOON_SLUGS.get(slug);
     if (comingSoonTitle) {
       return {
-        title: `${comingSoonTitle} | Divine Travel Nest Safaris`,
+        title: comingSoonTitle,
         alternates: buildAlternates(locale, `/safaris/${slug}`),
       };
     }

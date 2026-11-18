@@ -29,7 +29,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "accommodations" });
   return {
-    title: t("meta.title"),
+    // The translated title already ends with the brand: skip the layout template
+    title: { absolute: t("meta.title") },
     description: t("meta.description"),
     keywords:
       "safari accommodation booking, book safari lodges, hotel booking east africa, safari lodges east africa, tented camps masai mara, beach resorts diani, zanzibar beach resorts, luxury safari lodges kenya, tanzania lodges booking, gorilla trekking lodges, best safari hotel rates, safari hotel partners",
@@ -158,7 +159,8 @@ export default async function AccommodationsIndexPage() {
                 </div>
               </Reveal>
               <AnimatedHeading
-                as="h1"
+                as="h2"
+                className="text-[clamp(2.25rem,5vw_+_1rem,4rem)]"
                 textBefore={t("intro.headingBefore")}
                 highlightedText={t("intro.headingHighlight")}
                 textAfter={t("intro.headingAfter")}

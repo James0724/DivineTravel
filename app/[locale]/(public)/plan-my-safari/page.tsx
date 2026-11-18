@@ -19,7 +19,8 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "planMySafari" });
   const image = "https://images.pexels.com/photos/10800257/pexels-photo-10800257.jpeg?auto=compress&cs=tinysrgb&w=1200&q=80";
   return {
-    title: t("meta.title"),
+    // The translated title already ends with the brand: skip the layout template
+    title: { absolute: t("meta.title") },
     description: t("meta.description"),
     keywords: [
       "plan my safari",

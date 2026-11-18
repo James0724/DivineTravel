@@ -26,7 +26,8 @@ export async function generateMetadata({
   const image =
     "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80";
   return {
-    title: t("meta.title"),
+    // The translated title already ends with the brand: skip the layout template
+    title: { absolute: t("meta.title") },
     description: t("meta.description"),
     keywords: [
       "about Divine Travel Nest Safaris",
@@ -156,7 +157,7 @@ export default async function AboutPage() {
         eyebrow={t("hero.eyebrow")}
         title={
           <>
-            {t("hero.titleLine1")}
+            {t("hero.titleLine1")}{" "}
             <br />
             <em style={{ color: "#f4d4a8", fontStyle: "italic" }}>
               {t("hero.titleEm")}

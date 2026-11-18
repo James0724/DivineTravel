@@ -14,7 +14,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "terms" });
   return {
-    title: t("meta.title"),
+    // The translated title already ends with the brand: skip the layout template
+    title: { absolute: t("meta.title") },
     description: t("meta.description"),
     alternates: buildAlternates(locale, "/terms"),
   };

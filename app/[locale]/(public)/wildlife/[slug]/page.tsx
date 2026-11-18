@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = WILDLIFE_COMING_SOON_SLUGS.get(slug);
   if (!title) return {};
   return {
-    title: `${title} | Divine Travel Nest Safaris`,
+    title: `${title}`,
     alternates: buildAlternates(locale, `/wildlife/${slug}`),
     robots: { index: false, follow: false },
   };

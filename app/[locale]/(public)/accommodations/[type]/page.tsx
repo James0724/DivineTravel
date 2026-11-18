@@ -38,7 +38,7 @@ export async function generateMetadata({
   if (!entry) {
     const comingSoonTitle = ACCOMMODATION_COMING_SOON_SLUGS.get(type);
     if (comingSoonTitle) {
-      return { title: `${comingSoonTitle} | Divine Travel Nest Safaris` };
+      return { title: comingSoonTitle };
     }
     return {};
   }
@@ -47,7 +47,8 @@ export async function generateMetadata({
   const content = t.raw(`types.${type}`) as AccommodationTypeContent;
 
   return {
-    title: t("typePage.meta.titleTemplate", { label: content.label }),
+    // The translated template already ends with the brand: skip the layout template
+    title: { absolute: t("typePage.meta.titleTemplate", { label: content.label }) },
     description: content.heroDescription,
     alternates: buildAlternates(locale, `/accommodations/${entry.slug}`),
     openGraph: {

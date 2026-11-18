@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const vehicle = SAFARI_VEHICLE_SLUGS.get(slug);
   if (!vehicle) return {};
   return {
-    title: `${vehicle.title} | Safari Vehicles | Divine Travel Nest Safaris`,
+    title: `${vehicle.title} | Safari Vehicles`,
     description: vehicle.tagline,
     alternates: buildAlternates(locale, `/safari-vehicles/${slug}`),
   };

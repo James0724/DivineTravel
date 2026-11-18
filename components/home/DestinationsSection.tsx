@@ -46,7 +46,7 @@ const DESTINATION_META = [
     count: "CIRCUITS",
     image:
       "https://res.cloudinary.com/dk2j3k15k/image/upload/v1779966346/web_images/destinations/david-clode-qHliP9cWqx4-unsplash_ii2dlp.jpg",
-    href: "/cross-country-safaris",
+    href: "/safaris/cross-country-safaris",
     flag: null,
   },
 ];

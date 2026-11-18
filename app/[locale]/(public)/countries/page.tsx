@@ -22,7 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: `${TITLE} | Divine Travel Nest Safaris`,
+    title: `${TITLE}`,
     alternates: buildAlternates(locale, PATH),
   };
 }

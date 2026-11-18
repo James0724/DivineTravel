@@ -30,7 +30,7 @@ export async function generateMetadata({
   if (!config) return {};
 
   return {
-    title: `${config.label} Packages — East Africa | Divine Travel Nest Safaris`,
+    title: `${config.label} Packages — East Africa`,
     description: config.heroDescription,
     alternates: buildAlternates(locale, `/safari-types/${config.slug}`),
     openGraph: {

@@ -27,7 +27,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "common" });
   return {
-    title: `${t("sitemapPage.title")} | Divine Travel Nest Safaris`,
+    title: `${t("sitemapPage.title")}`,
     description: t("sitemapPage.description"),
     alternates: buildAlternates(locale, PATH),
   };

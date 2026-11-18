@@ -197,9 +197,15 @@ export default async function AfricanTravelBlogArticlePage({ params }: Props) {
     CATEGORY_LABELS[post.category as PostCategory] ?? post.category;
   // Posts using photo layouts get the wide magazine layout; older posts render as stored
   const rich = isRichBody(post.body);
+  // The page already renders the post title as its single <h1>. Some older
+  // posts repeat their title as an <h1> inside the stored body; show those as
+  // <h2> so each page has one H1 (render-time only — the post is unchanged).
+  const body = post.body
+    .replace(/<h1(\s[^>]*)?>/gi, "<h2$1>")
+    .replace(/<\/h1>/gi, "</h2>");
   const { html: bodyHtml, toc } = rich
-    ? addHeadingIds(layoutRichBody(enhanceBlogBody(post.body)))
-    : { html: enhanceBlogBody(post.body), toc: [] };
+    ? addHeadingIds(layoutRichBody(enhanceBlogBody(body)))
+    : { html: enhanceBlogBody(body), toc: [] };
   // Show "Updated" when the post changed on a later day than it was published
   const updated =
     rich &&

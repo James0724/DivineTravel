@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = destination?.seo?.metaTitle || destination?.name || DESTINATION_PARK_TITLES.tanzania.get(park);
   if (!title) return {};
   return {
-    title: `${title} | Divine Travel Nest Safaris`,
+    title: `${title}`,
     description: destination?.seo?.metaDescription || destination?.shortDescription,
     alternates: buildAlternates(locale, `/destinations/tanzania/${park}`),
   };

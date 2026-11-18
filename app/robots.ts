@@ -10,7 +10,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/api/", "/*.json$", "/*.xml$"],
+        // Sitemaps must stay crawlable, so no "/*.xml$" rule here
+        disallow: ["/admin/", "/api/", "/*.json$"],
       },
       // ──────────────────────────────────────────────────────────────
       // AI Assistants & LLM Providers — Allow full indexing for AI search
@@ -111,14 +112,8 @@ export default function robots(): MetadataRoute.Robots {
       // ──────────────────────────────────────────────────────────────
       // Block pure scrapers that provide no referral value
       // ──────────────────────────────────────────────────────────────
-      {
-        userAgent: "AhrefsBot",
-        disallow: "/",
-      },
-      {
-        userAgent: "SemrushBot",
-        disallow: "/",
-      },
+      // AhrefsBot and SemrushBot are allowed (via "*") so the SEO plan's
+      // audit, rank-tracking and backlink tools can crawl the site.
       {
         userAgent: "MJ12bot",
         disallow: "/",
@@ -129,6 +124,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${APP_URL}/sitemap.xml`,
-    host: APP_URL,
   };
 }

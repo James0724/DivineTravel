@@ -28,7 +28,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "safariTypes" });
   return {
-    title: t("meta.title"),
+    // The translated title already ends with the brand: skip the layout template
+    title: { absolute: t("meta.title") },
     description: t("meta.description"),
     keywords:
       "safari types, types of safari, photographic safari, walking safari, water based safari, night safari, birding safari, family safari, solo safari, small group safari, honeymoon safari, private safari, gorilla trekking safari, big five safari, great migration safari, luxury safari, beach and bush safari east africa",
@@ -180,7 +181,8 @@ export default async function SafariTypesIndexPage() {
                 </div>
               </Reveal>
               <AnimatedHeading
-                as="h1"
+                as="h2"
+                className="text-[clamp(2.25rem,5vw_+_1rem,4rem)]"
                 textBefore={t("intro.headingBefore")}
                 highlightedText={t("intro.headingHighlight")}
                 textAfter={t("intro.headingAfter")}
@@ -303,7 +305,8 @@ export default async function SafariTypesIndexPage() {
 
               {/* Heading — character pull-up */}
               <AnimatedHeading
-                as="h1"
+                as="h2"
+                className="text-[clamp(2.25rem,5vw_+_1rem,4rem)]"
                 textBefore={t("combine.headingBefore")}
                 highlightedText={t("combine.headingHighlight")}
               />
